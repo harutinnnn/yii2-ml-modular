@@ -13,6 +13,7 @@ use Yii;
  * @property int $pos
  * @property string $slug
  * @property string|null $created_at
+ * @property string|null $img
  *
  * @property LibraryModuleMl[] $translations
  */
@@ -38,6 +39,7 @@ class LibraryModule extends TranslationModel
             [['status', 'pos'], 'integer'],
             [['pos', 'slug'], 'required'],
             [['created_at'], 'safe'],
+            [['img'],'string'],
             [['status'], 'in', 'range' => array_keys(self::statusOptions())],
         ];
     }
@@ -53,6 +55,7 @@ class LibraryModule extends TranslationModel
             'pos' => 'Pos',
             'slug' => 'Slug',
             'created_at' => 'Created At',
+            'img' => 'Image',
         ];
     }
 

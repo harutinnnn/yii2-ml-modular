@@ -5,11 +5,13 @@ namespace frontend\controllers;
 
 use common\components\I18n;
 use common\components\StatusList;
+use common\components\UserRoles;
 use common\models\ChairEducationProgrammLcp;
 use common\models\Chairs;
 use common\models\EducationLevels;
 use common\models\Faculties;
 use common\models\TranslationModel;
+use common\models\User;
 use Yii;
 
 /**
@@ -129,4 +131,20 @@ class UniversityController extends MyController
         );
     }
 
+
+    public function actionAdministrativeManagement()
+    {
+
+        $staff = User::find()
+            ->innerJoin('auth_assignment aa', 'aa.user_id = user.id')
+            ->where(['aa.item_name' => UserRoles::ADMINISTRATIVE_STAFF, 'user.is_teacher' => 0])
+            ->all();
+
+        return $this->render('administrative',
+            [
+                'staff' => $staff
+            ]
+        );
+
+    }
 }

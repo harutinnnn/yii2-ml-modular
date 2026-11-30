@@ -38,6 +38,11 @@ $this->params['breadcrumbs'][] = $this->title;
                                     'filter' => \common\models\LibraryModule::statusOptions(),
                                     'value' => static fn($model) => StatusList::getStatusLabel($model->status),
                             ],
+                            [
+                                    'attribute' => 'img',
+                                    'value' => static fn($model) => Html::img($model->img, ['class' => 'img-thumbnail', 'style' => 'width:250px']),
+                                    'format' => 'html',
+                            ],
                             'pos',
                             [
                                     'class' => ActionColumn::class,

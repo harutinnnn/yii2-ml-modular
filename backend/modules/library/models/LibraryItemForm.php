@@ -19,6 +19,7 @@ class LibraryItemForm extends Model
     public int $id = 0;
     public int $library_module_id = 0;
     public string $url = '';
+    public int $year = 0;
     public string $file = '';
     public array $translations = [];
 
@@ -37,6 +38,7 @@ class LibraryItemForm extends Model
             $this->status = (int)$this->library_item->status;
             $this->type = (string)$this->library_item->type;
             $this->url = (string)$this->library_item->url;
+            $this->year = (int)$this->library_item->year;
             $this->file = (string)$this->library_item->file;
             foreach ($this->library_item->translations as $translation) {
                 $this->translations[$translation->lang] = [
@@ -57,7 +59,7 @@ class LibraryItemForm extends Model
     public function rules(): array
     {
         return [
-            [['status', 'library_module_id'], 'required'],
+            [['status', 'library_module_id','year'], 'required'],
             [
                 ['url'],
                 'required',
@@ -68,7 +70,7 @@ class LibraryItemForm extends Model
                     return $('#model-type').val() == '" . LibraryItem::TYPE_URL . "';
                 }",
             ],
-            [['status'], 'integer'],
+            [['status','year'], 'integer'],
             [['type'], 'default', 'value' => 'url'],
             [['type'], 'string'],
             ['type', 'in', 'range' => array_keys(LibraryItem::optsType())],
@@ -85,6 +87,7 @@ class LibraryItemForm extends Model
             'status' => 'Status',
             'type' => 'Type',
             'url' => 'Url',
+            'year' => 'Year',
             'file' => 'File',
             'library_module_id' => 'Library module id',
             'libraryItemFile' => 'file'
@@ -121,6 +124,7 @@ class LibraryItemForm extends Model
         $library_item->type = $this->type;
         $library_item->library_module_id = $this->library_module_id;
         $library_item->url = $this->url;
+        $library_item->year = $this->year;
 
 
         if ($this->type === LibraryItem::TYPE_FILE && $this->libraryItemFile !== null) {

@@ -20,6 +20,8 @@ class LibraryModuleForm extends Model
     public int $pos = 0;
     public string $slug = '';
     public array $translations = [];
+    public ?string $img = null;
+    public $imageFile = null;
 
     private ?array $_languages = null;
 
@@ -33,6 +35,7 @@ class LibraryModuleForm extends Model
             $this->status = (int)$this->library_module->status;
             $this->pos = (int)$this->library_module->pos;
             $this->slug = (string)$this->library_module->slug;
+            $this->img = $this->library_module->img;
             foreach ($this->library_module->translations as $translation) {
                 $this->translations[$translation->lang] = [
                     'title' => $translation->title,
@@ -57,6 +60,7 @@ class LibraryModuleForm extends Model
             [['status'], 'in', 'range' => array_keys(LibraryModule::statusOptions())],
             [['translations'], 'safe'],
             [['translations'], 'validateTranslations'],
+            [['imageFile'], 'file', 'skipOnEmpty' => true, 'extensions' => ['png', 'jpg', 'jpeg', 'gif', 'webp']],
         ];
     }
 
@@ -66,6 +70,7 @@ class LibraryModuleForm extends Model
             'status' => 'Status',
             'pos' => 'Position',
             'slug' => 'Slug',
+            'imageFile' => 'Image',
         ];
     }
 
@@ -85,6 +90,8 @@ class LibraryModuleForm extends Model
     public function save(): bool
     {
 
+        $this->imageFile = UploadedFile::getInstance($this, 'imageFile');
+
         if (!$this->validate()) {
             return false;
         }
@@ -95,6 +102,9 @@ class LibraryModuleForm extends Model
         $library_module->pos = $this->pos;
         $library_module->slug = $this->slug;
 
+        if ($this->imageFile !== null) {
+            $library_module->img = $this->saveUpload($this->imageFile);
+        }
 
         $transaction = Yii::$app->db->beginTransaction();
 
@@ -170,5 +180,15 @@ class LibraryModuleForm extends Model
                 @unlink($filePath);
             }
         }
+    }
+
+    protected function saveUpload(UploadedFile $file): string
+    {
+        $basePath = dirname(__DIR__, 4) . '/frontend/web/uploads/events';
+        FileHelper::createDirectory($basePath);
+        $name = Yii::$app->security->generateRandomString(16) . '.' . $file->extension;
+        $file->saveAs($basePath . '/' . $name);
+
+        return '/uploads/events/' . $name;
     }
 }

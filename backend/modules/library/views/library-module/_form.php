@@ -42,6 +42,11 @@ $csrfToken = Yii::$app->request->csrfToken;
 
                 </div>
 
+                <?= $form->field($model, 'imageFile')->fileInput() ?>
+                <?php if ($model->img): ?>
+                    <p class="mb-0"><img src="<?= Html::encode($model->img) ?>" alt="" style="max-height: 100px;"></p>
+                <?php endif; ?>
+
             </div>
 
         </div>

@@ -14,7 +14,7 @@ class LibraryItemSearch extends LibraryItem
     {
         return [
             [['id', 'status'], 'integer'],
-            [['title','type','library_module_id'], 'safe'],
+            [['title','type','library_module_id','year'], 'safe'],
         ];
     }
 
@@ -50,6 +50,7 @@ class LibraryItemSearch extends LibraryItem
 
         $query->andFilterWhere(['like', 't.title', $this->title]);
         $query->andFilterWhere(['like', 'type', $this->type]);
+        $query->andFilterWhere(['like', 'year', $this->year]);
         $query->andFilterWhere(['like', 'library_module_id', $this->library_module_id]);
 
         return $dataProvider;

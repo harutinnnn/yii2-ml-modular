@@ -45,6 +45,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                     'filter' => LibraryItem::optsType(),
                                     'value' => static fn($model) => LibraryItem::optsType()[$model->type],
                             ],
+                            'year',
                             [
                                     'attribute' => 'library_module_id',
                                     'filter' => LibraryModule::getModulesKeyVal(),

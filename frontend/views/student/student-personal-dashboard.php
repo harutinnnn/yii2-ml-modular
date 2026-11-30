@@ -105,6 +105,7 @@ $chairTitle = $chair?->getTranslation(Yii::$app->globalData->lang)->title ?? "-"
                     'options' => [
                             'name' => 'inquiry-form',
                             'class' => 'form-grid',
+                            'enctype' => 'multipart/form-data'
                     ],
                     'fieldConfig' => [
                             'template' => "{input}\n{hint}\n{error}",
@@ -121,8 +122,7 @@ $chairTitle = $chair?->getTranslation(Yii::$app->globalData->lang)->title ?? "-"
             <label class="field">
                 <?= I18n::translate('application_type') ?>
 
-                <?=
-                $form->field($applicationsAndInquiries, 'type')
+                <?= $form->field($applicationsAndInquiries, 'type')
                         ->dropDownList(ApplicationsAndInquiries::getTypes())
                         ->label(false)
                 ?>
@@ -137,6 +137,16 @@ $chairTitle = $chair?->getTranslation(Yii::$app->globalData->lang)->title ?? "-"
             <label class="field full">
                 <?= I18n::translate('description') ?>
                 <?= $form->field($applicationsAndInquiries, 'description')->textarea([])->label(false) ?>
+            </label>
+
+            <label class="field">
+                <?= I18n::translate('files') ?>
+                <?= $form->field($applicationsAndInquiries, 'files[]')->fileInput(
+                        [
+                                'multiple' => true,
+                                'accept' => '.pdf,.doc,.docx,.jpg,.jpeg,.png',
+                        ]
+                )->label(false) ?>
             </label>
 
             <div class="field full">
@@ -209,7 +219,6 @@ $chairTitle = $chair?->getTranslation(Yii::$app->globalData->lang)->title ?? "-"
                         ->label(false)
                 ?>
             </label>
-
 
 
             <label class="field" id="sc-po-url">

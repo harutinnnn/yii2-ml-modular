@@ -131,6 +131,10 @@ class LoginForm extends Model
 
         Yii::$app->session->set('userType', $usertype);
 
+
+        $user = User::findOne($id);
+        $isTeacher = $user->is_teacher ? true: false;
+
         if ($usertype == UserRoles::STUDENT) {
 
             return $controller->redirect('/' . Yii::$app->globalData->lang . '/student/student-personal-dashboard');
@@ -139,7 +143,7 @@ class LoginForm extends Model
 
             return $controller->redirect('/' . Yii::$app->globalData->lang . '/lecturer/personal-dashboard');
 
-        } else if ($usertype == UserRoles::ADMINISTRATIVE_STAFF) {
+        } else if ($usertype == UserRoles::ADMINISTRATIVE_STAFF && $isTeacher) {
 
             return $controller->redirect('/' . Yii::$app->globalData->lang . '/lecturer/personal-dashboard');
 //            return $controller->redirect('/' . Yii::$app->globalData->lang . '/administrative/personal-dashboard');

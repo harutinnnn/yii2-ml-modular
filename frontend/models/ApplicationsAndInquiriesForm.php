@@ -1,38 +1,1 @@
-<?php
-
-namespace frontend\models;
-
-use common\components\I18n;
-use common\models\ApplicationsAndInquiries;
-use yii\base\Model;
-
-class ApplicationsAndInquiriesForm extends Model
-{
-
-    public $id;
-    public $user_id;
-    public $type;
-    public $subject;
-    public $description;
-    public $file_or_url;
-
-
-    public function rules()
-    {
-        return [
-            [['subject', 'type', 'description'], 'required'],
-            [['subject', 'type', 'description'], 'string']
-        ];
-    }
-
-
-    public static function getTypes()
-    {
-        return [
-            ApplicationsAndInquiries::TYPE_ARTICLE => I18n::translate(ApplicationsAndInquiries::TYPE_ARTICLE),
-            ApplicationsAndInquiries::TYPE_REPORT => I18n::translate(ApplicationsAndInquiries::TYPE_REPORT),
-            ApplicationsAndInquiries::TYPE_RESEARCH => I18n::translate(ApplicationsAndInquiries::TYPE_RESEARCH),
-        ];
-    }
-
-}
+<?phpnamespace frontend\models;use common\components\I18n;use common\models\ApplicationsAndInquiries;use yii\base\Model;class ApplicationsAndInquiriesForm extends Model{    public $id;    public $user_id;    public $type;    public $subject;    public $description;    public $files;    public function rules()    {        return [            [['subject', 'type', 'description'], 'required'],            [['subject', 'type', 'description'], 'string'],            ['files', 'file',                'maxFiles' => 10,                'extensions' => ['pdf', 'doc', 'docx', 'jpg', 'jpeg', 'png'],                'maxSize' => 10 * 1024 * 1024,            ]        ];    }    public static function getTypes()    {        return [            ApplicationsAndInquiries::TYPE_APPLICATION => I18n::translate(ApplicationsAndInquiries::TYPE_APPLICATION),            ApplicationsAndInquiries::TYPE_REPORT => I18n::translate(ApplicationsAndInquiries::TYPE_REPORT),            ApplicationsAndInquiries::TYPE_COMPLAINT => I18n::translate(ApplicationsAndInquiries::TYPE_COMPLAINT),            ApplicationsAndInquiries::TYPE_SUGGESTION => I18n::translate(ApplicationsAndInquiries::TYPE_SUGGESTION),        ];    }    public function save()    {        if (!$this->validate()) {            return false;        }        $applicationsAndInquiries = new ApplicationsAndInquiries();        $applicationsAndInquiries->subject = $this->subject;        $applicationsAndInquiries->type = $this->type;        $applicationsAndInquiries->description = $this->description;        $applicationsAndInquiries->user_id = $this->user_id;        $applicationsAndInquiries->created_at = time();        $applicationsAndInquiries->updated_at = time();        dd($this->files);        return $applicationsAndInquiries->save();    }}

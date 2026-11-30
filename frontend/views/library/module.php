@@ -1,10 +1,18 @@
+<?php
+$this->params['customHeader'] = '//partial/dynamic-header';
+?>
 <section class="inner-section">
     <div class="wrap">
         <div class="listing-toolbar">
             <div class="filter-group">
-                <button class="filter-pill active">Բոլորը</button>
-                <button class="filter-pill">2026</button>
-                <button class="filter-pill">2025</button>
+                <a href="">
+                    <button class="filter-pill <?= !$yearFilter ? 'active' : '' ?>"><?= \common\components\I18n::translate('all') ?></button>
+                </a>
+                <?php foreach ($years as $year): ?>
+                    <a href="?year=<?= $year ?>">
+                        <button class="filter-pill <?= $yearFilter == $year ? 'active' : '' ?>"><?= $year ?></button>
+                    </a>
+                <?php endforeach; ?>
             </div>
             <input class="search-mini" placeholder="Որոնել">
         </div>
@@ -15,10 +23,10 @@
             <?php foreach ($libraryItems as $i => $libraryItem): ?>
 
                 <div class="publication">
-                    <small>2026 · ՀՊՏՀ</small>
-                    <h4><?= TranslationModel::getTranslation($libraryItem,Yii::$app->globalData->lang) ?></h4>
+                    <small><?= $libraryItem->year ?> · ՀՊՏՀ</small>
+                    <h4><?= TranslationModel::getTranslation($libraryItem, Yii::$app->globalData->lang) ?></h4>
                     <p class="body-copy" style="font-size:14px">
-                        <?= TranslationModel::getTranslation($libraryItem,Yii::$app->globalData->lang,'text') ?>
+                        <?= TranslationModel::getTranslation($libraryItem, Yii::$app->globalData->lang, 'text') ?>
                     </p>
                 </div>
             <?php endforeach; ?>

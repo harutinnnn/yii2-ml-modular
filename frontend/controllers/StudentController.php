@@ -14,6 +14,7 @@ use common\models\Faculties;
 use common\models\Messages;
 use common\models\ScientificPortfolio;
 use common\models\User;
+use frontend\models\ApplicationsAndInquiriesForm;
 use frontend\models\ScientificPortfolioForm;
 use frontend\models\StudentDataForm;
 use frontend\models\StudentLoginForm;
@@ -99,12 +100,11 @@ class StudentController extends MyController
             return $this->refresh();
         }
 
-        $applicationsAndInquiries = new ApplicationsAndInquiries();
+        $applicationsAndInquiries = new ApplicationsAndInquiriesForm();
         $applicationsAndInquiries->user_id = $userId;
 
         if ($applicationsAndInquiries->load(Yii::$app->request->post()) && $applicationsAndInquiries->validate()) {
-            $applicationsAndInquiries->created_at = time();
-            $applicationsAndInquiries->updated_at = time();
+
             $applicationsAndInquiries->save();
 
 

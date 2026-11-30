@@ -39,6 +39,9 @@ $csrfToken = Yii::$app->request->csrfToken;
                 <div class="col-md-6">
                     <?= $form->field($model, 'type')->dropDownList(LibraryItem::optsType(), ['id' => 'type']) ?>
                 </div>
+                <div class="col-md-6">
+                    <?= $form->field($model, 'year')->textInput() ?>
+                </div>
 
                 <div class="col-md-12" id="url-box" style="display: <?=  $model->type == LibraryItem::TYPE_FILE ? 'none' : '' ?>">
                     <?= $form->field($model, 'url')->textInput() ?>

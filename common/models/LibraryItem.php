@@ -14,6 +14,7 @@ use Yii;
  * @property string|null $url
  * @property string|null $file
  * @property int $created_at
+ * @property int $year
  *
  * @property LibraryModuleMl[] $translations
  *
@@ -47,8 +48,8 @@ class LibraryItem extends \yii\db\ActiveRecord
             [['type'], 'default', 'value' => 'url'],
             [['type'], 'string'],
             ['type', 'in', 'range' => array_keys(self::optsType())],
-            [['library_module_id'], 'required'],
-            [['library_module_id', 'status', 'created_at'], 'integer'],
+            [['library_module_id','year'], 'required'],
+            [['library_module_id', 'status', 'created_at','year'], 'integer'],
             [['url', 'file'], 'string', 'max' => 255],
             [['library_module_id'], 'exist', 'skipOnError' => true, 'targetClass' => LibraryModule::class, 'targetAttribute' => ['library_module_id' => 'id']],
         ];
@@ -79,6 +80,7 @@ class LibraryItem extends \yii\db\ActiveRecord
             'file' => 'File',
             'created_at' => 'Created At',
             'type' => 'Type',
+            'year' => 'Year',
         ];
     }
 

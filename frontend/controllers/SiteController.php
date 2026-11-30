@@ -98,7 +98,6 @@ class SiteController extends MyController
 
 
         if (!Yii::$app->user->isGuest) {
-
             return LoginForm::userRoleAndRedirect(Yii::$app->user->identity->id, $this, Yii::$app->session->get('userType'));
         }
 

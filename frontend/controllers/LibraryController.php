@@ -5,6 +5,7 @@ namespace frontend\controllers;
 use common\helpers\I18n;
 use common\models\LibraryItem;
 use common\models\LibraryModule;
+use common\models\OnlineResources;
 use common\models\TranslationModel;
 use mysql_xdevapi\CollectionModify;
 use Yii;
@@ -29,9 +30,13 @@ class LibraryController extends MyController
 
         $libraryModules = LibraryModule::find()->all();
 
+        $onlineResources = OnlineResources::find()->orderBy(['pos' => SORT_DESC])->all();
+
+
         return $this->render('index',
             [
                 'libraryModules' => $libraryModules,
+                'onlineResources' => $onlineResources,
             ]);
     }
 
@@ -56,7 +61,6 @@ class LibraryController extends MyController
         $years = LibraryItem::find()
             ->where(['library_module_id' => $libraryModule->id])
             ->groupBy('year')->select('year')->column();
-
 
         Yii::$app->globalData->setPageData('bread', TranslationModel::getTranslation($libraryModule, Yii::$app->globalData->lang));
 //        Yii::$app->globalData->setPageData('preTitle', \common\components\I18n::translate('structure'));

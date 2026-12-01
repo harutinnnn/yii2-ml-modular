@@ -36,10 +36,16 @@ use common\models\TranslationModel;
     </section>
     <section id="resources" class="module-section"><h2><?= I18n::translate('online_resources') ?></h2>
         <ul class="checklist">
-            <li>Գրադարանային կատալոգներ</li>
-            <li>Էլեկտրոնային շտեմարաններ</li>
-            <li>Բաց հասանելիության գիտական բազաներ</li>
-            <li>ՀՊՏՀ ամսագրեր</li>
+            <?php if (isset($onlineResources) && !empty($onlineResources)): ?>
+                <?php foreach ($onlineResources as $onlineResource): ?>
+                    <li>
+                        <a href="<?= $onlineResource->url ?>" target="_blank" class="clean-url">
+                            <?= TranslationModel::getTranslation($onlineResource, Yii::$app->globalData->lang) ?>
+                        </a>
+                    </li>
+                <?php endforeach; ?>
+            <?php endif; ?>
+
         </ul>
     </section>
     <section id="services" class="module-section"><h2>Առցանց ծառայություններ</h2>

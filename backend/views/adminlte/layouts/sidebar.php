@@ -142,6 +142,10 @@ $menuItems = [
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'library-item'
                         ],
+                        ['label' => 'Online resources', 'icon' => 'atlas', 'url' => ['/library/online-resources/index'],
+                                'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
+                                'active' => Yii::$app->controller->id == 'online-resources'
+                        ],
                 ]
         ],
 

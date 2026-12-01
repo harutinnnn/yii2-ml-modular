@@ -223,3 +223,12 @@ ul.pagination li.next {
 #calendar .fc-button:focus {
     box-shadow: none !important;
 }
+
+.clean-url{
+    text-decoration: none;
+    color: var(--asue-dark);
+    &:hover{
+        text-decoration: underline;
+    }
+}
+

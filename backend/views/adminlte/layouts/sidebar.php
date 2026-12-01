@@ -129,7 +129,7 @@ $menuItems = [
         ],
 
         [
-                'label' => 'Library',
+                'label' => 'Science',
                 'icon' => 'book-reader',
                 'visible' => RbacUtilities::allowRoles(['admin']),
                 'items' => [
@@ -145,6 +145,10 @@ $menuItems = [
                         ['label' => 'Online resources', 'icon' => 'atlas', 'url' => ['/library/online-resources/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'online-resources'
+                        ],
+                        ['label' => 'Conferences/Seminars', 'icon' => 'atlas', 'url' => ['/library/conferences-and-seminars/index'],
+                                'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
+                                'active' => Yii::$app->controller->id == 'conferences-and-seminars'
                         ],
                 ]
         ],

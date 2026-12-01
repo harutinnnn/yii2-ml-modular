@@ -68,7 +68,8 @@ return [
 
                 '<language:(en|ru|am)>/digital-library/<moduleSlug>' => 'library/module',
                 '<language:(en|ru|am)>/digital-library' => 'library/index',
-
+                '<language:(en|ru|am)>/conferences-and-seminars' => 'library/conferences-and-seminars',
+                '<language:(en|ru|am)>/conferences-and-seminars-view/<id>' => 'library/conferences-and-seminars-view',
                 '<language:(en|ru|am)>/about-the-university/<type:(head-of-department|teacher|administrative)>/profile/<id:\d+>' => 'profile/index',
 
                 '<language:(en|ru|am)>/about-the-university/administrative-management' => 'university/administrative-management',

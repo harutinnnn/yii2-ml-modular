@@ -3,12 +3,15 @@
 namespace frontend\controllers;
 
 use common\helpers\I18n;
+use common\models\ConferencesAndSeminars;
+use common\models\ConferencesAndSeminarsMl;
 use common\models\LibraryItem;
 use common\models\LibraryModule;
 use common\models\OnlineResources;
 use common\models\TranslationModel;
 use mysql_xdevapi\CollectionModify;
 use Yii;
+use yii\data\ActiveDataProvider;
 
 /**
  * Site controller
@@ -74,6 +77,83 @@ class LibraryController extends MyController
                 'years' => $years,
                 'yearFilter' => $yearFilter,
             ]);
+    }
+
+
+    public function actionConferencesAndSeminars()
+    {
+
+        $query = ConferencesAndSeminars::find()
+            ->innerJoin(ConferencesAndSeminarsMl::tableName(), ConferencesAndSeminarsMl::tableName() . '.parent_id = ' . ConferencesAndSeminars::tableName() . '.id AND ' . ConferencesAndSeminarsMl::tableName() . '.lang = "' . \Yii::$app->globalData->lang . '"')
+            ->where(['status' => 1])
+            ->orderBy(['date' => SORT_DESC]);
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => ConferencesAndSeminars::PER_PAGE,
+                'pageSizeParam' => false,
+                'forcePageParam' => false,
+            ],
+        ]);
+
+
+
+        return $this->render('conferences-and-seminars',
+            [
+                'conferencesAndSeminars' => $dataProvider->getModels(),
+                'pagination' => $dataProvider->pagination,
+            ]);
+
+    }
+
+    public function actionConferencesAndSeminarsView($id)
+    {
+
+        $eventItem = ConferencesAndSeminars::find()
+            ->innerJoin(
+                ConferencesAndSeminarsMl::tableName() . ' anMl', 'anMl.parent_id = ' . ConferencesAndSeminars::tableName() . '.id AND lang = "' . \Yii::$app->globalData->lang . '"'
+            )
+            ->where([ConferencesAndSeminars::tableName() . '.id' => intval($id)])
+            ->one();
+
+
+        $eventsAllLangList = ConferencesAndSeminars::find()->select([ConferencesAndSeminarsMl::tableName() . '.lang', ConferencesAndSeminarsMl::tableName() . '.title', ConferencesAndSeminarsMl::tableName() . '.id'])
+            ->innerJoin(
+                ConferencesAndSeminarsMl::tableName(),
+                ConferencesAndSeminarsMl::tableName() . '.parent_id = ' . ConferencesAndSeminars::tableName() . '.id'
+            )
+            ->where([ConferencesAndSeminars::tableName() . '.id' => intval($id)])
+            ->createCommand()
+            ->queryAll();
+
+
+        $navLangList = [];
+        foreach ($eventsAllLangList as $eventsAllLang) {
+            $navLangList[$eventsAllLang['lang']] = '/' . $eventsAllLang['lang'] . '/events/view/' . $eventsAllLang['id'];
+        }
+        Yii::$app->globalData->customLanguageSLugs = $navLangList;
+
+
+        Yii::$app->globalData->setPageData('bread', TranslationModel::getTranslation($eventItem, Yii::$app->globalData->lang));
+        Yii::$app->globalData->setPageData('preTitle', \common\components\I18n::translate('events'));
+        Yii::$app->globalData->setPageData('pageTitle', TranslationModel::getTranslation($eventItem, Yii::$app->globalData->lang));
+
+        if (isset($eventItem->image)) {
+
+            Yii::$app->globalData->setPageData('headerImage', $eventItem->image);
+
+        } else {
+            Yii::$app->globalData->setPageData('headerImage', '/images/editorial/campus-entrance.jpg');
+        }
+
+        return $this->render('conferences-and-seminars-view',
+            [
+                'eventItem' => $eventItem,
+                'navLangList' => $navLangList
+            ]
+        );
+
     }
 
 }

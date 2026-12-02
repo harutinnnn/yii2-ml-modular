@@ -86,24 +86,29 @@ $languages = ArrayHelper::map(Language::find()->all(), 'code', 'name');
         <div class="eyebrow red"><?= I18n::translate('upcoming_events') ?></div>
         <h2 class="display-inner"><?= I18n::translate('university_in_motion') ?></h2>
         <div class="event-cards-rich">
-            <article class="event-photo-card">
-                <img src="/images/editorial/graduation-balloon.jpg"
-                     alt="ՀՊՏՀ միջոցառում">
-                <div class="event-over"><span class="event-date-badge">18 ՍԵՊ</span>
-                    <h3>Բաց համալսարանական օր</h3>
-                    <p>Գլխավոր մասնաշենք · 11:00</p></div>
-            </article>
-            <article class="event-photo-card"><img src="/images/editorial/student-discussion.jpg" alt="Սեմինար">
-                <div class="event-over"><span class="event-date-badge">24 ՍԵՊ</span>
-                    <h3>Տնտեսագիտական բաց սեմինար</h3>
-                    <p>Գիտական կենտրոն · 15:30</p></div>
-            </article>
-            <article class="event-photo-card"><img src="/images/images/editorial/campus-night.jpg"
-                                                   alt="Երեկոյան միջոցառում">
-                <div class="event-over"><span class="event-date-badge">02 ՀՈԿ</span>
-                    <h3>Համալսարանական երեկո</h3>
-                    <p>ՀՊՏՀ · 19:00</p></div>
-            </article>
+            <?php if (isset($universityMotion) && !empty($universityMotion)): ?>
+                <?php foreach ($universityMotion as $universityMotionItem): ?>
+                    <a href="/<?= Yii::$app->globalData->lang ?>/conferences-and-seminars-view/<?= $universityMotionItem->id ?>">
+                        <article class="event-photo-card">
+                            <img src="<?= $universityMotionItem->image ?>"
+                                 alt="ՀՊՏՀ միջոցառում">
+                            <div class="event-over">
+                                <span class="event-date-badge">
+                                     <?= date('d', strtotime($universityMotionItem->date)) ?>
+                                     <?= DateHelper::getMonthsShort($universityMotionItem->date, Yii::$app->globalData->lang) ?>
+                                </span>
+                                <h3><?= TranslationModel::getTranslation($universityMotionItem, Yii::$app->globalData->lang) ?></h3>
+                                <p>
+                                    <?= TranslationModel::getTranslation($universityMotionItem, Yii::$app->globalData->lang, 'place') ?>
+                                    ·
+                                    <?= substr($universityMotionItem->time, 0, 5) ?>
+                                </p>
+                            </div>
+                        </article>
+                    </a>
+
+                <?php endforeach; ?>
+            <?php endif; ?>
         </div>
     </div>
 </section>

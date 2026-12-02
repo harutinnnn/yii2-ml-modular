@@ -98,7 +98,6 @@ class LibraryController extends MyController
         ]);
 
 
-
         return $this->render('conferences-and-seminars',
             [
                 'conferencesAndSeminars' => $dataProvider->getModels(),
@@ -136,7 +135,7 @@ class LibraryController extends MyController
 
 
         Yii::$app->globalData->setPageData('bread', TranslationModel::getTranslation($eventItem, Yii::$app->globalData->lang));
-        Yii::$app->globalData->setPageData('preTitle', \common\components\I18n::translate('events'));
+        Yii::$app->globalData->setPageData('preTitle', \common\components\I18n::translate('conferences_and_seminars'));
         Yii::$app->globalData->setPageData('pageTitle', TranslationModel::getTranslation($eventItem, Yii::$app->globalData->lang));
 
         if (isset($eventItem->image)) {
@@ -147,10 +146,17 @@ class LibraryController extends MyController
             Yii::$app->globalData->setPageData('headerImage', '/images/editorial/campus-entrance.jpg');
         }
 
+
+        $universityMotion = ConferencesAndSeminars::find()
+            ->innerJoin(ConferencesAndSeminarsMl::tableName(), ConferencesAndSeminarsMl::tableName() . '.parent_id = ' . ConferencesAndSeminars::tableName() . '.id AND ' . ConferencesAndSeminarsMl::tableName() . '.lang = "' . \Yii::$app->globalData->lang . '"')
+            ->where(['status' => 1])->andWhere(['<>', ConferencesAndSeminars::tableName() . '.id', $id])
+            ->orderBy(['date' => SORT_DESC])->limit(3)->all();
+
         return $this->render('conferences-and-seminars-view',
             [
                 'eventItem' => $eventItem,
-                'navLangList' => $navLangList
+                'navLangList' => $navLangList,
+                'universityMotion' => $universityMotion
             ]
         );
 

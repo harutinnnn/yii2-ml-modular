@@ -104,14 +104,21 @@ class EventController extends MyController
             Yii::$app->globalData->setPageData('headerImage', '/images/editorial/campus-entrance.jpg');
         }
 
+
+        $universityMotion = Events::find()
+            ->innerJoin(EventsMl::tableName(), EventsMl::tableName() . '.events_id = ' . Events::tableName() . '.id AND ' . EventsMl::tableName() . '.lang = "' . \Yii::$app->globalData->lang . '"')
+            ->where(['status' => 1])->andWhere(['<>', Events::tableName() . '.id', $id])
+            ->orderBy(['id' => SORT_DESC])->limit(3)->all();
+
+
         return $this->render('view',
             [
                 'eventItem' => $eventItem,
-                'navLangList' => $navLangList
+                'navLangList' => $navLangList,
+                'universityMotion' => $universityMotion
             ]
         );
     }
-
 
     public function actionRegistration($eventId)
     {

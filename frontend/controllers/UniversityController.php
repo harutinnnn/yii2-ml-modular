@@ -6,6 +6,7 @@ namespace frontend\controllers;
 use common\components\I18n;
 use common\components\StatusList;
 use common\components\UserRoles;
+use common\models\CentersAndLaboratories;
 use common\models\ChairEducationProgrammLcp;
 use common\models\Chairs;
 use common\models\EducationLevels;
@@ -158,6 +159,18 @@ class UniversityController extends MyController
         return $this->render('university-structure',
             [
                 'universityStructure' => $universityStructure
+            ]
+        );
+    }
+
+    public function actionCentersAndLaboratories()
+    {
+
+        $centersAndLaboratories = CentersAndLaboratories::find()->orderBy(['pos' => SORT_ASC])->all();
+
+        return $this->render('centers-and-laboratories',
+            [
+                'centersAndLaboratories' => $centersAndLaboratories
             ]
         );
     }

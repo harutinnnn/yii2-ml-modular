@@ -1,0 +1,56 @@
+<?php
+
+namespace backend\modules\university\models;
+ 
+use common\models\CentersAndLaboratories;
+use yii\base\Model;
+use yii\data\ActiveDataProvider;
+
+class CentersAndLaboratoriesSearch extends CentersAndLaboratories
+{
+    public $title;
+
+    public function rules(): array
+    {
+        return [
+            [['id', 'status','pos'], 'integer'],
+            [['title','pos'], 'safe'],
+        ];
+    }
+
+    public function scenarios(): array
+    {
+        return Model::scenarios();
+    }
+
+    public function search(array $params): ActiveDataProvider
+    {
+        $query = CentersAndLaboratories::find()
+            ->alias('p')
+            ->joinWith('translations t')
+            ->orderBy(['p.pos' => SORT_ASC])
+            ->groupBy('p.id');
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => 20,
+            ],
+        ]);
+
+        $this->load($params);
+
+        if (!$this->validate()) {
+            return $dataProvider;
+        }
+
+        $query->andFilterWhere([
+            'p.id' => $this->id,
+            'p.status' => $this->status,
+        ]);
+
+        $query->andFilterWhere(['like', 't.title', $this->title]);
+
+        return $dataProvider;
+    }
+}

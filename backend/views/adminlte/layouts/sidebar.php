@@ -16,9 +16,13 @@ $menuItems = [
                 'icon' => 'university',
                 'visible' => RbacUtilities::allowRoles(['admin']),
                 'items' => [
-                        ['label' => 'Structure', 'icon' => 'structure', 'url' => ['/university/university-structure/index'],
+                        ['label' => 'Structure', 'icon' => 'th', 'url' => ['/university/university-structure/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'university-structure'
+                        ],
+                        ['label' => 'Centers and laboratories', 'icon' => 'flask', 'url' => ['/university/centers-and-laboratories/index'],
+                                'visible' => RbacUtilities::allowRoles(['admin']),
+                                'active' => Yii::$app->controller->id == 'centers-and-laboratories'
                         ],
 
                 ]

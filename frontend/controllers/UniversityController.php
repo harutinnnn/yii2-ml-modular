@@ -11,6 +11,7 @@ use common\models\Chairs;
 use common\models\EducationLevels;
 use common\models\Faculties;
 use common\models\TranslationModel;
+use common\models\UniversityStructure;
 use common\models\User;
 use Yii;
 
@@ -142,9 +143,22 @@ class UniversityController extends MyController
 
         return $this->render('administrative',
             [
-                'staff' => $staff
+                'staff' => $staff,
+                'sideMenuList' => $this->pageData['sideMenuList'] ?? [],
             ]
         );
+    }
 
+    public function actionUniversityStructure()
+    {
+
+        $universityStructure = UniversityStructure::find()->orderBy(['pos' => SORT_ASC])->all();
+
+
+        return $this->render('university-structure',
+            [
+                'universityStructure' => $universityStructure
+            ]
+        );
     }
 }

@@ -5,7 +5,7 @@ use common\models\TranslationModel;
 $content = $this->context->pageData['content'];
 $menuObj = $this->context->pageData['menuObj'];
 ?>
-
+aaa
 <?php if (isset($content->image) && is_file(Yii::getAlias('@frontend/web' . $content->image))) : ?>
     <section class="inner-section">
         <div class="wrap profile-hero">

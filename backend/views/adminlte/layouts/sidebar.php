@@ -11,7 +11,18 @@ $menuItems = [
         ['label' => 'Dashboard', 'icon' => 'tachometer-alt', 'url' => ['/site/index'],
                 'visible' => RbacUtilities::allowRoles(['admin', 'teacher'])
         ],
+        [
+                'label' => 'University',
+                'icon' => 'university',
+                'visible' => RbacUtilities::allowRoles(['admin']),
+                'items' => [
+                        ['label' => 'Structure', 'icon' => 'structure', 'url' => ['/university/university-structure/index'],
+                                'visible' => RbacUtilities::allowRoles(['admin']),
+                                'active' => Yii::$app->controller->id == 'university-structure'
+                        ],
 
+                ]
+        ],
 
         [
                 'label' => 'Users',

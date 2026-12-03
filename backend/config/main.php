@@ -55,6 +55,9 @@ return [
             ],
         ],
 
+        'university' => [
+            'class' => \backend\modules\university\Module::class,
+        ],
         'user' => [
             'class' => \backend\modules\user\Module::class,
         ],

@@ -73,6 +73,7 @@ return [
                 '<language:(en|ru|am)>/about-the-university/<type:(head-of-department|teacher|administrative)>/profile/<id:\d+>' => 'profile/index',
 
                 '<language:(en|ru|am)>/about-the-university/administrative-management' => 'university/administrative-management',
+                '<language:(en|ru|am)>/about-the-university/university-structure' => 'university/university-structure',
                 '<language:(en|ru|am)>/about-the-university/faculties/<id>' => 'university/view',
                 '<language:(en|ru|am)>/about-the-university/chair/<id>' => 'university/chair',
                 '<language:(en|ru|am)>/about-the-university/faculties' => 'university/faculties',

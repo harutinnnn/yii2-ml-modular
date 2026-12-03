@@ -5,6 +5,7 @@ use common\models\TranslationModel;
 
 $content = $this->context->pageData['content'];
 $menuObj = $this->context->pageData['menuObj'];
+
 ?>
 
 <?php if (isset($content->image) && is_file(Yii::getAlias('@frontend/web' . $content->image))) : ?>
@@ -27,6 +28,7 @@ $menuObj = $this->context->pageData['menuObj'];
                     <?= $content?->getTranslation(Yii::$app->globalData->lang)->text ?>
                 </div>
             </div>
+
         </div>
     </section>
 <?php else: ?>

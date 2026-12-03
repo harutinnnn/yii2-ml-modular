@@ -11,6 +11,7 @@ use common\models\ChairEducationProgrammLcp;
 use common\models\Chairs;
 use common\models\EducationLevels;
 use common\models\Faculties;
+use common\models\PageBlockItem;
 use common\models\TranslationModel;
 use common\models\UniversityStructure;
 use common\models\User;
@@ -171,6 +172,23 @@ class UniversityController extends MyController
         return $this->render('centers-and-laboratories',
             [
                 'centersAndLaboratories' => $centersAndLaboratories
+            ]
+        );
+    }
+    public function actionAdministrativeUnits()
+    {
+
+        $pageBlock = $this->pageData['menuObj']->pageBlock ?? null;
+
+        $pageBlockItems = [];
+        if (!empty($pageBlock)) {
+            $pageBlockItems = PageBlockItem::find()->where(['page_block_id' => $pageBlock->id])->orderBy(['pos' => SORT_ASC])->all();
+        }
+
+
+        return $this->render('administrative-units',
+            [
+                'pageBlockItems' => $pageBlockItems
             ]
         );
     }

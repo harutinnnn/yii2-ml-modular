@@ -1,4 +1,6 @@
 <?php
+
+use common\components\I18n;
 use common\components\NumberHelper;
 use common\models\TranslationModel;
 
@@ -20,7 +22,7 @@ use common\models\TranslationModel;
                         <div class="card-number"><?= NumberHelper::numberZeroFill($i + 1) ?></div>
                         <h3><?= TranslationModel::getTranslation($centersAndLaboratory, Yii::$app->globalData->lang) ?></h3>
                         <p><?= TranslationModel::getTranslation($centersAndLaboratory, Yii::$app->globalData->lang, 'text') ?></p>
-                        <a href="<?= $url ?>">Բացել
+                        <a href="<?= $url ?>"><?= I18n::translate('open') ?>
                             →</a>
                     </article>
 

@@ -95,7 +95,7 @@ $menuObj = $this->context->pageData['menuObj'];
                             $itemUrl = TranslationModel::getDisplayTitle($pageBlockItem, 'url');
                             ?>
                             <?php if ($itemUrl && strlen(trim($itemUrl))): ?>
-                                <a href="<?= $itemUrl ?>">Բացել →</a>
+                                <a href="<?= $itemUrl ?>"><?= I18n::translate('open') ?> →</a>
                             <?php endif; ?>
                         </article>
                     <?php endforeach; ?>

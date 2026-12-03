@@ -22,6 +22,7 @@ class ContentController extends MyController
     {
 
         $pageBlock = $this->pageData['menuObj']->pageBlock ?? null;
+
         $pageBlockItems = [];
         if (!empty($pageBlock)) {
             $pageBlockItems = PageBlockItem::find()->where(['page_block_id' => $pageBlock->id])->orderBy(['pos' => SORT_ASC])->all();

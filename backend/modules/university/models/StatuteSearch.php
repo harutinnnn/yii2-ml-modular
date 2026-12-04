@@ -13,8 +13,8 @@ class StatuteSearch extends Statute
     public function rules(): array
     {
         return [
-            [['id', 'status'], 'integer'],
-            [['title'], 'safe'],
+            [['id', 'status','type'], 'integer'],
+            [['title','type'], 'safe'],
         ];
     }
 

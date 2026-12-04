@@ -35,6 +35,11 @@ $this->params['breadcrumbs'][] = $this->title;
                                     'value' => static fn($model) => TranslationModel::getDisplayTitle($model),
                             ],
                             [
+                                    'attribute' => 'type',
+                                    'filter' => Statute::optsType(),
+                                    'value' => static fn($model) => Statute::getTypeLabel($model->type),
+                            ],
+                            [
                                     'attribute' => 'status',
                                     'filter' => StatusList::statusOptionsShort(),
                                     'value' => static fn($model) => StatusList::getStatusLabel($model->status),

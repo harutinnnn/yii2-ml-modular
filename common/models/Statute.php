@@ -11,12 +11,23 @@ use Yii;
  * @property int $status
  * @property string|null $file
  * @property int $created_at
- * @property int|null $update_at
+ * @property int|null $updated_at
+ * @property string|null $type
  *
  * @property StatuteMl[] $statuteMls
  */
 class Statute extends \yii\db\ActiveRecord
 {
+
+    const TYPE_STATUTE = 'statute';
+    const TYPE_INTERNAL_REGULATIONS = 'internal_regulations';
+    const TYPE_STRATEGIC_PLANS = 'strategic_plans';
+    const TYPE_QUALITY_ASSURANCE_SYSTEM = 'quality_assurance_system';
+    const TYPE_REPORTS = 'reports';
+    const TYPE_INTERNATIONAL_ACCREDITATION = 'international_accreditation';
+    const TYPE_BUDGET_AND_REPORTS = 'budget_and_reports';
+    const TYPE_PROCUREMENT = 'procurement';
+    const TYPE_JOB_VACANCIES = 'job_vacancies';
 
     const PER_PAGE = 10;
 
@@ -35,9 +46,12 @@ class Statute extends \yii\db\ActiveRecord
     {
         return [
             [['file', 'updated_at'], 'default', 'value' => null],
+            [['type'], 'default', 'value' => 'statute'],
             [['status'], 'default', 'value' => 0],
+            [['type'], 'string'],
             [['status', 'created_at', 'updated_at'], 'integer'],
             [['file'], 'string', 'max' => 255],
+            ['type', 'in', 'range' => array_keys(self::optsType())],
         ];
     }
 
@@ -65,6 +79,34 @@ class Statute extends \yii\db\ActiveRecord
         return $this->hasMany(StatuteMl::class, ['parent_id' => 'id'])->indexBy('lang');
     }
 
+    /**
+     * column type ENUM value labels
+     * @return string[]
+     */
+    public static function optsType()
+    {
+        return [
+            self::TYPE_STATUTE => 'Statute',
+            self::TYPE_INTERNAL_REGULATIONS => 'Internal regulations',
+            self::TYPE_STRATEGIC_PLANS => 'Strategic plans',
+            self::TYPE_QUALITY_ASSURANCE_SYSTEM => 'Quality assurance system',
+            self::TYPE_REPORTS => 'Reports',
+            self::TYPE_INTERNATIONAL_ACCREDITATION => 'International accreditation',
+            self::TYPE_BUDGET_AND_REPORTS => 'Budget and reports',
+            self::TYPE_PROCUREMENT => 'Procurement',
+            self::TYPE_JOB_VACANCIES => 'Job vacancies',
+        ];
+    }
+
+    public static function getTypeLabel($type = null): string
+    {
+
+        if ($type === null) {
+            return self::optsType();
+        }
+
+        return self::optsType()[$type] ?? 'Unknown';
+    }
 
     public function beforeSave($insert)
     {

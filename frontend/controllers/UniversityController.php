@@ -217,7 +217,9 @@ class UniversityController extends MyController
     public function actionStatute()
     {
 
-        $query = Statute::find()->orderBy(['created_at' => SORT_DESC]);
+        $query = Statute::find()
+            ->where(['type' => Statute::TYPE_STATUTE])
+            ->orderBy(['created_at' => SORT_DESC]);
 
         $dataProvider = new ActiveDataProvider([
             'query' => $query,

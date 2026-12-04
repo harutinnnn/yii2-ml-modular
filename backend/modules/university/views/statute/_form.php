@@ -34,6 +34,10 @@ $csrfToken = Yii::$app->request->csrfToken;
                     <?= $form->field($model, 'status')->dropDownList(StatusList::statusOptionsShort()) ?>
                 </div>
 
+                <div class="col-md-6">
+                    <?= $form->field($model, 'type')->dropDownList(Statute::optsType()) ?>
+                </div>
+
 
                 <div class="col-md-12" id="file-box">
                     <?= $form->field($model, 'statuteFile')->fileInput() ?>

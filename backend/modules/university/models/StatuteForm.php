@@ -15,6 +15,7 @@ class StatuteForm extends Model
 {
     public ?Statute $statute = null;
     public int $status = StatusList::STATUS_ACTIVE;
+    public string $type = Statute::TYPE_STATUTE;
     public int $id = 0;
     public string $file = '';
     public array $translations = [];
@@ -31,6 +32,7 @@ class StatuteForm extends Model
         if ($this->statute !== null) {
             $this->id = (int)$statute->id;
             $this->status = (int)$this->statute->status;
+            $this->type = (int)$this->statute->type;
             $this->file = (string)$this->statute->file;
             foreach ($this->statute->translations as $translation) {
                 $this->translations[$translation->lang] = [
@@ -52,10 +54,12 @@ class StatuteForm extends Model
         return [
             [['status'], 'required'],
             [['status'], 'integer'],
+            [['type'], 'string'],
             [['status'], 'in', 'range' => array_keys(StatusList::statusOptionsShort())],
+            [['type'], 'in', 'range' => array_keys(Statute::optsType())],
             [['translations'], 'safe'],
             [['translations'], 'validateTranslations'],
-            [['statuteFile'], 'file', 'skipOnEmpty' => true, 'extensions' => ['pdf', 'docx', 'doc','xls','xlsx']],
+            [['statuteFile'], 'file', 'skipOnEmpty' => true, 'extensions' => ['pdf', 'docx', 'doc', 'xls', 'xlsx']],
         ];
     }
 
@@ -63,6 +67,7 @@ class StatuteForm extends Model
     {
         return [
             'status' => 'Status',
+            'type' => 'Type',
             'file' => 'File',
             'statuteFile' => 'File'
         ];
@@ -85,6 +90,7 @@ class StatuteForm extends Model
 
         $this->statuteFile = UploadedFile::getInstance($this, 'statuteFile');
 
+
         if (!$this->validate()) {
             return false;
         }
@@ -92,8 +98,12 @@ class StatuteForm extends Model
 
         $statute = $this->statute ?? new Statute();
         $statute->status = $this->status;
+        $statute->type = $this->type;
 
-        $statute->file = $this->saveUpload($this->statuteFile);
+
+        if ($this->statuteFile) {
+            $statute->file = $this->saveUpload($this->statuteFile);
+        }
 
         $transaction = Yii::$app->db->beginTransaction();
 

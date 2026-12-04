@@ -177,6 +177,7 @@ class UniversityController extends MyController
             ]
         );
     }
+
     public function actionAdministrativeUnits()
     {
 
@@ -214,11 +215,17 @@ class UniversityController extends MyController
     }
 
 
-    public function actionStatute()
+    public function actionDocuments($documentType = null)
     {
 
+
+        $type = Statute::checkSlugType($documentType);
+        if (!$type) {
+            return $this->redirect('/' . Yii::$app->globalData->lang);
+        }
+
         $query = Statute::find()
-            ->where(['type' => Statute::TYPE_STATUTE])
+            ->where(['type' => $type])
             ->orderBy(['created_at' => SORT_DESC]);
 
         $dataProvider = new ActiveDataProvider([

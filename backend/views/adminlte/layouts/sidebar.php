@@ -24,7 +24,7 @@ $menuItems = [
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'centers-and-laboratories'
                         ],
-                        ['label' => 'Statute', 'icon' => 'shield-alt', 'url' => ['/university/statute/index'],
+                        ['label' => 'Documents', 'icon' => 'file-alt', 'url' => ['/university/statute/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'statute'
                         ],

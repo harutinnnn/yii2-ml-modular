@@ -126,4 +126,40 @@ class Statute extends \yii\db\ActiveRecord
         return true;
     }
 
+    public static function checkSlugType($documentType)
+    {
+
+        switch ($documentType) {
+            case 'statute':
+                return self::TYPE_STATUTE;
+                break;
+            case 'internal-settings':
+                return self::TYPE_INTERNAL_REGULATIONS;
+                break;
+            case 'strategic-plans':
+                return self::TYPE_STRATEGIC_PLANS;
+                break;
+            case 'quality-system':
+                return self::TYPE_QUALITY_ASSURANCE_SYSTEM;
+                break;
+            case 'reports':
+                return self::TYPE_INTERNATIONAL_ACCREDITATION;
+                break;
+            case 'international-accreditation':
+                return self::TYPE_BUDGET_AND_REPORTS;
+                break;
+            case 'budget-and-reports':
+                return self::TYPE_PROCUREMENT;
+                break;
+            case 'contact-procurement':
+                return self::TYPE_JOB_VACANCIES;
+                break;
+            case 'jobs':
+                return self::TYPE_STATUTE;
+                break;
+            default:
+                return false;
+        }
+    }
+
 }

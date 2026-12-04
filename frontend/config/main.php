@@ -81,7 +81,7 @@ return [
                 '<language:(en|ru|am)>/about-the-university/chair/<id>' => 'university/chair',
                 '<language:(en|ru|am)>/about-the-university/faculties' => 'university/faculties',
                 '<language:(en|ru|am)>/about-the-university/chairs' => 'university/chairs',
-                '<language:(en|ru|am)>/about-the-university/statute' => 'university/statute',
+                '<language:(en|ru|am)>/about-the-university/<documentType:(statute|internal-settings|strategic-plans|quality-system|reports|international-accreditation|budget-and-reports|contact-procurement|jobs)>' => 'university/documents',
 
 
                 '<language:(en|ru|am)>/<controller>/all-educational-programs' => 'education/all-programs',

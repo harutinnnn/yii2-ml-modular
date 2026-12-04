@@ -39,7 +39,7 @@ $languages = ArrayHelper::map(Language::find()->all(), 'code', 'name');
 
         <?php if (isset($sideMenuList) && !empty($sideMenuList)): ?>
             <aside>
-                <div class="meta-label">Արագ հղումներ</div>
+                <div class="meta-label"><?= I18n::translate('quick_links') ?></div>
                 <div class="link-list">
                     <?php foreach ($sideMenuList as $sideMenu): ?>
                         <a href="<?= $sideMenu['url'] ?>"><span><?= $sideMenu['title'] ?></span></a>

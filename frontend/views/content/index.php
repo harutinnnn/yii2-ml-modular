@@ -1,5 +1,6 @@
 <?php
 
+use common\components\I18n;
 use common\models\TranslationModel;
 
 $content = $this->context->pageData['content'];
@@ -46,7 +47,7 @@ $menuObj = $this->context->pageData['menuObj'];
 
             <?php if (isset($sideMenuList) && !empty($sideMenuList)): ?>
                 <aside>
-                    <div class="meta-label">Արագ հղումներ</div>
+                    <div class="meta-label"><?= I18n::translate('quick_links') ?></div>
                     <div class="link-list">
                         <?php foreach ($sideMenuList as $sideMenu): ?>
 

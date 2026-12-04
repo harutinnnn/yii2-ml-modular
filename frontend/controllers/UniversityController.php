@@ -12,10 +12,12 @@ use common\models\Chairs;
 use common\models\EducationLevels;
 use common\models\Faculties;
 use common\models\PageBlockItem;
+use common\models\Statute;
 use common\models\TranslationModel;
 use common\models\UniversityStructure;
 use common\models\User;
 use Yii;
+use yii\data\ActiveDataProvider;
 
 /**
  * Site controller
@@ -189,6 +191,47 @@ class UniversityController extends MyController
         return $this->render('administrative-units',
             [
                 'pageBlockItems' => $pageBlockItems
+            ]
+        );
+    }
+
+    public function actionBranches()
+    {
+
+        $pageBlock = $this->pageData['menuObj']->pageBlock ?? null;
+
+        $pageBlockItems = [];
+        if (!empty($pageBlock)) {
+            $pageBlockItems = PageBlockItem::find()->where(['page_block_id' => $pageBlock->id])->orderBy(['pos' => SORT_ASC])->all();
+        }
+
+
+        return $this->render('branches',
+            [
+                'pageBlockItems' => $pageBlockItems
+            ]
+        );
+    }
+
+
+    public function actionStatute()
+    {
+
+        $query = Statute::find()->orderBy(['created_at' => SORT_DESC]);
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => Statute::PER_PAGE,
+                'pageSizeParam' => false,
+                'forcePageParam' => false,
+            ],
+        ]);
+
+        return $this->render('statute',
+            [
+                'statutes' => $dataProvider->getModels(),
+                'pagination' => $dataProvider->pagination,
             ]
         );
     }

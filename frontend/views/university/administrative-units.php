@@ -1,4 +1,5 @@
 <?php
+use common\components\I18n;
 ?>
 
 <section class="inner-section white">
@@ -6,7 +7,7 @@
         <div class="eyebrow red"><?= I18n::translate('sections') ?></div>
         <h2 class="display-inner"><?= I18n::translate('administrative_departments') ?></h2>
         <div class="cards">
-            <?php use common\components\I18n;
+            <?php
             use common\components\NumberHelper;
             use common\models\TranslationModel;
 

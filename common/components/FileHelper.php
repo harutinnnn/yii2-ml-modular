@@ -23,8 +23,13 @@ class FileHelper
             case 'xlsx':
                 return '/images/file-types/xlsx.png';
         }
+    }
 
 
+    public static function fileType($file): string
+    {
+        $fileExpl = explode('.', $file);
+        return end($fileExpl);
     }
 
 }

@@ -76,10 +76,12 @@ return [
                 '<language:(en|ru|am)>/about-the-university/university-structure' => 'university/university-structure',
                 '<language:(en|ru|am)>/about-the-university/centers-and-laboratories' => 'university/centers-and-laboratories',
                 '<language:(en|ru|am)>/about-the-university/administrative-units' => 'university/administrative-units',
+                '<language:(en|ru|am)>/about-the-university/branches' => 'university/branches',
                 '<language:(en|ru|am)>/about-the-university/faculties/<id>' => 'university/view',
                 '<language:(en|ru|am)>/about-the-university/chair/<id>' => 'university/chair',
                 '<language:(en|ru|am)>/about-the-university/faculties' => 'university/faculties',
                 '<language:(en|ru|am)>/about-the-university/chairs' => 'university/chairs',
+                '<language:(en|ru|am)>/about-the-university/statute' => 'university/statute',
 
 
                 '<language:(en|ru|am)>/<controller>/all-educational-programs' => 'education/all-programs',

@@ -9,6 +9,7 @@ use Yii;
  *
  * @property int $id
  * @property int $user_id
+ * @property string $user_type
  * @property string|null $action
  * @property string|null $entity_type
  * @property int|null $entity_id
@@ -61,11 +62,11 @@ class ActionLogs extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['action', 'entity_type', 'entity_id', 'description', 'old_values', 'new_values', 'ip_address', 'user_agent', 'request_method', 'request_url'], 'default', 'value' => null],
+            [['action', 'user_type','entity_type', 'entity_id', 'description', 'old_values', 'new_values', 'ip_address', 'user_agent', 'request_method', 'request_url'], 'default', 'value' => null],
             [['user_id'], 'default', 'value' => 0],
             [['user_id', 'entity_id'], 'integer'],
             [['old_values', 'new_values', 'created_at'], 'safe'],
-            [['action', 'entity_type', 'description'], 'string', 'max' => 255],
+            [['action', 'entity_type', 'description','user_type'], 'string', 'max' => 255],
             [['ip_address'], 'string', 'max' => 45],
             [['user_agent'], 'string', 'max' => 500],
             [['request_method'], 'string', 'max' => 10],
@@ -84,6 +85,7 @@ class ActionLogs extends \yii\db\ActiveRecord
             'user_id' => 'User ID',
             'action' => 'Action',
             'entity_type' => 'Entity Type',
+            'user_type' => 'User Type',
             'entity_id' => 'Entity ID',
             'description' => 'Description',
             'old_values' => 'Old Values',
@@ -100,6 +102,7 @@ class ActionLogs extends \yii\db\ActiveRecord
     public static function log(
         string  $action,
         ?string $entityType = null,
+        ?string $userEntityType = null,
         ?int    $entityId = null,
         array   $oldValues = [],
         array   $newValues = [],
@@ -114,6 +117,7 @@ class ActionLogs extends \yii\db\ActiveRecord
 
         $model->action = $action;
         $model->entity_type = $entityType;
+        $model->user_type = $userEntityType;
         $model->entity_id = $entityId;
         $model->description = $description;
 

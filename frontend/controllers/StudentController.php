@@ -92,6 +92,7 @@ class StudentController extends MyController
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'StudentDataForm',
                 EntityTypes::STUDENT,
                 $studentDataModel->id,
                 $changedValues,

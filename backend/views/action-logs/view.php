@@ -36,23 +36,33 @@ $badge = $actionColors[$model->action] ?? 'dark';
             <div>
                 <div class="d-flex align-items-center gap-2" style="gap:10px">
 
+                    <?php if ($model->user_type): ?>
+                        <span class="fw-semibold">
+                        User role:
+                    </span>
+                        <span class="text-muted badge bg-warning">
+                            <?= Html::encode($model->user_type) ?>
+                        </span>
+                    <?php endif; ?>
+
+                    <span class="fw-semibold">
+                        Action:
+                    </span>
                     <span class="badge bg-<?= $badge ?>">
                         <?= Html::encode(strtoupper($model->action)) ?>
                     </span>
 
                     <?php if ($model->entity_type): ?>
                         <span class="fw-semibold">
+                            Entity:
+                        </span>
+                        <span class="text-muted badge bg-success">
                             <?= Html::encode(
                                     ucwords(str_replace('_', ' ', $model->entity_type))
                             ) ?>
                         </span>
                     <?php endif; ?>
 
-                    <?php if ($model->entity_id): ?>
-                        <span class="text-muted">
-                            #<?= Html::encode($model->entity_id) ?>
-                        </span>
-                    <?php endif; ?>
 
                 </div>
             </div>
@@ -100,7 +110,7 @@ $badge = $actionColors[$model->action] ?? 'dark';
                             $oldValue = $oldValues[$field] ?? null;
                             $newValue = $newValues[$field] ?? null;
 
-                            if($oldValue == $newValue){
+                            if ($oldValue == $newValue) {
                                 continue;
                             }
 

@@ -60,6 +60,7 @@ class PageBlockItemController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'PageBlockItem',
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -88,6 +89,7 @@ class PageBlockItemController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'PageBlockItem',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -112,6 +114,7 @@ class PageBlockItemController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'PageBlockItem',
             EntityTypes::ADMIN,
             $form->id,
             [],

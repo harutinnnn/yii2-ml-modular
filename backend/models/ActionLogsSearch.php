@@ -18,7 +18,7 @@ class ActionLogsSearch extends ActionLogs
     {
         return [
             [['id', 'user_id', 'entity_id'], 'integer'],
-            [['action', 'entity_type', 'description', 'old_values', 'new_values', 'ip_address', 'user_agent', 'request_method', 'request_url', 'created_at'], 'safe'],
+            [['action', 'entity_type', 'description', 'user_type','old_values', 'new_values', 'ip_address', 'user_agent', 'request_method', 'request_url', 'created_at'], 'safe'],
         ];
     }
 

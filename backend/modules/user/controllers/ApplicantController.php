@@ -83,6 +83,7 @@ class ApplicantController extends Controller
 
                 ActionLogs::log(
                     ActionLogs::ACTION_CREATE,
+                    'Applicant',
                     EntityTypes::APPLICANT,
                     $model->id,
                     [],
@@ -122,6 +123,7 @@ class ApplicantController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'Applicant',
                 EntityTypes::APPLICANT,
                 $model->id,
                 $changedValues,
@@ -150,6 +152,7 @@ class ApplicantController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'Applicant',
             EntityTypes::ADMIN,
             $form->id,
             [],
@@ -172,6 +175,7 @@ class ApplicantController extends Controller
         $changedValues = $model->attributes;
         ActionLogs::log(
             ActionLogs::ACTION_UPDATE,
+            'Applicant',
             EntityTypes::APPLICANT,
             $model->id,
             $changedValues,

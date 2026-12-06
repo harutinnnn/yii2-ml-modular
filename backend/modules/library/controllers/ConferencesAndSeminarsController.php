@@ -59,6 +59,7 @@ class ConferencesAndSeminarsController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'ConferencesAndSeminars',
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -85,6 +86,7 @@ class ConferencesAndSeminarsController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'ConferencesAndSeminars',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -107,6 +109,7 @@ class ConferencesAndSeminarsController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'ConferencesAndSeminars',
             EntityTypes::ADMIN,
             $form->id,
             [],

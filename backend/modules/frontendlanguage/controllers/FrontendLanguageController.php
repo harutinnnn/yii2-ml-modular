@@ -56,6 +56,7 @@ class FrontendLanguageController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'FrontendLanguage',
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -81,6 +82,7 @@ class FrontendLanguageController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'FrontendLanguage',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -103,6 +105,7 @@ class FrontendLanguageController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'FrontendLanguage',
             EntityTypes::ADMIN,
             $form->id,
             [],

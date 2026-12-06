@@ -79,6 +79,7 @@ class StudentController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'Student',
                 EntityTypes::STUDENT,
                 $model->id,
                 [],
@@ -107,6 +108,7 @@ class StudentController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'Student',
             EntityTypes::ADMIN,
             $form->id,
             [],

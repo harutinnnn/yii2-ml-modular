@@ -83,6 +83,7 @@ class TeacherController extends Controller
 
                 ActionLogs::log(
                     ActionLogs::ACTION_CREATE,
+                    'Teacher',
                     EntityTypes::TEACHER,
                     $model->id,
                     [],
@@ -117,6 +118,7 @@ class TeacherController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'Teacher',
                 EntityTypes::TEACHER,
                 $model->id,
                 [],
@@ -145,6 +147,7 @@ class TeacherController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'Teacher',
             EntityTypes::ADMIN,
             $form->id,
             [],

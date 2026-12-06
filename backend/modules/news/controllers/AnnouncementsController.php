@@ -65,6 +65,7 @@ class AnnouncementsController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'Announcement',
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -97,6 +98,7 @@ class AnnouncementsController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'Announcement',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -125,6 +127,7 @@ class AnnouncementsController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'Announcement',
             EntityTypes::ADMIN,
             $form->id,
             [],

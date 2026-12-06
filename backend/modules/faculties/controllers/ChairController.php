@@ -64,6 +64,7 @@ class ChairController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'Chair',
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -103,6 +104,7 @@ class ChairController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'Chair',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -139,6 +141,7 @@ class ChairController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'Chair',
             EntityTypes::ADMIN,
             $form->id,
             [],

@@ -59,6 +59,7 @@ class EducationLevelsController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'EducationLevels',
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -89,6 +90,7 @@ class EducationLevelsController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'EducationLevels',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -115,6 +117,7 @@ class EducationLevelsController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'EducationLevels',
             EntityTypes::ADMIN,
             $form->id,
             [],

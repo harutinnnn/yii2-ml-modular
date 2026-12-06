@@ -56,6 +56,7 @@ class CentersAndLaboratoriesController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'CentersAndLaboratories',
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -83,6 +84,7 @@ class CentersAndLaboratoriesController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'CentersAndLaboratories',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -105,6 +107,7 @@ class CentersAndLaboratoriesController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'CentersAndLaboratories',
             EntityTypes::ADMIN,
             $form->id,
             [],

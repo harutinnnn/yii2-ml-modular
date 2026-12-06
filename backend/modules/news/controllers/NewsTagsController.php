@@ -57,6 +57,7 @@ class NewsTagsController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'NewsTag',
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -83,6 +84,7 @@ class NewsTagsController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'NewsTag',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -105,6 +107,7 @@ class NewsTagsController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'NewsTag',
             EntityTypes::ADMIN,
             $form->id,
             [],

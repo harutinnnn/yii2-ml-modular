@@ -56,6 +56,7 @@ class ContentController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'ContentForm',
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -82,6 +83,7 @@ class ContentController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'ContentForm',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -104,6 +106,7 @@ class ContentController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'ContentForm',
             EntityTypes::ADMIN,
             $form->id,
             [],

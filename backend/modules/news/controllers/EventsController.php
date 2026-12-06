@@ -61,6 +61,7 @@ class EventsController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'Event',
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -87,6 +88,7 @@ class EventsController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'Event',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -110,6 +112,7 @@ class EventsController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'Event',
             EntityTypes::ADMIN,
             $form->id,
             [],

@@ -58,6 +58,7 @@ class MenuController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'Menu',
                 EntityTypes::ADMIN,
                 $model->id,
                 [],
@@ -81,6 +82,7 @@ class MenuController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'Menu',
                 EntityTypes::ADMIN,
                 $model->id,
                 $changedValues,
@@ -171,6 +173,7 @@ class MenuController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'Menu',
             EntityTypes::ADMIN,
             $form->id,
             [],

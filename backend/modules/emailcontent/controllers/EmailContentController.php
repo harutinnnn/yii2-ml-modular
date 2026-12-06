@@ -56,6 +56,7 @@ class EmailContentController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                "EmailContent",
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -81,6 +82,7 @@ class EmailContentController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'EmailContent',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -104,6 +106,7 @@ class EmailContentController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'EmailContent',
             EntityTypes::ADMIN,
             $form->id,
             [],

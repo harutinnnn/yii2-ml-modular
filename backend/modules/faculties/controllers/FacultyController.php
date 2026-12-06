@@ -60,6 +60,7 @@ class FacultyController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'Faculty',
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -90,6 +91,7 @@ class FacultyController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'Faculty',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -118,6 +120,7 @@ class FacultyController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'Faculty',
             EntityTypes::ADMIN,
             $form->id,
             [],

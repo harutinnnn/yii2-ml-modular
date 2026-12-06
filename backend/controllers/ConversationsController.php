@@ -2,8 +2,10 @@
 
 namespace backend\controllers;
 
+use common\components\EntityTypes;
 use common\components\UserHelper;
 use common\components\UserRoles;
+use common\models\ActionLogs;
 use common\models\ConversationMembers;
 use common\models\Conversations;
 use backend\models\ConversationsSearch;
@@ -97,6 +99,16 @@ class ConversationsController extends Controller
 
         if ($this->request->isPost) {
             if ($model->load($this->request->post()) && $model->save()) {
+
+                ActionLogs::log(
+                    ActionLogs::ACTION_CREATE,
+                    'Conversations',
+                    EntityTypes::ADMIN,
+                    $model->id,
+                    [],
+                    $model->attributes,
+                );
+
                 return $this->redirect(['index']);
             }
         } else {
@@ -128,8 +140,19 @@ class ConversationsController extends Controller
 
         $this->checkUserAccess($model);
 
+        $changedValues = $model->attributes;
 
         if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_UPDATE,
+                'Conversations',
+                EntityTypes::ADMIN,
+                $model->id,
+                $changedValues,
+                $model->attributes,
+            );
+
             return $this->redirect(['index']);
         }
 
@@ -156,7 +179,20 @@ class ConversationsController extends Controller
     {
         $model = $this->findModel($id);
         $this->checkUserAccess($model);
-        $model->delete();
+
+
+        $form = $this->findModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            'Conversations',
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
 
         return $this->redirect(['index']);
     }
@@ -239,7 +275,6 @@ class ConversationsController extends Controller
     public function actionUpdateAssignment()
     {
 
-
         $userId = Yii::$app->request->post('userId');
         $action = Yii::$app->request->post('action');
         $conversation_id = Yii::$app->request->post('conversation_id');
@@ -249,6 +284,7 @@ class ConversationsController extends Controller
         if ($conversation) {
             $user = User::findOne(intval($userId));
             if ($user) {
+
                 if (in_array($action, [Conversations::ACTION_ASSIGN, Conversations::ACTION_REMOVE])) {
 
                     if ($action == Conversations::ACTION_ASSIGN) {
@@ -259,10 +295,29 @@ class ConversationsController extends Controller
                         $conversationMember->user_id = $user->id;
                         $conversationMember->save();
 
+                        ActionLogs::log(
+                            ActionLogs::ACTION_CREATE,
+                            'ConversationMembers',
+                            EntityTypes::ADMIN,
+                            $conversationMember->id,
+                            [],
+                            $conversationMember->attributes,
+                        );
+
                     } else if ($action == Conversations::ACTION_REMOVE) {
 
                         $conversationMember = ConversationMembers::find()->where(['conversation_id' => $conversation->id, 'user_id' => $user->id])->one();
                         $conversationMember->delete();
+
+                        ActionLogs::log(
+                            ActionLogs::ACTION_DELETE,
+                            'ConversationMembers',
+                            EntityTypes::ADMIN,
+                            $conversationMember->id,
+                            [],
+                            $conversationMember->attributes,
+                        );
+
                     }
 
                 }
@@ -287,7 +342,7 @@ class ConversationsController extends Controller
         ) {
 
             if ($model->moderator != Yii::$app->user->id) {
-               return $this->redirect(['/conversations']);
+                return $this->redirect(['/conversations']);
             }
         }
 

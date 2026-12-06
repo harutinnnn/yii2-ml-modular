@@ -56,6 +56,7 @@ class StatuteController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'Statute/Documents',
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -82,6 +83,7 @@ class StatuteController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'Statute/Documents',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -105,6 +107,7 @@ class StatuteController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'Statute/Documents',
             EntityTypes::ADMIN,
             $form->id,
             [],

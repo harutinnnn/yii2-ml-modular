@@ -56,6 +56,7 @@ class UniversityStructureController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'UniversityStructure',
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -84,6 +85,7 @@ class UniversityStructureController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'UniversityStructure',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -107,6 +109,7 @@ class UniversityStructureController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'UniversityStructure',
             EntityTypes::ADMIN,
             $form->id,
             [],

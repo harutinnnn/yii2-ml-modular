@@ -57,6 +57,7 @@ class LibraryModuleController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'LibraryModule',
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -87,6 +88,7 @@ class LibraryModuleController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'LibraryModule',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -113,6 +115,7 @@ class LibraryModuleController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'LibraryModule',
             EntityTypes::ADMIN,
             $form->id,
             [],

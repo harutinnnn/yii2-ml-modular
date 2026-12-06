@@ -58,6 +58,7 @@ class StatusController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'Statuses',
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -84,6 +85,7 @@ class StatusController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'Statuses',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -106,6 +108,7 @@ class StatusController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'Statuses',
             EntityTypes::ADMIN,
             $form->id,
             [],

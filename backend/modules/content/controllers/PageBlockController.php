@@ -56,6 +56,7 @@ class PageBlockController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'PageBlock',
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -82,6 +83,7 @@ class PageBlockController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'PageBlock',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -104,6 +106,7 @@ class PageBlockController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'PageBlock',
             EntityTypes::ADMIN,
             $form->id,
             [],

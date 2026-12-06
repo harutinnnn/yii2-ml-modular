@@ -97,6 +97,7 @@ class LecturersController extends MyController
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'TeacherDataForm',
                 EntityTypes::TEACHER,
                 $teacherDataForm->id,
                 $changedValues,

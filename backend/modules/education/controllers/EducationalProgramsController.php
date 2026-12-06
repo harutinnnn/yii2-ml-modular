@@ -65,6 +65,7 @@ class EducationalProgramsController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'EducationalProgram',
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -94,6 +95,7 @@ class EducationalProgramsController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'EducationalProgram',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -120,6 +122,7 @@ class EducationalProgramsController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'EducationalProgram',
             EntityTypes::ADMIN,
             $form->id,
             [],
@@ -164,6 +167,7 @@ class EducationalProgramsController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'EducationPlan',
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -191,6 +195,7 @@ class EducationalProgramsController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'EducationPlan',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -215,6 +220,7 @@ class EducationalProgramsController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'EducationPlan',
             EntityTypes::ADMIN,
             $form->id,
             [],

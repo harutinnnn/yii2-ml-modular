@@ -58,6 +58,7 @@ class LibraryItemController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'LibraryItem',
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -85,6 +86,7 @@ class LibraryItemController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'LibraryItem',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -111,6 +113,7 @@ class LibraryItemController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'LibraryItem',
             EntityTypes::ADMIN,
             $form->id,
             [],

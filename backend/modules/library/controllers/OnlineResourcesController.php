@@ -56,6 +56,7 @@ class OnlineResourcesController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'OnlineResources',
                 EntityTypes::ADMIN,
                 $form->id,
                 [],
@@ -82,6 +83,7 @@ class OnlineResourcesController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'OnlineResources',
                 EntityTypes::ADMIN,
                 $form->id,
                 $changedValues,
@@ -105,6 +107,7 @@ class OnlineResourcesController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'OnlineResources',
             EntityTypes::ADMIN,
             $form->id,
             [],

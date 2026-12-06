@@ -49,6 +49,7 @@ class SettingController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'Setting',
                 EntityTypes::ADMIN,
                 $model->id,
                 [],
@@ -72,6 +73,7 @@ class SettingController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'Setting',
                 EntityTypes::ADMIN,
                 $model->id,
                 $changedValues,
@@ -94,6 +96,7 @@ class SettingController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'Setting',
             EntityTypes::ADMIN,
             $form->id,
             [],

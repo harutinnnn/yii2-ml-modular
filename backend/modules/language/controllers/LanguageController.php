@@ -55,6 +55,7 @@ class LanguageController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'Language',
                 EntityTypes::ADMIN,
                 $model->id,
                 [],
@@ -80,6 +81,7 @@ class LanguageController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'Language',
                 EntityTypes::ADMIN,
                 $model->id,
                 $changedValues,
@@ -102,6 +104,7 @@ class LanguageController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'Language',
             EntityTypes::ADMIN,
             $form->id,
             [],

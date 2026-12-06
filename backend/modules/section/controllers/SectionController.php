@@ -49,6 +49,7 @@ class SectionController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_CREATE,
+                'Section',
                 EntityTypes::ADMIN,
                 $model->id,
                 [],
@@ -71,6 +72,7 @@ class SectionController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'Section',
                 EntityTypes::ADMIN,
                 $model->id,
                 $changedValues,
@@ -90,6 +92,7 @@ class SectionController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'Section',
             EntityTypes::ADMIN,
             $form->id,
             [],

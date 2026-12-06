@@ -84,6 +84,7 @@ class SiteController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_LOGIN,
+                'LoginForm',
                 null
             );
 
@@ -107,7 +108,7 @@ class SiteController extends Controller
     {
         ActionLogs::log(
             ActionLogs::ACTION_LOGOUT,
-            null
+            'LoginForm'
         );
 
 

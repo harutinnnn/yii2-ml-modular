@@ -23,7 +23,6 @@ $this->params['breadcrumbs'][] = $this->title;
                     'tableOptions' => ['class' => 'table table-hover mb-0'],
                     'layout' => "{items}\n<div class=\"card-footer clearfix\">{summary}{pager}</div>",
                     'columns' => [
-                            ['class' => 'yii\grid\SerialColumn'],
                             [
                                     'attribute' => 'user_id',
                                     'label' => 'User made changes',
@@ -40,8 +39,9 @@ $this->params['breadcrumbs'][] = $this->title;
                                             'prompt' => 'All',
                                     ],
                             ],
+                            'entity_type',
                             [
-                                    'attribute' => 'entity_type',
+                                    'attribute' => 'user_type',
                                     'filter' => EntityTypes::getEntityTypes(),
                                     'filterInputOptions' => [
                                             'class' => 'form-control',

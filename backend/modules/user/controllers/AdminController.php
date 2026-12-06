@@ -76,6 +76,7 @@ class AdminController extends Controller
 
                 ActionLogs::log(
                     ActionLogs::ACTION_CREATE,
+                    'AdminUser',
                     EntityTypes::ADMIN,
                     $model->id,
                     [],
@@ -92,6 +93,7 @@ class AdminController extends Controller
 
                 ActionLogs::log(
                     ActionLogs::ACTION_CREATE,
+                    'AdminUser',
                     EntityTypes::ADMIN,
                     $model->id,
                     [],
@@ -126,6 +128,7 @@ class AdminController extends Controller
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
+                'AdminUser',
                 EntityTypes::ADMIN,
                 $model->id,
                 $changedValues,
@@ -153,6 +156,7 @@ class AdminController extends Controller
 
         ActionLogs::log(
             ActionLogs::ACTION_DELETE,
+            'AdminUser',
             EntityTypes::ADMIN,
             $form->id,
             [],

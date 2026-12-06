@@ -34,7 +34,12 @@ $this->params['breadcrumbs'][] = $this->title;
                                     'attribute' => 'moderator',
                                     'filter' => $moderators,
                                     'value' => function ($model) {
-                                        return UserHelper::getUserName($model->moderator_);
+                                        if ($model->moderator_) {
+
+                                            return UserHelper::getUserName($model->moderator_);
+                                        } else {
+                                            return '';
+                                        }
                                     },
                             ],
                             [

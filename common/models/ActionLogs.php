@@ -62,11 +62,11 @@ class ActionLogs extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['action', 'user_type','entity_type', 'entity_id', 'description', 'old_values', 'new_values', 'ip_address', 'user_agent', 'request_method', 'request_url'], 'default', 'value' => null],
+            [['action', 'user_type', 'entity_type', 'entity_id', 'description', 'old_values', 'new_values', 'ip_address', 'user_agent', 'request_method', 'request_url'], 'default', 'value' => null],
             [['user_id'], 'default', 'value' => 0],
             [['user_id', 'entity_id'], 'integer'],
             [['old_values', 'new_values', 'created_at'], 'safe'],
-            [['action', 'entity_type', 'description','user_type'], 'string', 'max' => 255],
+            [['action', 'entity_type', 'description', 'user_type'], 'string', 'max' => 255],
             [['ip_address'], 'string', 'max' => 45],
             [['user_agent'], 'string', 'max' => 500],
             [['request_method'], 'string', 'max' => 10],
@@ -109,6 +109,14 @@ class ActionLogs extends \yii\db\ActiveRecord
         ?string $description = null
     ): bool
     {
+        $roles = array_keys(
+            Yii::$app->authManager->getRolesByUser(Yii::$app->user->id)
+        );
+
+        if (!empty($roles)) {
+            $userEntityType = implode(', ', $roles);
+        }
+
         $model = new self();
 
         $model->user_id = Yii::$app->user->isGuest

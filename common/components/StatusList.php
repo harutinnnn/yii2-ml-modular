@@ -24,9 +24,9 @@ class StatusList
             self::STATUS_PUBLISHED => 'Published',
         ];
 
-        if ($status === null) {
-            return $statuses;
-        }
+//        if ($status === null) {
+//            return $statuses;
+//        }
 
         return $statuses[$status] ?? 'Unknown';
     }

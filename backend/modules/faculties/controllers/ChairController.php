@@ -5,7 +5,9 @@ namespace backend\modules\faculties\controllers;
 use backend\modules\faculties\models\ChairsForm;
 use backend\modules\faculties\models\ChairsSearch;
 use backend\modules\user\models\User;
+use common\components\EntityTypes;
 use common\components\UserRoles;
+use common\models\ActionLogs;
 use common\models\Chairs;
 use common\models\EducationalPrograms;
 use common\models\Faculties;
@@ -59,6 +61,15 @@ class ChairController extends Controller
         $form = new ChairsForm();
 
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                [],
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Chair created.');
 
             return $this->redirect(['index']);
@@ -86,8 +97,18 @@ class ChairController extends Controller
     public function actionUpdate(int $id): string|Response
     {
         $form = new ChairsForm($this->findModel($id));
+        $changedValues = $form->attributes;
 
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_UPDATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                $changedValues,
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Chair updated.');
 
             return $this->redirect(['index']);
@@ -114,7 +135,18 @@ class ChairController extends Controller
 
     public function actionDelete(int $id): Response
     {
-        $this->findModel($id)->delete();
+        $form = $this->findModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
+
         Yii::$app->session->setFlash('success', 'Chair deleted.');
 
         return $this->redirect(['index']);

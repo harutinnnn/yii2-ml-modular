@@ -74,6 +74,15 @@ class AdminController extends Controller
             if ($model->load($this->request->post()) && $model->save()) {
 
 
+                ActionLogs::log(
+                    ActionLogs::ACTION_CREATE,
+                    EntityTypes::ADMIN,
+                    $model->id,
+                    [],
+                    $model->attributes,
+                );
+
+
                 $auth = Yii::$app->authManager;
 
                 $role = $auth->getRole(UserRoles::ADMIN);
@@ -140,7 +149,17 @@ class AdminController extends Controller
      */
     public function actionDelete($id)
     {
-        $this->findModel($id)->delete();
+        $form = $this->findModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
 
         return $this->redirect(['index']);
     }

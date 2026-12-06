@@ -12,6 +12,7 @@ use yii\helpers\ArrayHelper;
 
 class FacultiesForm extends Model
 {
+    public $id;
     public ?Faculties $faculties = null;
     public int $status = Faculties::STATUS_PUBLISHED;
     public int $pos = 1;
@@ -26,6 +27,7 @@ class FacultiesForm extends Model
         parent::__construct($config);
 
         if ($this->faculties !== null) {
+            $this->id = (int)$this->faculties->id;
             $this->status = (int)$this->faculties->status;
             $this->pos = (int)$this->faculties->pos;
             foreach ($this->faculties->translations as $translation) {
@@ -139,6 +141,7 @@ class FacultiesForm extends Model
                 }
             }
 
+            $this->id = $faculties->id;
             $transaction->commit();
             $this->faculties = $faculties;
 

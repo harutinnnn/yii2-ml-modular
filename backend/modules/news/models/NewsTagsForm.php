@@ -11,6 +11,7 @@ use yii\base\Model;
 
 class NewsTagsForm extends Model
 {
+    public $id;
     public ?NewsTags $news_tags = null;
     public int $status = StatusList::STATUS_PUBLISHED;
     public array $translations = [];
@@ -23,6 +24,8 @@ class NewsTagsForm extends Model
         parent::__construct($config);
 
         if ($this->news_tags !== null) {
+
+            $this->id = (int)$this->news_tags->id;
             $this->status = (int) $this->news_tags->status;
             foreach ($this->news_tags->translations as $translation) {
                 $this->translations[$translation->lang] = [
@@ -106,6 +109,7 @@ class NewsTagsForm extends Model
                 }
             }
 
+            $this->id = $news_tags->id;
             $transaction->commit();
             $this->news_tags = $news_tags;
 

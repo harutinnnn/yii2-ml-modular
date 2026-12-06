@@ -129,6 +129,7 @@ class CentersAndLaboratoriesForm extends Model
                 }
             }
 
+            $this->id = $centers_and_laboratories->id;
             $transaction->commit();
             $this->centers_and_laboratories = $centers_and_laboratories;
 

@@ -14,6 +14,7 @@ use yii\web\UploadedFile;
 
 class AnnouncementsForm extends Model
 {
+    public $id;
     public ?Announcements $announcements = null;
     public int $status = Announcements::STATUS_PUBLISHED;
     public int $category_id = 0;
@@ -32,6 +33,8 @@ class AnnouncementsForm extends Model
         parent::__construct($config);
 
         if ($this->announcements !== null) {
+
+            $this->id = (int)$this->announcements->id;
             $this->status = (int)$this->announcements->status;
             $this->category_id = (int)$this->announcements->category_id;
             $this->date = (string)$this->announcements->date;
@@ -169,6 +172,7 @@ class AnnouncementsForm extends Model
                 }
             }
 
+            $this->id = $announcements->id;
             $transaction->commit();
             $this->announcements = $announcements;
 

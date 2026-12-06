@@ -14,6 +14,7 @@ use yii\web\UploadedFile;
 
 class NewsForm extends Model
 {
+    public $id;
     public ?News $news = null;
     public int $status = News::STATUS_PUBLISHED;
     public int $category_id = 0;
@@ -32,6 +33,8 @@ class NewsForm extends Model
         parent::__construct($config);
 
         if ($this->news !== null) {
+
+            $this->id = (int)$this->news->id;
             $this->status = (int)$this->news->status;
             $this->category_id = (int)$this->news->category_id;
             $this->date = (string)$this->news->date;
@@ -169,6 +172,7 @@ class NewsForm extends Model
                 }
             }
 
+            $this->id = $news->id;
             $transaction->commit();
             $this->news = $news;
 

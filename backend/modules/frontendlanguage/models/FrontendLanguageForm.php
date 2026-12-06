@@ -10,6 +10,7 @@ use yii\base\Model;
 
 class FrontendLanguageForm extends Model
 {
+    public $id;
     public ?FrontendLanguage $frontendLanguage = null;
     public string $key = '';
     public int $status = FrontendLanguage::STATUS_PUBLISHED;
@@ -24,6 +25,7 @@ class FrontendLanguageForm extends Model
         parent::__construct($config);
 
         if ($this->frontendLanguage !== null) {
+            $this->id = (int)$this->frontendLanguage->id;
             $this->key = $this->frontendLanguage->key;
             $this->status = (int) $this->frontendLanguage->status;
             $this->type = $this->frontendLanguage->type;
@@ -112,6 +114,7 @@ class FrontendLanguageForm extends Model
                 }
             }
 
+            $this->id = $frontendLanguage->id;
             $transaction->commit();
             $this->frontendLanguage = $frontendLanguage;
 

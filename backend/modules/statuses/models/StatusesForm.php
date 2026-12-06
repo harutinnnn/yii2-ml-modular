@@ -10,6 +10,7 @@ use yii\base\Model;
 
 class StatusesForm extends Model
 {
+    public $id;
     public ?Statuses $statuses = null;
     public int $status = Statuses::STATUS_PUBLISHED;
     public array $translations = [];
@@ -22,6 +23,9 @@ class StatusesForm extends Model
         parent::__construct($config);
 
         if ($this->statuses !== null) {
+
+            $this->id = (int)$this->statuses->id;
+
             $this->status = (int) $this->statuses->status;
 
             foreach ($this->statuses->translations as $translation) {
@@ -104,6 +108,7 @@ class StatusesForm extends Model
                 }
             }
 
+            $this->id = $statuses->id;
             $transaction->commit();
             $this->statuses = $statuses;
 

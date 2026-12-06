@@ -12,6 +12,7 @@ use yii\web\UploadedFile;
 
 class EventsForm extends Model
 {
+    public $id;
     public ?Events $events = null;
     public int $status = Events::STATUS_PUBLISHED;
     public string|null $date = null;
@@ -30,6 +31,8 @@ class EventsForm extends Model
         parent::__construct($config);
 
         if ($this->events !== null) {
+
+            $this->id = (int)$this->events->id;
             $this->status = (int)$this->events->status;
             $this->date = (string)$this->events->date;
             $this->registration_close_date = (string)$this->events->registration_close_date;
@@ -167,6 +170,7 @@ class EventsForm extends Model
                 }
             }
 
+            $this->id = $events->id;
             $transaction->commit();
             $this->events = $events;
 

@@ -3,6 +3,8 @@
 namespace backend\modules\language\controllers;
 
 use backend\modules\language\models\LanguageSearch;
+use common\components\EntityTypes;
+use common\models\ActionLogs;
 use common\models\Language;
 use Yii;
 use yii\filters\AccessControl;
@@ -50,6 +52,14 @@ class LanguageController extends Controller
         $model = new Language();
 
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                EntityTypes::ADMIN,
+                $model->id,
+                [],
+                $model->attributes,
+            );
             Yii::$app->session->setFlash('success', 'Language created.');
 
             return $this->redirect(['index']);
@@ -63,8 +73,19 @@ class LanguageController extends Controller
     public function actionUpdate(int $id): string|Response
     {
         $model = $this->findModel($id);
+        $changedValues = $model->attributes;
 
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
+
+
+            ActionLogs::log(
+                ActionLogs::ACTION_UPDATE,
+                EntityTypes::ADMIN,
+                $model->id,
+                $changedValues,
+                $model->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Language updated.');
 
             return $this->redirect(['index']);
@@ -77,8 +98,17 @@ class LanguageController extends Controller
 
     public function actionDelete(int $id): Response
     {
-        $model = $this->findModel($id);
-        $model->delete();
+        $form = $this->findModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
 
         Yii::$app->session->setFlash('success', 'Language deleted.');
 

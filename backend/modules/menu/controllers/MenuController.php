@@ -3,6 +3,8 @@
 namespace backend\modules\menu\controllers;
 
 use backend\modules\menu\models\MenuForm;
+use common\components\EntityTypes;
+use common\models\ActionLogs;
 use common\models\Menu;
 use common\models\PageBlock;
 use common\models\Section;
@@ -53,6 +55,15 @@ class MenuController extends Controller
     {
         $model = new MenuForm();
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                EntityTypes::ADMIN,
+                $model->id,
+                [],
+                $model->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Menu item created.');
             return $this->redirect(['index']);
         }
@@ -63,7 +74,19 @@ class MenuController extends Controller
     public function actionUpdate(int $id): string|Response
     {
         $model = new MenuForm($this->findModel($id));
+
+        $changedValues = $model->attributes;
+
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_UPDATE,
+                EntityTypes::ADMIN,
+                $model->id,
+                $changedValues,
+                $model->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Menu item updated.');
             return $this->redirect(['index']);
         }
@@ -144,7 +167,18 @@ class MenuController extends Controller
 
     public function actionDelete(int $id): Response
     {
-        $this->findModel($id)->delete();
+        $form = $this->findModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
+
         Yii::$app->session->setFlash('success', 'Menu item deleted.');
         return $this->redirect(['index']);
     }

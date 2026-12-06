@@ -13,9 +13,9 @@ use yii\web\UploadedFile;
 
 class UniversityStructureForm extends Model
 {
+    public int $id = 0;
     public ?UniversityStructure $university_structure = null;
     public int $status = StatusList::STATUS_ACTIVE;
-    public int $id = 0;
     public int $pos = 0;
     public string $url = '';
 
@@ -129,6 +129,7 @@ class UniversityStructureForm extends Model
                 }
             }
 
+            $this->id = $university_structure->id;
             $transaction->commit();
             $this->university_structure = $university_structure;
 

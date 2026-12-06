@@ -4,6 +4,8 @@ namespace backend\modules\statuses\controllers;
 
 use backend\modules\statuses\models\StatusesForm;
 use backend\modules\statuses\models\StatusesSearch;
+use common\components\EntityTypes;
+use common\models\ActionLogs;
 use common\models\Statuses;
 use Yii;
 use yii\helpers\FileHelper;
@@ -53,6 +55,15 @@ class StatusController extends Controller
         $form = new StatusesForm();
 
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                [],
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Status created.');
 
             return $this->redirect(['index']);
@@ -67,7 +78,18 @@ class StatusController extends Controller
     {
         $form = new StatusesForm($this->findModel($id));
 
+        $changedValues = $form->attributes;
+
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_UPDATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                $changedValues,
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Status updated.');
 
             return $this->redirect(['index']);
@@ -80,7 +102,18 @@ class StatusController extends Controller
 
     public function actionDelete(int $id): Response
     {
-        $this->findModel($id)->delete();
+        $form = $this->findModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
+
         Yii::$app->session->setFlash('success', 'Status deleted.');
 
         return $this->redirect(['index']);

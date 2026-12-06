@@ -3,6 +3,8 @@
 namespace backend\modules\settings\controllers;
 
 use backend\modules\settings\models\SettingSearch;
+use common\components\EntityTypes;
+use common\models\ActionLogs;
 use common\models\Setting;
 use Yii;
 use yii\filters\AccessControl;
@@ -44,6 +46,15 @@ class SettingController extends Controller
     {
         $model = new Setting();
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                EntityTypes::ADMIN,
+                $model->id,
+                [],
+                $model->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Setting created.');
             return $this->redirect(['index']);
         }
@@ -54,7 +65,19 @@ class SettingController extends Controller
     public function actionUpdate(int $id): string|Response
     {
         $model = $this->findModel($id);
+
+        $changedValues = $model->attributes;
+
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_UPDATE,
+                EntityTypes::ADMIN,
+                $model->id,
+                $changedValues,
+                $model->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Setting updated.');
             return $this->redirect(['index']);
         }
@@ -67,7 +90,18 @@ class SettingController extends Controller
         throw new NotFoundHttpException('The requested setting does not exist.');
         die;
 
-        $this->findModel($id)->delete();
+        $form = $this->findModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
+
         Yii::$app->session->setFlash('success', 'Setting deleted.');
 
         return $this->redirect(['index']);

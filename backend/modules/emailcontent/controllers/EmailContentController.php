@@ -4,6 +4,8 @@ namespace backend\modules\emailcontent\controllers;
 
 use backend\modules\emailcontent\models\EmailContentForm;
 use backend\modules\emailcontent\models\EmailContentSearch;
+use common\components\EntityTypes;
+use common\models\ActionLogs;
 use common\models\EmailContent;
 use Yii;
 use yii\filters\AccessControl;
@@ -51,6 +53,15 @@ class EmailContentController extends Controller
         $form = new EmailContentForm();
 
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                [],
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Email content created.');
 
             return $this->redirect(['index']);
@@ -64,8 +75,19 @@ class EmailContentController extends Controller
     public function actionUpdate(int $id): string|Response
     {
         $form = new EmailContentForm($this->findModel($id));
+        $changedValues = $form->attributes;
 
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_UPDATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                $changedValues,
+                $form->attributes,
+            );
+
+
             Yii::$app->session->setFlash('success', 'Email content updated.');
 
             return $this->redirect(['index']);
@@ -78,7 +100,18 @@ class EmailContentController extends Controller
 
     public function actionDelete(int $id): Response
     {
-        $this->findModel($id)->delete();
+        $form = $this->findModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
+
         Yii::$app->session->setFlash('success', 'Email content deleted.');
 
         return $this->redirect(['index']);

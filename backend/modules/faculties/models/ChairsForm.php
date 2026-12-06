@@ -15,6 +15,7 @@ use yii\web\UploadedFile;
 
 class ChairsForm extends Model
 {
+    public $id;
     public ?Chairs $chairs = null;
     public int $status = Chairs::STATUS_PUBLISHED;
     public int $pos = 1;
@@ -34,6 +35,7 @@ class ChairsForm extends Model
         parent::__construct($config);
 
         if ($this->chairs !== null) {
+            $this->id = (int)$this->chairs->id;
             $this->status = (int)$this->chairs->status;
             $this->pos = (int)$this->chairs->pos;
             $this->image = $this->chairs->image;
@@ -104,9 +106,6 @@ class ChairsForm extends Model
                 $this->addError("translations[{$language->code}][about_chair]", "About chair is required for {$language->name}.");
             }
 
-//            if ($text === '') {
-//                $this->addError("translations[{$language->code}][text]", "Text is required for {$language->name}.");
-//            }
         }
     }
 
@@ -185,6 +184,7 @@ class ChairsForm extends Model
                 }
             }
 
+            $this->id = $chairs->id;
             $transaction->commit();
             $this->chairs = $chairs;
 

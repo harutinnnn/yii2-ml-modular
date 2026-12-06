@@ -3,6 +3,8 @@
 namespace backend\modules\section\controllers;
 
 use backend\modules\section\models\SectionSearch;
+use common\components\EntityTypes;
+use common\models\ActionLogs;
 use common\models\Section;
 use Yii;
 use yii\filters\AccessControl;
@@ -44,6 +46,14 @@ class SectionController extends Controller
     {
         $model = new Section();
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                EntityTypes::ADMIN,
+                $model->id,
+                [],
+                $model->attributes,
+            );
             Yii::$app->session->setFlash('success', 'Section created.');
             return $this->redirect(['index']);
         }
@@ -54,7 +64,19 @@ class SectionController extends Controller
     public function actionUpdate(int $id): string|Response
     {
         $model = $this->findModel($id);
+
+        $changedValues = $model->attributes;
+
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_UPDATE,
+                EntityTypes::ADMIN,
+                $model->id,
+                $changedValues,
+                $model->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Section updated.');
             return $this->redirect(['index']);
         }
@@ -64,7 +86,18 @@ class SectionController extends Controller
 
     public function actionDelete(int $id): Response
     {
-        $this->findModel($id)->delete();
+        $form = $this->findModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
+
         Yii::$app->session->setFlash('success', 'Section deleted.');
 
         return $this->redirect(['index']);

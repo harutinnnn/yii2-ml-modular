@@ -134,7 +134,7 @@ class LibraryModuleForm extends Model
                     return false;
                 }
             }
-
+            $this->id = $library_module->id;
             $transaction->commit();
             $this->library_module = $library_module;
 

@@ -4,7 +4,9 @@ namespace backend\modules\faculties\controllers;
 
 use backend\modules\faculties\models\FacultiesForm;
 use backend\modules\faculties\models\FacultiesSearch;
+use common\components\EntityTypes;
 use common\components\StatusList;
+use common\models\ActionLogs;
 use common\models\EducationLevels;
 use common\models\Faculties;
 use Yii;
@@ -55,6 +57,15 @@ class FacultyController extends Controller
         $form = new FacultiesForm();
 
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                [],
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Faculty created.');
 
             return $this->redirect(['index']);
@@ -73,8 +84,18 @@ class FacultyController extends Controller
     public function actionUpdate(int $id): string|Response
     {
         $form = new FacultiesForm($this->findModel($id));
+        $changedValues = $form->attributes;
 
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_UPDATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                $changedValues,
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Faculty updated.');
 
             return $this->redirect(['index']);
@@ -93,7 +114,18 @@ class FacultyController extends Controller
 
     public function actionDelete(int $id): Response
     {
-        $this->findModel($id)->delete();
+        $form = $this->findModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
+
         Yii::$app->session->setFlash('success', 'Faculty deleted.');
 
         return $this->redirect(['index']);

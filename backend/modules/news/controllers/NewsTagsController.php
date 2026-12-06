@@ -4,6 +4,8 @@ namespace backend\modules\news\controllers;
 
 use backend\modules\news\models\NewsTagsForm;
 use backend\modules\news\models\NewsTagsSearch;
+use common\components\EntityTypes;
+use common\models\ActionLogs;
 use common\models\NewsTags;
 use Yii;
 use yii\filters\AccessControl;
@@ -52,6 +54,15 @@ class NewsTagsController extends Controller
         $form = new NewsTagsForm();
 
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                [],
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'News tag created.');
 
             return $this->redirect(['index']);
@@ -66,7 +77,18 @@ class NewsTagsController extends Controller
     {
         $form = new NewsTagsForm($this->findModel($id));
 
+        $changedValues = $form->attributes;
+
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_UPDATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                $changedValues,
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'News tag updated.');
 
             return $this->redirect(['index']);
@@ -79,7 +101,18 @@ class NewsTagsController extends Controller
 
     public function actionDelete(int $id): Response
     {
-        $this->findModel($id)->delete();
+        $form = $this->findModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
+
         Yii::$app->session->setFlash('success', 'News tag deleted.');
 
         return $this->redirect(['index']);

@@ -2,6 +2,7 @@
 
 namespace backend\modules\news\models;
 
+use common\components\StatusList;
 use common\models\Language;
 use common\models\NewsCategories;
 use common\models\NewsCategoriesMl;
@@ -12,8 +13,9 @@ use yii\web\UploadedFile;
 
 class NewsCategoriesForm extends Model
 {
+    public $id;
     public ?NewsCategories $news_categories = null;
-    public int $status = NewsCategories::STATUS_PUBLISHED;
+    public int $status = StatusList::STATUS_PUBLISHED;
     public array $translations = [];
 
     private ?array $_languages = null;
@@ -24,6 +26,8 @@ class NewsCategoriesForm extends Model
         parent::__construct($config);
 
         if ($this->news_categories !== null) {
+
+            $this->id = (int)$this->news_categories->id;
             $this->status = (int) $this->news_categories->status;
             foreach ($this->news_categories->translations as $translation) {
                 $this->translations[$translation->lang] = [
@@ -107,6 +111,7 @@ class NewsCategoriesForm extends Model
                 }
             }
 
+            $this->id = $news_categories->id;
             $transaction->commit();
             $this->news_categories = $news_categories;
 

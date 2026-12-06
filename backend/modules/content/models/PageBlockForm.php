@@ -11,6 +11,7 @@ use yii\base\Model;
 
 class PageBlockForm extends Model
 {
+    public $id;
     public ?PageBlock $page_block = null;
     public int $status = StatusList::STATUS_ACTIVE;
     public string $type = PageBlock::TYPE_CART;
@@ -24,6 +25,7 @@ class PageBlockForm extends Model
         parent::__construct($config);
 
         if ($this->page_block !== null) {
+            $this->id = (int)$this->page_block->id;
             $this->status = (int)$this->page_block->status;
             $this->type = (int)$this->page_block->type;
             foreach ($this->page_block->translations as $translation) {
@@ -116,6 +118,7 @@ class PageBlockForm extends Model
                 }
             }
 
+            $this->id = $page_block->id;
             $transaction->commit();
             $this->page_block = $page_block;
 

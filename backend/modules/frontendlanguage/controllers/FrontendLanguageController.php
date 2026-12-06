@@ -4,6 +4,8 @@ namespace backend\modules\frontendlanguage\controllers;
 
 use backend\modules\frontendlanguage\models\FrontendLanguageForm;
 use backend\modules\frontendlanguage\models\FrontendLanguageSearch;
+use common\components\EntityTypes;
+use common\models\ActionLogs;
 use common\models\FrontendLanguage;
 use Yii;
 use yii\filters\AccessControl;
@@ -51,6 +53,15 @@ class FrontendLanguageController extends Controller
         $form = new FrontendLanguageForm();
 
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                [],
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Frontend language item created.');
 
             return $this->redirect(['index']);
@@ -64,8 +75,18 @@ class FrontendLanguageController extends Controller
     public function actionUpdate(int $id): string|Response
     {
         $form = new FrontendLanguageForm($this->findModel($id));
+        $changedValues = $form->attributes;
 
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_UPDATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                $changedValues,
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Frontend language item updated.');
 
             return $this->redirect(['index']);
@@ -78,7 +99,18 @@ class FrontendLanguageController extends Controller
 
     public function actionDelete(int $id): Response
     {
-        $this->findModel($id)->delete();
+        $form = $this->findModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
+
         Yii::$app->session->setFlash('success', 'Frontend language item deleted.');
 
         return $this->redirect(['index']);

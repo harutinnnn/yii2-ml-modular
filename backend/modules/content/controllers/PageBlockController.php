@@ -4,6 +4,8 @@ namespace backend\modules\content\controllers;
 
 use backend\modules\content\models\PageBlockForm;
 use backend\modules\content\models\PageBlockSearch;
+use common\components\EntityTypes;
+use common\models\ActionLogs;
 use common\models\PageBlock;
 use Yii;
 use yii\filters\AccessControl;
@@ -22,7 +24,7 @@ class PageBlockController extends Controller
                 'rules' => [
                     [
                         'allow' => true,
-                        'roles' => ['admin','moderator'],
+                        'roles' => ['admin', 'moderator'],
                     ],
                 ],
             ],
@@ -51,6 +53,15 @@ class PageBlockController extends Controller
         $form = new PageBlockForm();
 
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                [],
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Content created.');
 
             return $this->redirect(['index']);
@@ -65,7 +76,18 @@ class PageBlockController extends Controller
     {
         $form = new PageBlockForm($this->findModel($id));
 
+        $changedValues = $form->attributes;
+
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_UPDATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                $changedValues,
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Content updated.');
 
             return $this->redirect(['index']);
@@ -78,7 +100,18 @@ class PageBlockController extends Controller
 
     public function actionDelete(int $id): Response
     {
-        $this->findModel($id)->delete();
+        $form = $this->findModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
+
         Yii::$app->session->setFlash('success', 'Content deleted.');
 
         return $this->redirect(['index']);

@@ -12,6 +12,7 @@ use yii\web\UploadedFile;
 
 class EducationPlanForm extends Model
 {
+    public $id;
     public ?EducationPlan $education_plan = null;
     public int $status = EducationPlan::STATUS_PUBLISHED;
     public int $pos = 0;
@@ -26,6 +27,7 @@ class EducationPlanForm extends Model
         parent::__construct($config);
 
         if ($this->education_plan !== null) {
+            $this->id = (int)$this->education_plan->id;
             $this->status = (int)$this->education_plan->status;
             $this->pos = (int)$this->education_plan->pos;
             $this->educational_program_id = (int)$this->education_plan->educational_program_id;
@@ -121,6 +123,7 @@ class EducationPlanForm extends Model
 
             }
 
+            $this->id = $education_plan->id;
             $transaction->commit();
             $this->education_plan = $education_plan;
 

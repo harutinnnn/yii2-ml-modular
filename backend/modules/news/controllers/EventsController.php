@@ -5,6 +5,8 @@ namespace backend\modules\news\controllers;
 use backend\modules\news\models\EventMemberRegistrationsSearch;
 use backend\modules\news\models\EventsForm;
 use backend\modules\news\models\EventsSearch;
+use common\components\EntityTypes;
+use common\models\ActionLogs;
 use common\models\EventMemberRegistrations;
 use common\models\Events;
 use Yii;
@@ -56,6 +58,15 @@ class EventsController extends Controller
         $form = new EventsForm();
 
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                [],
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Events created.');
 
             return $this->redirect(['index']);
@@ -70,7 +81,19 @@ class EventsController extends Controller
     {
         $form = new EventsForm($this->findModel($id));
 
+        $changedValues = $form->attributes;
+
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_UPDATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                $changedValues,
+                $form->attributes,
+            );
+
+
             Yii::$app->session->setFlash('success', 'Events updated.');
 
             return $this->redirect(['index']);
@@ -83,7 +106,18 @@ class EventsController extends Controller
 
     public function actionDelete(int $id): Response
     {
-        $this->findModel($id)->delete();
+        $form = $this->findModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
+
         Yii::$app->session->setFlash('success', 'Events deleted.');
 
         return $this->redirect(['index']);

@@ -12,6 +12,7 @@ use yii\web\UploadedFile;
 
 class ContentForm extends Model
 {
+    public $id;
     public ?Content $content = null;
     public int $status = Content::STATUS_PUBLISHED;
     public ?string $image = null;
@@ -26,6 +27,7 @@ class ContentForm extends Model
         parent::__construct($config);
 
         if ($this->content !== null) {
+            $this->id = (int)$this->content->id;
             $this->status = (int)$this->content->status;
             $this->image = $this->content->image;
             foreach ($this->content->translations as $translation) {
@@ -143,6 +145,7 @@ class ContentForm extends Model
                 }
             }
 
+            $this->id = $content->id;
             $transaction->commit();
             $this->content = $content;
 

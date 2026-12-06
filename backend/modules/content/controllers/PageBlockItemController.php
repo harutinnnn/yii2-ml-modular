@@ -6,6 +6,8 @@ use backend\modules\content\models\PageBlockForm;
 use backend\modules\content\models\PageBlockItemForm;
 use backend\modules\content\models\PageBlockItemSearch;
 use backend\modules\content\models\PageBlockSearch;
+use common\components\EntityTypes;
+use common\models\ActionLogs;
 use common\models\PageBlock;
 use common\models\PageBlockItem;
 use Yii;
@@ -55,6 +57,15 @@ class PageBlockItemController extends Controller
         $form = new PageBlockItemForm();
 
         if ($form->load(Yii::$app->request->post()) && $form->save($page_block_id)) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                [],
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Content created.');
 
             return $this->redirect(['index', 'page_block_id' => $page_block_id]);
@@ -71,7 +82,18 @@ class PageBlockItemController extends Controller
     {
         $form = new PageBlockItemForm($this->findModel($id));
 
+        $changedValues = $form->attributes;
+
         if ($form->load(Yii::$app->request->post()) && $form->save($page_block_id)) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_UPDATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                $changedValues,
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Content updated.');
 
             return $this->redirect(['index', 'page_block_id' => $page_block_id]);
@@ -86,7 +108,19 @@ class PageBlockItemController extends Controller
 
     public function actionDelete(int $id, $page_block_id = 0): Response
     {
-        $this->findModel($id)->delete();
+        $form = $this->findModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
+
+
         Yii::$app->session->setFlash('success', 'Content deleted.');
 
         return $this->redirect(['index', 'page_block_id' => $page_block_id]);

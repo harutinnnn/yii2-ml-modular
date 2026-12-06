@@ -17,6 +17,7 @@ use yii\web\UploadedFile;
 
 class MenuForm extends Model
 {
+    public $id;
     public ?Menu $menu = null;
     public int $status = Menu::STATUS_PUBLISHED;
     public int $teacher_menu = 0;
@@ -48,6 +49,8 @@ class MenuForm extends Model
 
 
         if ($this->menu !== null) {
+
+            $this->id = (int)$this->menu->id;
             $this->status = (int)$this->menu->status;
             $this->teacher_menu = (int)$this->menu->teacher_menu;
             $this->is_flat_menu = (int)$this->menu->is_flat_menu;
@@ -247,6 +250,7 @@ class MenuForm extends Model
                 }
             }
 
+            $this->id = $menu->id;
             $transaction->commit();
             $this->menu = $menu;
 

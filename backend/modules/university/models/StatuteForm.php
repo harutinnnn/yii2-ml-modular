@@ -13,10 +13,10 @@ use yii\web\UploadedFile;
 
 class StatuteForm extends Model
 {
+    public int $id = 0;
     public ?Statute $statute = null;
     public int $status = StatusList::STATUS_ACTIVE;
     public string $type = Statute::TYPE_STATUTE;
-    public int $id = 0;
     public string $file = '';
     public array $translations = [];
 
@@ -132,6 +132,7 @@ class StatuteForm extends Model
                 }
             }
 
+            $this->id = $statute->id;
             $transaction->commit();
             $this->statute = $statute;
 

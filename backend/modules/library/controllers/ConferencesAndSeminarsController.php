@@ -4,6 +4,8 @@ namespace backend\modules\library\controllers;
 
 use backend\modules\library\models\ConferencesAndSeminarsForm;
 use backend\modules\library\models\ConferencesAndSeminarsSearch;
+use common\components\EntityTypes;
+use common\models\ActionLogs;
 use common\models\ConferencesAndSeminars;
 use Yii;
 use yii\filters\AccessControl;
@@ -54,6 +56,15 @@ class ConferencesAndSeminarsController extends Controller
         $form = new ConferencesAndSeminarsForm();
 
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                [],
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Conferences And Seminars created.');
 
             return $this->redirect(['index']);
@@ -68,7 +79,18 @@ class ConferencesAndSeminarsController extends Controller
     {
         $form = new ConferencesAndSeminarsForm($this->findModel($id));
 
+        $changedValues = $form->attributes;
+
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_UPDATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                $changedValues,
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Conferences And Seminars updated.');
 
             return $this->redirect(['index']);
@@ -81,7 +103,18 @@ class ConferencesAndSeminarsController extends Controller
 
     public function actionDelete(int $id): Response
     {
-        $this->findModel($id)->delete();
+        $form = $this->findModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
+
         Yii::$app->session->setFlash('success', 'Conferences And Seminars deleted.');
 
         return $this->redirect(['index']);

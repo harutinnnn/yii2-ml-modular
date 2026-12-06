@@ -6,6 +6,8 @@ use backend\modules\education\models\EducationalProgramsForm;
 use backend\modules\education\models\EducationalProgramsSearch;
 use backend\modules\education\models\EducationPlanForm;
 use backend\modules\education\models\EducationPlanSearch;
+use common\components\EntityTypes;
+use common\models\ActionLogs;
 use common\models\EducationalPrograms;
 use common\models\EducationPlan;
 use common\models\Language;
@@ -60,6 +62,15 @@ class EducationalProgramsController extends Controller
         $form = new EducationalProgramsForm();
 
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                [],
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Education program created.');
 
             return $this->redirect(['index']);
@@ -77,7 +88,18 @@ class EducationalProgramsController extends Controller
     {
         $form = new EducationalProgramsForm($this->findModel($id));
 
+        $changedValues = $form->attributes;
+
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_UPDATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                $changedValues,
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Education program updated.');
 
             return $this->redirect(['index']);
@@ -94,7 +116,17 @@ class EducationalProgramsController extends Controller
 
     public function actionDelete(int $id): Response
     {
-        $this->findModel($id)->delete();
+        $form = $this->findModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
         Yii::$app->session->setFlash('success', 'Education program deleted.');
 
         return $this->redirect(['index']);
@@ -129,6 +161,15 @@ class EducationalProgramsController extends Controller
         $form = new EducationPlanForm();
 
         if ($form->load(Yii::$app->request->post()) && $form->save($programId)) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                [],
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Education program created.');
 
             return $this->redirect(['plans', 'programId' => $programId]);
@@ -144,7 +185,18 @@ class EducationalProgramsController extends Controller
     {
         $form = new EducationPlanForm($this->findPlanModel($id));
 
+        $changedValues = $form->attributes;
+
         if ($form->load(Yii::$app->request->post()) && $form->save($programId)) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_UPDATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                $changedValues,
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Education program updated.');
 
             return $this->redirect(['plans', 'programId' => $programId]);
@@ -158,7 +210,19 @@ class EducationalProgramsController extends Controller
 
     public function actionPlansDelete(int $id, int $programId): Response
     {
-        $this->findPlanModel($id)->delete();
+
+        $form = $this->findPlanModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
+
         Yii::$app->session->setFlash('success', 'Education program deleted.');
 
         return $this->redirect(['plans', 'programId' => $programId]);

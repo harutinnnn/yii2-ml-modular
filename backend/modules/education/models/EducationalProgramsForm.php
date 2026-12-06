@@ -20,6 +20,7 @@ class EducationalProgramsForm extends Model
         'docSubjectListRemoteFile' => 'doc_subject_list_remote',
     ];
 
+    public $id;
     public ?EducationalPrograms $education_programs = null;
     public int $status = EducationalPrograms::STATUS_PUBLISHED;
     public int $education_level = 0;
@@ -41,6 +42,7 @@ class EducationalProgramsForm extends Model
         parent::__construct($config);
 
         if ($this->education_programs !== null) {
+            $this->id = (int)$this->education_programs->id;
             $this->status = (int)$this->education_programs->status;
             $this->duration_by_year = (float)$this->education_programs->duration_by_year;
             $this->education_level = (int)$this->education_programs->education_level;
@@ -240,6 +242,7 @@ class EducationalProgramsForm extends Model
                 }
             }
 
+            $this->id = $education_programs->id;
             $transaction->commit();
             $this->education_programs = $education_programs;
             $this->deleteUploads(array_unique($filesToDeleteAfterCommit));

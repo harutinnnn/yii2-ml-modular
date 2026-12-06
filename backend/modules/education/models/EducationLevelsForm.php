@@ -13,6 +13,7 @@ use yii\web\UploadedFile;
 
 class EducationLevelsForm extends Model
 {
+    public $id;
     public ?EducationLevels $education_levels = null;
     public int $status = EducationLevels::STATUS_PUBLISHED;
     public int $pos = 0;
@@ -29,6 +30,7 @@ class EducationLevelsForm extends Model
         parent::__construct($config);
 
         if ($this->education_levels !== null) {
+            $this->id = (int)$this->education_levels->id;
             $this->status = (int) $this->education_levels->status;
             $this->pos = (int) $this->education_levels->pos;
             $this->as_edu_level = (int) $this->education_levels->as_edu_level;
@@ -158,6 +160,7 @@ class EducationLevelsForm extends Model
                 }
             }
 
+            $this->id = $education_levels->id;
             $transaction->commit();
             $this->education_levels = $education_levels;
             $this->deleteUploads(array_unique($filesToDeleteAfterCommit));

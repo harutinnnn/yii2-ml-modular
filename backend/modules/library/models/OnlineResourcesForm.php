@@ -29,6 +29,7 @@ class OnlineResourcesForm extends Model
         parent::__construct($config);
 
         if ($this->library_item !== null) {
+
             $this->id = (int)$library_item->id;
             $this->status = (int)$this->library_item->status;
             $this->pos = (int)$this->library_item->pos;
@@ -122,6 +123,7 @@ class OnlineResourcesForm extends Model
                 }
             }
 
+            $this->id = $library_item->id;
             $transaction->commit();
             $this->library_item = $library_item;
 

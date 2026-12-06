@@ -4,6 +4,8 @@ namespace backend\modules\news\controllers;
 
 use backend\modules\news\models\AnnouncementsForm;
 use backend\modules\news\models\AnnouncementsSearch;
+use common\components\EntityTypes;
+use common\models\ActionLogs;
 use common\models\Announcements;
 use common\models\NewsCategories;
 use common\models\NewsTags;
@@ -60,6 +62,15 @@ class AnnouncementsController extends Controller
         $form = new AnnouncementsForm();
 
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                [],
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Announcements created.');
 
             return $this->redirect(['index']);
@@ -80,7 +91,18 @@ class AnnouncementsController extends Controller
     {
         $form = new AnnouncementsForm($this->findModel($id));
 
+        $changedValues = $form->attributes;
+
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_UPDATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                $changedValues,
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Announcements updated.');
 
             return $this->redirect(['index']);
@@ -99,7 +121,18 @@ class AnnouncementsController extends Controller
 
     public function actionDelete(int $id): Response
     {
-        $this->findModel($id)->delete();
+        $form = $this->findModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
+
         Yii::$app->session->setFlash('success', 'Announcements deleted.');
 
         return $this->redirect(['index']);

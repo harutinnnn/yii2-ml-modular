@@ -10,6 +10,7 @@ use yii\base\Model;
 
 class EmailContentForm extends Model
 {
+    public $id;
     public ?EmailContent $emailContent = null;
     public int $status = EmailContent::STATUS_PUBLISHED;
     public array $translations = [];
@@ -22,6 +23,7 @@ class EmailContentForm extends Model
         parent::__construct($config);
 
         if ($this->emailContent !== null) {
+            $this->id = (int)$this->emailContent->id;
             $this->status = (int) $this->emailContent->status;
             foreach ($this->emailContent->translations as $translation) {
                 $this->translations[$translation->lang] = [
@@ -109,6 +111,8 @@ class EmailContentForm extends Model
                 }
             }
 
+
+            $this->id = $emailContent->id;
             $transaction->commit();
             $this->emailContent = $emailContent;
 

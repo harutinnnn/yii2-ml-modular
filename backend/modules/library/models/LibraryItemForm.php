@@ -160,6 +160,7 @@ class LibraryItemForm extends Model
                 }
             }
 
+            $this->id = $library_item->id;
             $transaction->commit();
             $this->library_item = $library_item;
 

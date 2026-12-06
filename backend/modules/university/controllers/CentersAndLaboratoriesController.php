@@ -3,6 +3,8 @@ namespace backend\modules\university\controllers;
 
 use backend\modules\university\models\CentersAndLaboratoriesForm;
 use backend\modules\university\models\CentersAndLaboratoriesSearch;
+use common\components\EntityTypes;
+use common\models\ActionLogs;
 use common\models\CentersAndLaboratories;
 use Yii;
 use yii\filters\AccessControl;
@@ -51,6 +53,15 @@ class CentersAndLaboratoriesController extends Controller
         $form = new CentersAndLaboratoriesForm();
 
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                [],
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Education Level created.');
 
             return $this->redirect(['index']);
@@ -66,8 +77,18 @@ class CentersAndLaboratoriesController extends Controller
     {
         $form = new CentersAndLaboratoriesForm($this->findModel($id));
 
+        $changedValues = $form->attributes;
 
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_UPDATE,
+                EntityTypes::ADMIN,
+                $form->id,
+                $changedValues,
+                $form->attributes,
+            );
+
             Yii::$app->session->setFlash('success', 'Education Level updated.');
 
             return $this->redirect(['index']);
@@ -80,7 +101,18 @@ class CentersAndLaboratoriesController extends Controller
 
     public function actionDelete(int $id): Response
     {
-        $this->findModel($id)->delete();
+        $form = $this->findModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
+
         Yii::$app->session->setFlash('success', 'Education Level deleted.');
 
         return $this->redirect(['index']);

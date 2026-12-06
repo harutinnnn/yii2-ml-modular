@@ -10,12 +10,10 @@ use yii\base\Model;
 
 class PageBlockItemForm extends Model
 {
+    public $id;
     public ?PageBlockItem $page_block_item = null;
-
     public int $pos = 0;
-
     public array $translations = [];
-
     private ?array $_languages = null;
 
     public function __construct(?PageBlockItem $page_block_item = null, $config = [])
@@ -25,6 +23,7 @@ class PageBlockItemForm extends Model
 
         if ($this->page_block_item !== null) {
 
+            $this->id = (int)$this->page_block_item->id;
             $this->pos = (int)$this->page_block_item->pos;
 
             foreach ($this->page_block_item->translations as $translation) {
@@ -119,6 +118,7 @@ class PageBlockItemForm extends Model
 
             }
 
+            $this->id = $page_block_item->id;
             $transaction->commit();
             $this->page_block_item = $page_block_item;
 

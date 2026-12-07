@@ -67,13 +67,19 @@ $content = $this->context->pageData['content'];
     </div>
 </section>
 <section class="inner-section compact" id="">
-    <div class="wrap"><h2 class="display-inner">Դասացուցակներ և քննագրաֆիկներ</h2>
-        <div class="section-directory"><a href="schedules.html">Դասացուցակներ</a><a href="exam-schedules.html">Քննագրաֆիկներ</a>
+    <div class="wrap"><h2 class="display-inner"><?= I18n::translate('class_schedules_and_wxam_timetables') ?></h2>
+        <div class="section-directory">
+            <a href="schedules.html"><?= I18n::translate('class_schedules') ?></a>
+            <a href="exam-schedules.html"><?= I18n::translate('exam_timetables') ?></a>
         </div>
     </div>
 </section>
+
 <section class="inner-section compact" id="">
-    <div class="wrap"><h2 class="display-inner">Վիդեո դասախոսություններ</h2><a class="btn-outline"
-                                                                               href="video-lectures.html">Դիտել
-            վիդեո դասախոսությունները →</a></div>
+    <div class="wrap">
+        <h2 class="display-inner"><?= I18n::translate('video_lectures') ?></h2>
+        <a class="btn-outline" href="video-lectures.html">
+            <?= I18n::translate('watch_video_lectures') ?> →
+        </a>
+    </div>
 </section>

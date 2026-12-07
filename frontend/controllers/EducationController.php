@@ -8,6 +8,7 @@ use common\models\EducationLevels;
 use common\models\EducationPlan;
 use common\models\Language;
 use common\models\Menu;
+use common\models\PageBlockItem;
 use Yii;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
@@ -69,6 +70,7 @@ class EducationController extends MyController
             ]
         );
     }
+
     public function actionMastersPrograms()
     {
         $langs = ArrayHelper::map(Language::find()->all(), 'code', 'name');
@@ -90,6 +92,7 @@ class EducationController extends MyController
             ]
         );
     }
+
     public function actionPhdPrograms()
     {
         $langs = ArrayHelper::map(Language::find()->all(), 'code', 'name');
@@ -150,7 +153,6 @@ class EducationController extends MyController
     }
 
 
-
     public function actionTeachers()
     {
 
@@ -161,6 +163,23 @@ class EducationController extends MyController
         );
     }
 
+
+    public function actionVideoLectures()
+    {
+        $pageBlock = $this->pageData['menuObj']->pageBlock ?? null;
+
+        $pageBlockItems = [];
+        if (!empty($pageBlock)) {
+            $pageBlockItems = PageBlockItem::find()->where(['page_block_id' => $pageBlock->id])->orderBy(['pos' => SORT_ASC])->all();
+        }
+
+
+        return $this->render('video-lectures',
+            [
+                'pageBlockItems' => $pageBlockItems
+            ]
+        );
+    }
 
 
 }

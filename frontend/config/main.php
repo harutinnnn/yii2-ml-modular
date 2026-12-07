@@ -90,6 +90,7 @@ return [
 //                '<language:(en|ru|am)>/education/<controller>/program' => 'education/program',
 //                '<language:(en|ru|am)>/education/<controller>/program/<id:\d+>' => 'education/program',
                 '<language:(en|ru|am)>/education/<controller>/program/<id:\d+>' => 'education/program',
+                '<language:(en|ru|am)>/education/video-lectures' => 'education/video-lectures',
 
                 '<language:(en|ru|am)>/logout' => 'site/logout',
 

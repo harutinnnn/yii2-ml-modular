@@ -12,6 +12,7 @@ use common\models\Chairs;
 use common\models\Conversations;
 use common\models\Faculties;
 use common\models\Messages;
+use common\models\PageBlockItem;
 use common\models\ScientificPortfolio;
 use common\models\User;
 use frontend\models\ApplicationsAndInquiriesForm;
@@ -154,7 +155,7 @@ class StudentController extends MyController
     public function actionCommunications()
     {
 
-        if(Yii::$app->user->isGuest){
+        if (Yii::$app->user->isGuest) {
             return $this->redirect(['/site/login']);
         }
 
@@ -168,13 +169,11 @@ class StudentController extends MyController
             ->one();
 
 
-
         if ($conversationId && empty($currentConversation)) {
             return $this->redirect('/' . Yii::$app->globalData->lang . '/student/communications');
         }
 
         $messages = [];
-
 
 
         if (isset($currentConversation->id)) {
@@ -201,10 +200,12 @@ class StudentController extends MyController
     public function actionNotifications()
     {
         $this->layout = 'student';
-
-
         return $this->render('notifications',
             []
         );
     }
+
+
+
+
 }

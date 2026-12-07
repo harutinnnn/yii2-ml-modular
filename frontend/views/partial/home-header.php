@@ -12,10 +12,10 @@ use common\components\I18n; ?>
             <?= I18n::translate('home_page_header_after_title') ?>
         </p>
         <div class="o1-actions">
-            <a class="btn light" href="admission.html">
+            <a class="btn light" href="/<?= Yii::$app->globalData->lang ?>/online-application">
                 <?= I18n::translate('home_page_admission_link_text') ?>
             </a>
-            <a class="btn ghost-light" href="education.html">
+            <a class="btn ghost-light" href="/<?= Yii::$app->globalData->lang ?>/education/all-educational-programs">
                 <?= I18n::translate('home_page_educational_link_text') ?>
             </a>
         </div>

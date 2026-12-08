@@ -176,7 +176,7 @@ class EducationalProgramsForm extends Model
         $education_programs->education_level = $this->education_level;
         $education_programs->is_remote = $this->is_remote;
         $education_programs->continuing_education = $this->continuing_education;
-        $education_programs->languages = implode(',', $this->langs);
+        $education_programs->languages = implode(',', (array)$this->langs);
 
         $filesToDeleteAfterCommit = [];
         $newUploads = [];

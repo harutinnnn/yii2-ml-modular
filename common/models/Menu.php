@@ -12,7 +12,7 @@ class Menu extends ActiveRecord
 
     public static function tableName(): string
     {
-        return '{{%menu}}';
+        return 'menu';
     }
 
     public function behaviors(): array

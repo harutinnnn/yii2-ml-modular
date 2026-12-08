@@ -86,10 +86,9 @@ return [
                 '<language:(en|ru|am)>/about-the-university/<documentType:(statute|internal-settings|strategic-plans|quality-system|reports|international-accreditation|budget-and-reports|contact-procurement|jobs)>' => 'university/documents',
 
 
+                '<language:(en|ru|am)>/education/<type:bachelors-programs|masters-programs|phd-programs>' => 'education/educational-program',
                 '<language:(en|ru|am)>/<controller>/all-educational-programs' => 'education/all-programs',
-//                '<language:(en|ru|am)>/education/<controller>/program' => 'education/program',
-//                '<language:(en|ru|am)>/education/<controller>/program/<id:\d+>' => 'education/program',
-                '<language:(en|ru|am)>/education/<controller>/program/<id:\d+>' => 'education/program',
+                '<language:(en|ru|am)>/education/program/<id:\d+>' => 'education/program',
                 '<language:(en|ru|am)>/education/video-lectures' => 'education/video-lectures',
 
                 '<language:(en|ru|am)>/logout' => 'site/logout',

@@ -27,7 +27,6 @@ class EducationController extends MyController
     public function actionAllPrograms()
     {
 
-
         $educationLevels = EducationLevels::find()->where(['as_edu_level' => 1])->orderBy(['pos' => SORT_ASC])->all();
         $mIds = ArrayHelper::getColumn($educationLevels, 'm_id');
         $levelAttachedMenus = [];
@@ -48,84 +47,62 @@ class EducationController extends MyController
             ]);
     }
 
-
-    public function actionBachelorsPrograms()
+    /**
+     * Displays homepage.
+     *
+     * @return mixed
+     */
+    public function actionEducationalProgram($type)
     {
-        $langs = ArrayHelper::map(Language::find()->all(), 'code', 'name');
 
-        $programs = [];
 
-        $menuId = $this->pageData['menuObj']->id ?? null;
+        $is_remote = Yii::$app->request->get('is_remote');
 
-        $level = EducationLevels::find()->where(['m_id' => $menuId])->one();
-        if (isset($level->id)) {
-            $programs = EducationalPrograms::find()->where(['education_level' => $level->id, 'continuing_education' => 0])->all();
+
+        $level = EducationLevels::find()->
+        select(EducationLevels::tableName() . '.*')
+            ->innerJoin(Menu::tableName(), Menu::tableName() . '.id = ' . EducationLevels::tableName() . '.m_id')
+            ->where([Menu::tableName() . '.url' => urldecode($type)])
+            ->one();
+
+        if (empty($level)) {
+            throw new NotFoundHttpException();
         }
 
-        return $this->render('bachelors-programs',
+
+        $programsQuery = EducationalPrograms::find()->where(['education_level' => $level->id]);
+        if (intval($is_remote) >= 0) {
+            $programsQuery->andWhere(['is_remote' => intval($is_remote)]);
+        }
+        $programs = $programsQuery->all();
+
+
+        $languages = ArrayHelper::map(Language::find()->all(), 'code', 'name');
+
+
+        return $this->render('programs',
             [
                 'programs' => $programs,
                 'level' => $level,
-                'langs' => $langs
+                'is_remote' => $is_remote,
+                'languages' => $languages,
+                'type' => $type
             ]
         );
     }
 
-    public function actionMastersPrograms()
-    {
-        $langs = ArrayHelper::map(Language::find()->all(), 'code', 'name');
 
-        $programs = [];
-
-        $menuId = $this->pageData['menuObj']->id ?? null;
-
-        $level = EducationLevels::find()->where(['m_id' => $menuId])->one();
-        if (isset($level->id)) {
-            $programs = EducationalPrograms::find()->where(['education_level' => $level->id, 'continuing_education' => 0])->all();
-        }
-
-        return $this->render('bachelors-programs',
-            [
-                'programs' => $programs,
-                'level' => $level,
-                'langs' => $langs
-            ]
-        );
-    }
-
-    public function actionPhdPrograms()
-    {
-        $langs = ArrayHelper::map(Language::find()->all(), 'code', 'name');
-
-        $programs = [];
-
-        $menuId = $this->pageData['menuObj']->id ?? null;
-
-        $level = EducationLevels::find()->where(['m_id' => $menuId])->one();
-        if (isset($level->id)) {
-            $programs = EducationalPrograms::find()->where(['education_level' => $level->id, 'continuing_education' => 0])->all();
-        }
-
-        return $this->render('bachelors-programs',
-            [
-                'programs' => $programs,
-                'level' => $level,
-                'langs' => $langs
-            ]
-        );
-    }
-
-    public function actionProgram(int $id, $controller)
+    public function actionProgram(int $id)
     {
 
         $program = EducationalPrograms::findOne($id);
+
         if (empty($program)) {
             throw new  NotFoundHttpException();
         }
         $plans = EducationPlan::find()->where(['educational_program_id' => $id])->orderBy(['pos' => SORT_ASC])->all();
 
         $this->pageData['menuObj'] = $program;
-
         $this->pageData['plans'] = $plans;
 
         $this->view->params['headerImage'] = $program->getTranslation(Yii::$app->globalData->lang)->img;
@@ -134,7 +111,8 @@ class EducationController extends MyController
             [
                 'program' => $program,
                 'plans' => $plans,
-                'level' => EducationLevels::find()->where(['id' => $program->education_level])->one()
+                'level' => EducationLevels::find()->where(['id' => $program->education_level])->one(),
+                'languages' => ArrayHelper::map(Language::find()->all(), 'code', 'name')
             ]
         );
     }

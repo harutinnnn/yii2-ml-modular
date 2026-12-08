@@ -140,6 +140,10 @@ $menuItems = [
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'educational-programs'
                         ],
+                        ['label' => 'Schedule', 'icon' => 'clipboard-list', 'url' => ['/education/schedule/index'],
+                                'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
+                                'active' => Yii::$app->controller->id == 'schedule'
+                        ],
 //                        ['label' => 'Admissions', 'icon' => 'graduation-cap', 'url' => ['/education/admissions/index'],
 //                                'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
 //                                'active' => Yii::$app->controller->id == 'admissions'

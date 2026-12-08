@@ -21,7 +21,7 @@ class Faculties extends ActiveRecord
 
     public static function tableName(): string
     {
-        return '{{%faculties}}';
+        return 'faculties';
     }
 
     public function behaviors(): array

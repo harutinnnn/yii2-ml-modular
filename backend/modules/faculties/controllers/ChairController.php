@@ -90,7 +90,7 @@ class ChairController extends Controller
                 return $programm->translations['en']->title;
             }),
             'staff' => ArrayHelper::map($staff, 'id', function ($stafItem) {
-                return $stafItem->additional->first_name . ' ' . $stafItem->additional->last_name;
+                return $stafItem->additional->first_name ?? '' . ' ' . $stafItem->additional->last_name ?? '';
             }),
         ]);
     }
@@ -128,7 +128,7 @@ class ChairController extends Controller
                 return $programm->translations['en']->title;
             }),
             'staff' => ArrayHelper::map($staff, 'id', function ($stafItem) {
-                return $stafItem->additional->first_name . ' ' . $stafItem->additional->last_name;
+                return $stafItem->additional ?? $stafItem->additional->first_name ?? '' . ' ' . $stafItem->additional ?? $stafItem->additional->last_name ?? '';
             }),
             'model' => $form,
             'faculties' => Faculties::getFalcultiesKeyVal()

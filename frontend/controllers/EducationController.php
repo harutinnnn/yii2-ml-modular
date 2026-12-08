@@ -3,12 +3,17 @@
 namespace frontend\controllers;
 
 use common\helpers\I18n;
+use common\models\Chairs;
 use common\models\EducationalPrograms;
 use common\models\EducationLevels;
 use common\models\EducationPlan;
+use common\models\Faculties;
+use common\models\FacultyEducationLevelsLcp;
 use common\models\Language;
 use common\models\Menu;
 use common\models\PageBlockItem;
+use common\models\Schedule;
+use common\models\TranslationModel;
 use Yii;
 use yii\helpers\ArrayHelper;
 use yii\web\NotFoundHttpException;
@@ -159,5 +164,51 @@ class EducationController extends MyController
         );
     }
 
+
+    public function actionSchedules()
+    {
+        $educationLevels = EducationLevels::find()->where(['as_edu_level' => 1])->orderBy(['pos' => SORT_ASC])->all();
+
+        $schedulesQuery = Schedule::find()->orderBy(['year' => SORT_DESC]);
+
+        if (intval(Yii::$app->request->get('level'))) {
+
+            $schedulesQuery
+                ->innerJoin(Faculties::tableName(), Schedule::tableName() . '.faculty_id = ' . Faculties::tableName() . '.id')
+                ->innerJoin(FacultyEducationLevelsLcp::tableName(), Faculties::tableName() . '.id = ' . FacultyEducationLevelsLcp::tableName() . '.faculty_id')
+                ->andWhere([FacultyEducationLevelsLcp::tableName() . '.education_level_id' => intval(Yii::$app->request->get('level'))]);
+
+        }
+        if (Yii::$app->request->get('faculty-list')) {
+            $schedulesQuery->andWhere([Schedule::tableName() . '.faculty_id' => Yii::$app->request->get('faculty-list')]);
+        }
+
+        $schedules = $schedulesQuery->all();
+
+
+        return $this->render('schedules',
+            [
+                'schedules' => $schedules,
+                'facultiesList' => ArrayHelper::map(Faculties::find()->all(), 'id', function ($faculty) {
+                    return TranslationModel::getTranslation($faculty, Yii::$app->globalData->lang);
+                }),
+                'chairs' => ArrayHelper::map(Chairs::find()->all(), 'id', function ($faculty) {
+                    return TranslationModel::getTranslation($faculty, Yii::$app->globalData->lang);
+                }),
+                'educationLevels' => ArrayHelper::map($educationLevels, 'id', function ($educationLevel) {
+                    return TranslationModel::getTranslation($educationLevel, Yii::$app->globalData->lang);
+                }),
+            ]
+        );
+    }
+
+    public function actionExamSchedules()
+    {
+
+
+        return $this->render('exam-schedules',
+            []
+        );
+    }
 
 }

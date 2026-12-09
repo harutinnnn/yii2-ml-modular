@@ -342,30 +342,26 @@ class SiteController extends MyController
     public function actionEmailTest($email)
     {
 
+
         try {
             $result = Yii::$app->mailer
                 ->compose()
-                ->setFrom([
-                    'noreply@dev.asue.am' => 'SMTP Test'
-                ])
-                ->setTo($email)
-                ->setSubject('Yii2 Gmail SMTP Test')
-                ->setTextBody('Gmail SMTP is working successfully.')
+                ->setFrom('noreply@dev.asue.am')
+                ->setTo('recipient@gmail.com')
+                ->setSubject('Gmail SMTP Test')
+                ->setTextBody('SMTP is working successfully.')
                 ->setHtmlBody('<h1>SMTP works!</h1>')
                 ->send();
 
-            if ($result) {
-                $this->stdout("Email sent successfully.\n");
-                return ExitCode::OK;
-            }
-
-            $this->stderr("Email sending failed.\n");
-            return ExitCode::UNSPECIFIED_ERROR;
+            return $result
+                ? 'Email sent successfully.'
+                : 'Email sending failed.';
 
         } catch (\Throwable $e) {
-            $this->stderr($e->getMessage() . PHP_EOL);
-            return ExitCode::UNSPECIFIED_ERROR;
+            return $e->getMessage();
         }
+
+
     }
 
 }

@@ -18,6 +18,7 @@ use common\models\UniversityStructure;
 use common\models\User;
 use Yii;
 use yii\data\ActiveDataProvider;
+use yii\helpers\ArrayHelper;
 
 /**
  * Site controller
@@ -67,7 +68,7 @@ class UniversityController extends MyController
         );
     }
 
-    public function actionView($id)
+    public function actionFacultyView($id)
     {
         $this->layout = 'university';
 
@@ -83,23 +84,31 @@ class UniversityController extends MyController
         Yii::$app->globalData->setPageData('headerImage', $menuObj->header_image ?? '-');
 
 
+        $chairIds = [];
+
         $chairs = Chairs::find()->where(['faculty_id' => intval($id)])->orderBy(['pos' => SORT_ASC])->all();
+        if (!empty($chairs)) {
+            $chairIds = ArrayHelper::getColumn($chairs, 'id');
+        }
+
+
+        $educationalPrograms = ChairEducationProgrammLcp::find()
+            ->where(["IN", 'chair_id', $chairIds])->all();
 
         return $this->render('faculty-view',
             [
                 'sideMenuList' => $this->pageData['sideMenuList'],
                 'faculty' => $faculty,
-                "chairs" => $chairs
+                "chairs" => $chairs,
+                'educationalPrograms' => $educationalPrograms
             ]
         );
     }
-
 
     public function actionChairs()
     {
 
         $chairs = Chairs::find()->orderBy(['pos' => SORT_ASC])->all();
-
 
         return $this->render('chairs',
             [
@@ -135,7 +144,6 @@ class UniversityController extends MyController
             ]
         );
     }
-
 
     public function actionAdministrativeManagement()
     {

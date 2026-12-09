@@ -59,7 +59,7 @@ use common\models\TranslationModel;
                         <p>
                             <?= TranslationModel::getTranslation($educationalProgram->educationProgramm, Yii::$app->globalData->lang, 'desc') ?>
                         </p>
-                        <a href="/<?= Yii::$app->globalData->lang ?>/education/education/program/<?= $educationalProgram->educationProgramm->id ?>"><?= I18n::translate('open') ?>
+                        <a href="/<?= Yii::$app->globalData->lang ?>/education/program/<?= $educationalProgram->educationProgramm->id ?>"><?= I18n::translate('open') ?>
                             →</a>
                     </article>
                 <?php endforeach; ?>

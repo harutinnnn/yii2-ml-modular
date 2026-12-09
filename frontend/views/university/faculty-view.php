@@ -44,29 +44,28 @@ use common\models\TranslationModel;
 <section class="inner-section white">
     <div class="wrap">
         <div class="eyebrow red"><?= I18n::translate('sections') ?></div>
-        <h2 class="display-inner">Կրթական ծրագրեր</h2>
+        <h2 class="display-inner"><?= I18n::translate('educational_programs') ?></h2>
         <div class="cards">
-            <article class="card">
-                <div class="card-number">01</div>
-                <h3>Կառավարում</h3>
-                <p>Բակալավրի կրթական ծրագիր՝ կազմակերպությունների և նախագծերի կառավարման հիմքերով։</p>
-                <a href="education.html#programs">Բացել →</a>
-            </article>
-            <article class="card">
-                <div class="card-number">02</div>
-                <h3>Բիզնես վարչարարություն</h3>
-                <p>Մագիստրոսական ծրագիր՝ ռազմավարության, ֆինանսների և առաջնորդության շեշտադրումներով։</p>
-                <a href="education.html#programs">Բացել →</a>
-            </article>
-            <article class="card">
-                <div class="card-number">03</div>
-                <h3>Ձեռնարկատիրություն</h3>
-                <p>Կիրառական ծրագիր՝ նորարարության, բիզնես մոդելների և շուկայի զարգացման համար։</p>
-                <a href="education.html#programs">Բացել →</a>
-            </article>
+            <?php if (isset($educationalPrograms) && !empty($educationalPrograms)): ?>
+                <?php foreach ($educationalPrograms as $i => $educationalProgram): ?>
+
+                    <article class="card">
+                        <div class="card-number"><?= NumberHelper::numberZeroFill($i + 1) ?></div>
+                        <h3>
+                            <?= TranslationModel::getTranslation($educationalProgram->educationProgramm, Yii::$app->globalData->lang) ?>
+                        </h3>
+                        <p>
+                            <?= TranslationModel::getTranslation($educationalProgram->educationProgramm, Yii::$app->globalData->lang, 'desc') ?>
+                        </p>
+                        <a href="/<?= Yii::$app->globalData->lang ?>/education/program/<?= $educationalProgram->educationProgramm->id ?>"><?= I18n::translate('open') ?>
+                            →</a>
+                    </article>
+                <?php endforeach; ?>
+            <?php endif; ?>
         </div>
     </div>
 </section>
+
 <section class="inner-section white">
     <div class="wrap">
         <div class="eyebrow red"><?= I18n::translate('sections') ?></div>

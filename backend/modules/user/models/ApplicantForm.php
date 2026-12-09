@@ -272,7 +272,7 @@ class ApplicantForm extends \yii\base\Model
                 ['user' => $user, 'additional' => $additional, 'pass' => $pass]
             )
             ->setFrom([Yii::$app->params['supportEmail'] => Yii::$app->name . ' robot'])
-            ->setTo($this->email)
+            ->setTo($this->contact_email)
             ->setSubject('Account registration at ' . Yii::$app->name)
             ->send();
     }
@@ -445,15 +445,10 @@ class ApplicantForm extends \yii\base\Model
                     }
 
                     $transaction->rollBack();
-
                     return false;
                 }
 
-
-
-
                 if ($this->status == StatusList::STATUS_ACTIVE) {
-
 
                     $year = date('Y');
 

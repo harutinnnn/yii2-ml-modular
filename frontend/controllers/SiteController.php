@@ -344,28 +344,14 @@ class SiteController extends MyController
 
 
         try {
-            $result = Yii::$app
-                ->mailer
-                ->compose(
-                    ['html' => 'passwordResetToken-html', 'text' => 'passwordResetToken-text'],
 
-                )->setFrom([Yii::$app->params['supportEmail'] => Yii::$app->name . ' robot'])
-                ->setTo($this->email)
-                ->setSubject('Password reset for ' . Yii::$app->name)
+            return Yii::$app->mailer->compose()
+                ->setTo($email)
+                ->setFrom(['noreply@dev.asue.am' => 'Harutyun'])
+                ->setSubject('Test email')
+                ->setTextBody("Test email body")
                 ->send();
 
-//            $result = Yii::$app->mailer
-//                ->compose()
-//                ->setFrom('noreply@dev.asue.am')
-//                ->setTo('recipient@gmail.com')
-//                ->setSubject('Gmail SMTP Test')
-//                ->setTextBody('SMTP is working successfully.')
-//                ->setHtmlBody('<h1>SMTP works!</h1>')
-//                ->send();
-
-            return $result
-                ? 'Email sent successfully.'
-                : 'Email sending failed.';
 
         } catch (\Throwable $e) {
             return $e->getMessage();

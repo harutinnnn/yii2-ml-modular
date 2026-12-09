@@ -10,7 +10,7 @@ use PHPSocketIO\SocketIO;
 
 class SocketController extends Controller
 {
-    public function actionStart()
+    public function actionIndex()
     {
 
         $io = new SocketIO(3001);

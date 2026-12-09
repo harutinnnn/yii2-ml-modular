@@ -106,7 +106,8 @@ class UserAdmissionData extends \yii\db\ActiveRecord
                 ['user' => $user, 'additional' => $additional]
             )
             ->setFrom([Yii::$app->params['supportEmail'] => Yii::$app->name . ' robot'])
-            ->setTo($user->email)
+//            ->setTo($user->email)
+            ->setTo($user->contact_email)
             ->setSubject('Account registration at ' . Yii::$app->name)
             ->send();
     }

@@ -1,8 +1,6 @@
-const socket = io('http://asue.local:3001', {
-    // transports: ['websocket', 'polling'],
+const socket = io(`${window.location.protocol}//${window.location.hostname}:3001`, {
     reconnection: true
 });
-
 
 socket.on('connect', function () {
     console.log('Socket.IO connected');

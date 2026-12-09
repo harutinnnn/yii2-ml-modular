@@ -97,6 +97,7 @@ return [
 
                 '<language:(en|ru|am)>/logout' => 'site/logout',
 
+                'email-test' => 'site/email-test',
                 '<language:(en|ru|am)>' => 'site/index',
 
                 '<language:(en|ru|am)>/news/<slug>' => 'news/view',

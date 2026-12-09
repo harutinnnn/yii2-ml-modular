@@ -1,4 +1,4 @@
-const socket = io(`${window.location.protocol}//${window.location.hostname}:3001`, {
+const socket = io(`${window.location.protocol}//${window.location.hostname}`, {
     reconnection: true
 });
 

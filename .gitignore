@@ -2,7 +2,7 @@
 /yii
 /yii_test
 /yii_test.bat
-
+/.htaccess
 # phpstorm project files
 .idea
 

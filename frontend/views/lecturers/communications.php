@@ -109,7 +109,7 @@
                         Կցել ֆայլ
                         <input type="file" id="message-attachments" multiple>
                     </label>
-                    <button class="btn" type="button" onclick="sendMessage(this,<?= $currentConversation->id ?? 0 ?>)">
+                    <button id="send-message-btn" class="btn" type="button" onclick="sendMessage(this,<?= $currentConversation->id ?? 0 ?>)">
                         Ուղարկել
                     </button>
 

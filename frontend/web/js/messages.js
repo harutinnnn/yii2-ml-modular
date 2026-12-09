@@ -76,7 +76,7 @@ function sendMessage(e, id) {
                             showMessageAlert(message);
                         }
 
-                        if(data.message.length){
+                        if (data.message.length) {
                             showMessageAlert(`<div class="error-msg message">${data.message}</div>`)
                         }
                     }
@@ -163,4 +163,18 @@ function showMessageAlert(message) {
     //     $(coversationMessages).addClass('hidden');
     // }, 5000);
 }
+
+$(document).ready(function () {
+
+    $("#chat-message").on("keydown", function (e) {
+
+        if (e.key === "Enter" && e.shiftKey) {
+            e.preventDefault();
+
+            sendMessage($('#send-message-btn'), conversationId);
+        }
+    });
+})
+
+
 

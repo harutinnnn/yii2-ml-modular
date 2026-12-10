@@ -51,7 +51,7 @@ $menuObj = $this->context->pageData['menuObj'];
                         <small><?= I18n::translate('updated') ?> <?= date('Y',$statute->updated_at) ?> · 1.2 MB</small>
                     </div>
                     <a href="<?= $statute->file ?>" target="_blank">
-                        <?= I18n::translate('view_download') ?>< →
+                        <?= I18n::translate('view_download') ?> →
                     </a>
                 </div>
             <?php endforeach; ?>

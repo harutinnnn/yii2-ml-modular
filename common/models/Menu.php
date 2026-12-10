@@ -26,8 +26,9 @@ class Menu extends ActiveRecord
     {
         return [
             [['status', 'show_in_menu', 'url', 'section_id'], 'required'],
-            [['status', 'show_in_menu', 'position', 'content_id', 'section_id', 'parent_id','teacher_menu','student_menu','is_flat_menu','page_blocks'], 'integer'],
-            [['url', 'image', 'header_image'], 'string', 'max' => 255],
+            [['tag'], 'default', 'value' => ''],
+            [['status', 'show_in_menu', 'position', 'content_id', 'section_id', 'parent_id', 'teacher_menu', 'student_menu', 'is_flat_menu', 'page_blocks'], 'integer'],
+            [['url', 'image', 'header_image', 'tag'], 'string', 'max' => 255],
             [['status'], 'in', 'range' => array_keys(self::statusOptions())],
             [['show_in_menu'], 'in', 'range' => [0, 1]],
             [['url'], 'unique'],
@@ -54,6 +55,7 @@ class Menu extends ActiveRecord
             'student_menu' => 'Student menu',
             'is_flat_menu' => 'Is flat menu',
             'page_blocks' => 'Page block',
+            'tag' => 'Search tag',
         ];
     }
 
@@ -135,19 +137,16 @@ class Menu extends ActiveRecord
     }
 
 
-
     public function getHeaderSubNav()
     {
         return $this->hasMany(PageHeaderSubNavMenuItems::class, ['menu_id' => 'id']);
     }
 
 
-
-        public function getPageBlock()
+    public function getPageBlock()
     {
         return $this->hasOne(PageBlock::class, ['id' => 'page_blocks']);
     }
-
 
 
 }

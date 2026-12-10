@@ -36,6 +36,7 @@ class MenuForm extends Model
     public $headerImageFile = null;
 
     public int $page_blocks = 0;
+    public string|null $tag = '';
 
     private ?array $_languages = null;
 
@@ -64,6 +65,7 @@ class MenuForm extends Model
             $this->image = $this->menu->image;
             $this->header_image = $this->menu->header_image;
             $this->page_blocks = $this->menu->page_blocks;
+            $this->tag = $this->menu->tag;
 
 
             if (isset($menu->sideMenu) && !empty($menu->sideMenu)) {
@@ -101,12 +103,13 @@ class MenuForm extends Model
     {
         return [
             [['status', 'show_in_menu', 'url', 'section_id'], 'required'],
+            [['tag'], 'default', 'value' => ''],
             [['status', 'show_in_menu', 'position', 'content_id', 'section_id', 'parent_id','page_blocks', 'student_menu', 'teacher_menu', 'is_flat_menu'], 'integer'],
             [['sidebar_menus'], 'each', 'rule' => ['integer']],
             [['header_sub_menus'], 'each', 'rule' => ['integer']],
             [['status'], 'in', 'range' => array_keys(Menu::statusOptions())],
             [['show_in_menu'], 'in', 'range' => [0, 1]],
-            [['url'], 'string', 'max' => 255],
+            [['url','tag'], 'string', 'max' => 255],
             [['translations'], 'safe'],
             [['translations'], 'validateTranslations'],
             [['imageFile', 'headerImageFile'], 'file', 'skipOnEmpty' => true, 'extensions' => ['png', 'jpg', 'jpeg', 'gif', 'webp']],
@@ -137,6 +140,7 @@ class MenuForm extends Model
             'section_id' => 'Section',
             'parent_id' => 'Parent',
             'page_blocks' => 'Page block',
+            'tag' => 'Search tag',
             'url' => 'URL',
             'imageFile' => 'Image',
             'headerImageFile' => 'Header Image',
@@ -178,6 +182,7 @@ class MenuForm extends Model
         $menu->section_id = $this->section_id ?: null;
         $menu->parent_id = $this->parent_id ?: null;
         $menu->page_blocks = $this->page_blocks ?? 0;
+        $menu->tag = $this->tag ?? 0;
         $menu->url = trim($this->url);
 
         if ($this->imageFile !== null) {

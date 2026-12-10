@@ -1,5 +1,6 @@
 <?php
 
+use common\components\DateHelper;
 use common\components\I18n;
 use common\helpers\EditorJsHelper;
 use common\models\Language;
@@ -18,7 +19,7 @@ $languages = ArrayHelper::map(Language::find()->all(), 'code', 'name');
 
                 <div class="meta-label">
                     <?= date('d', strtotime($newsItem->date)) ?>
-                    <?= \common\components\DateHelper::getMonth($newsItem->date, \Yii::$app->globalData->lang) ?>,
+                    <?= DateHelper::getMonth($newsItem->date, \Yii::$app->globalData->lang) ?>,
                     <?= date('Y', strtotime($newsItem->date)) ?>
                     · <?= TranslationModel::getTranslation($newsItem->category, Yii::$app->globalData->lang) ?>
                 </div>
@@ -27,7 +28,7 @@ $languages = ArrayHelper::map(Language::find()->all(), 'code', 'name');
                     <?= TranslationModel::getTranslation($newsItem, Yii::$app->globalData->lang) ?>
                 </h2>
                 <div class="body-copy">
-                    <?= EditorJsHelper::render(TranslationModel::getTranslation($newsItem, Yii::$app->globalData->lang, 'text')) ?>
+                        <?= EditorJsHelper::render(TranslationModel::getTranslation($newsItem, Yii::$app->globalData->lang, 'text')) ?>
                 </div>
             <?php else: ?>
 

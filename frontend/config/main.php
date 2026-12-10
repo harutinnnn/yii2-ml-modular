@@ -111,6 +111,8 @@ return [
                 '<language:(en|ru|am)>/events/view/<id>' => 'event/view',
                 '<language:(en|ru|am)>/events' => 'event',
 
+                '<language:(en|ru|am)>/search' => 'search',
+
                 '<language:(en|ru|am)>/online-application' => 'admission/online-application',
 
                 '<language:(en|ru|am)>/<type:(bachelors-admissions|phd-admissions|masters-admissions|admission-foreign-applicants)>' => 'admission/admission-info',

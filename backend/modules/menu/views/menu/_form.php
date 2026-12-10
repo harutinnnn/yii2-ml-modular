@@ -78,6 +78,7 @@ $menuIdJson = Json::htmlEncode($menuId);
                             <div class="col-md-12"><?= $form->field($model, 'status')->dropDownList(Menu::statusOptions()) ?></div>
                             <div class="col-md-12"><?= $form->field($model, 'show_in_menu')->dropDownList(Menu::booleanOptions()) ?></div>
                             <div class="col-md-12"><?= $form->field($model, 'position')->input('number') ?></div>
+                            <div class="col-md-12"><?= $form->field($model, 'tag')->dropDownList(\frontend\models\AdvancedSearchForm::getCategories()) ?></div>
                         </div>
 
                     </div>

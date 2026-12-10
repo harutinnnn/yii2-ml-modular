@@ -22,7 +22,7 @@ class Content extends ActiveRecord
 
     public static function tableName(): string
     {
-        return '{{%content}}';
+        return 'content';
     }
 
     public function behaviors(): array

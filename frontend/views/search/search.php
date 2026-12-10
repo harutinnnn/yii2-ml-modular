@@ -33,9 +33,12 @@ use yii\widgets\ActiveForm;
             <?= $form->field($model, 'category')->dropDownList(['0' => I18n::translate('all_sections')] + AdvancedSearchForm::getCategories() ?? [], ['id' => 'category']) ?>
         </label>
 
-        <button class="btn-red">Որոնել</button>
+        <button class="btn-red"><?= I18n::translate('search') ?></button>
         <?php ActiveForm::end(); ?>
-        <p role="status" data-search-count></p>
+        <p role="status">
+
+            <?= str_replace('{total}', $total, I18n::translate('results_found_dunamic')) ?>
+        </p>
         <div>
 
             <?php if (isset($searchData) && !empty($searchData)): ?>

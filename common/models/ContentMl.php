@@ -19,7 +19,7 @@ class ContentMl extends ActiveRecord
 {
     public static function tableName(): string
     {
-        return '{{%content_ml}}';
+        return 'content_ml';
     }
 
     public function rules(): array

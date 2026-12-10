@@ -8,7 +8,7 @@ class MenuMl extends ActiveRecord
 {
     public static function tableName(): string
     {
-        return '{{%menu_ml}}';
+        return 'menu_ml';
     }
 
     public function rules(): array

@@ -31,10 +31,14 @@ class SearchController extends MyController
 
         }
 
+        $total = array_sum(array_map('count', $searchData));
+
+
         return $this->render('search',
             [
                 'model' => $advancedSearchForm,
-                'searchData' => $searchData
+                'searchData' => $searchData,
+                'total' => $total,
             ]
         );
     }

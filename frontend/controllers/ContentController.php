@@ -18,7 +18,7 @@ class ContentController extends MyController
      *
      * @return mixed
      */
-    public function actionIndex($slug1, $slug2)
+    public function actionIndex($slug1, $slug2 = null)
     {
 
         $pageBlock = $this->pageData['menuObj']->pageBlock ?? null;

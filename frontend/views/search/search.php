@@ -25,7 +25,7 @@ use yii\widgets\ActiveForm;
 
         <label class="field">
             <?= I18n::translate('search_term') ?>
-            <?= $form->field($model, 'searchText')->textInput(['id' => 'searchText', 'placeholder' => 'Որոնել…'])->label(false) ?>
+            <?= $form->field($model, 'searchText')->textInput(['id' => 'searchText', 'placeholder' => I18n::translate('search').'…'])->label(false) ?>
         </label>
 
         <label class="field">

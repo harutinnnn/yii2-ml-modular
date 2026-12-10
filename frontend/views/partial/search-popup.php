@@ -1,10 +1,36 @@
-<div aria-hidden="true" class="search-overlay">
-    <button aria-label="Փակել որոնումը" class="search-close" data-search-close="">×</button>
-    <div class="search-box">
-        <form action="search.html"><label for="site-search">Ի՞նչ եք փնտրում</label>
-            <input id="site-search" name="q" type="search" placeholder="Որոնել…">
-            <button class="btn light" type="submit">Որոնել</button>
-        </form>
+<?php
+
+use common\components\I18n;
+use yii\widgets\ActiveForm;
+
+?>
+
+
+<div class="search-overlay" aria-hidden="true">
+    <button class="search-close" data-search-close aria-label="Փակել որոնումը">×</button>
+    <div class="search-inner">
+        <div class="eyebrow">Գլոբալ որոնում</div>
+        <?php $form = ActiveForm::begin([
+                'action' => ['/' . Yii::$app->globalData->lang . '/' . 'search'],
+                'method' => 'post',
+                'options' => [
+                        'class' => 'form-grid',
+                ],
+                'fieldConfig' => [
+                        'template' => "{input}\n{hint}\n{error}",
+                        'options' => [
+                                'class' => 'field-wrapper',
+                        ],
+                ]
+        ]); ?>
+
+        <input type="search" name="AdvancedSearchForm[searchText]" placeholder="<?=  I18n::translate('search') ?>..."
+               aria-label="Որոնում">
+
+        <button type="submit"><?= I18n::translate('search') ?> →</button>
+        <?php ActiveForm::end(); ?>
+        <p><?= I18n::translate('search_popoup_bottom_text') ?></p>
     </div>
-    <a class="search-advanced" href="search.html">Ընդլայնված որոնում →</a>
+    <a class="search-advanced"
+       href="/<?= Yii::$app->globalData->lang ?>/search"><?= I18n::translate('advanced_search') ?> →</a>
 </div>

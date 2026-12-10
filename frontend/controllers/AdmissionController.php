@@ -7,6 +7,7 @@ use common\components\UserRoles;
 use common\helpers\I18n;
 use common\models\EducationalPrograms;
 use common\models\EducationLevels;
+use common\models\PageBlockItem;
 use common\models\User;
 use common\models\UserAdditionalData;
 use common\models\UserAdmissionData;
@@ -88,7 +89,7 @@ class AdmissionController extends MyController
 
                         //TODO send email...?
 //                        $userAdmissionData->sendEmail($user);
-                        $userAdmissionData->sendAdminForRegisterApplicant($user,$additional);
+                        $userAdmissionData->sendAdminForRegisterApplicant($user, $additional);
                         Yii::$app->session->setFlash('admission_successfully_sent', 'Yor admission successfully sent!');
 
                         return $this->redirect([Yii::$app->globalData->lang . '/online-application']);
@@ -134,5 +135,23 @@ class AdmissionController extends MyController
         return $programms;
 
 
+    }
+
+    public function actionAdmissionInfo()
+    {
+
+        $pageBlock = $this->pageData['menuObj']->pageBlock ?? null;
+
+        $pageBlockItems = [];
+        if (!empty($pageBlock)) {
+            $pageBlockItems = PageBlockItem::find()->where(['page_block_id' => $pageBlock->id])->orderBy(['pos' => SORT_ASC])->all();
+        }
+
+
+        return $this->render('admission-info',
+            [
+                'pageBlockItems' => $pageBlockItems
+            ]
+        );
     }
 }

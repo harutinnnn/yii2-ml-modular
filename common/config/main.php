@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'name' => 'ASUE',
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
         '@npm'   => '@vendor/npm-asset',

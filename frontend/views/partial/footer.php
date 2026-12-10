@@ -1,27 +1,41 @@
+<?php
+
+use common\components\I18n;
+
+?>
 <footer class="footer" id="contacts">
     <div class="wrap">
         <div class="footer-top">
             <div class="footer-brand">
                 <img alt="ՀՊՏՀ" src="/images/logo_am.svg">
                 <p>
-                    Հայաստանի պետական տնտեսագիտական համալսարան. կրթություն, հետազոտություն և մասնագիտական զարգացում՝
-                    տնտեսագիտության և կառավարման ոլորտներում։
+                    <?= I18n::translate('footer_left_side_text') ?>
                 </p>
             </div>
-            <div data-quick-links="">
-                <h4>Արագ հղումներ</h4>
-                <a href="#education">Կրթական ծրագրեր</a>
-                <a href="#admission">Ընդունելություն</a>
-                <a href="#research">Գիտություն</a>
-                <a href="international-programs.html">Միջազգային ծրագրեր</a>
-            </div>
-            <div>
-                <h4>Համալսարան</h4>
-                <a href="#about">Մեր մասին</a>
-                <a href="#news">Նորություններ</a>
-                <a href="events.html">Միջոցառումներ</a>
-                <a href="student-life.html">Ուսանողական կյանք</a>
-            </div>
+
+            <?php
+
+            if (isset($this->context->pageData['footerMenuItems']) && !empty($this->context->pageData['footerMenuItems'])): ?>
+                <?php foreach ($this->context->pageData['footerMenuItems'] as $footerMenuItem): ?>
+                    <?php if (isset($footerMenuItem['nodes'])): ?>
+
+                        <div>
+                            <h4><?= $footerMenuItem['menu']->getTranslation(Yii::$app->globalData->lang)->title ?></h4>
+
+                            <?php foreach ($footerMenuItem['nodes'] as $node): ?>
+
+                                <a href="/<?= Yii::$app->globalData->lang ?>/<?= $node['menu']->url ?>">
+                                    <?= $node['menu']->getTranslation(Yii::$app->globalData->lang)->title ?>
+                                </a>
+                            <?php endforeach; ?>
+                        </div>
+
+
+                    <?php endif; ?>
+
+                <?php endforeach; ?>
+            <?php endif; ?>
+
             <div>
                 <h4>Կապ</h4>
                 <a href="mailto:info@asue.am">info@asue.am</a>
@@ -31,7 +45,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© 2026 Հայաստանի պետական տնտեսագիտական համալսարան</span>
+            <span>© <?= date('Y') ?> <?= I18n::translate('footer_rights_text') ?></span>
             <span>HY · EN · RU</span></div>
     </div>
 </footer>

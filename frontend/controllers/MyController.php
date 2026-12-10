@@ -96,6 +96,57 @@ class MyController extends Controller
 
         $this->pageData['mainMenuItems'] = $mainMenuItems;
 
+        $footerMenuItems = [];
+        $footerSection = Section::find()->where(['key' => 'footer-menu'])->one();
+        if (!empty($footerSection)) {
+
+            $footerMenu = Menu::find()
+                ->where(['parent_id' => null, 'section_id' => $footerSection->id, 'show_in_menu' => StatusList::STATUS_PUBLISHED])
+                ->orderBy(['position' => SORT_ASC])
+                ->all();
+
+
+            foreach ($footerMenu as $item) {
+
+                $tmpNodes = [];
+                $nodes = Menu::find()
+                    ->where(['parent_id' => $item->id])
+                    ->orderBy(['position' => SORT_ASC])
+                    ->all();
+
+
+                foreach ($nodes as $node) {
+
+                    $subNodes = Menu::find()
+                        ->where(['parent_id' => $node->id])
+                        ->orderBy(['position' => SORT_ASC])
+                        ->all();
+
+                    $tmpSubNodes = [];
+                    foreach ($subNodes as $subNode) {
+                        $tmpSubNodes[$subNode->id] = [
+                            'menu' => $subNode,
+                            'nodes' => null
+                        ];
+                    }
+
+                    $tmpNodes[$node->id] = [
+                        'menu' => $node,
+                        'nodes' => $tmpSubNodes
+                    ];
+                }
+
+
+                $footerMenuItems[$item->id] = [
+                    'menu' => $item,
+                    'is_flat_menu' => $item->is_flat_menu,
+                    'nodes' => $tmpNodes
+                ];
+
+            }
+        }
+
+        $this->pageData['footerMenuItems'] = $footerMenuItems;
 
         $urlParts = explode('/', Yii::$app->request->pathInfo);
 

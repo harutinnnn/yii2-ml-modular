@@ -279,12 +279,12 @@ $menuItems = [
 //                                'visible' => RbacUtilities::allowRoles([UserRoles::SUPER_ADMIN])
 //                        ],
 //
-//                        [
-//                                'label' => 'Route',
-//                                'icon' => 'route',
-//                                'url' => ['/admin/route/index'],
-//                                'visible' => RbacUtilities::allowRoles([UserRoles::SUPER_ADMIN])
-//                        ],
+                        [
+                                'label' => 'Route',
+                                'icon' => 'route',
+                                'url' => ['/admin/route/index'],
+                                'visible' => RbacUtilities::allowRoles([UserRoles::SUPER_ADMIN])
+                        ],
                 ],
         ],
 

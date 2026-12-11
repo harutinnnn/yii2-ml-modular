@@ -3,6 +3,7 @@
 use backend\modules\menu\models\MenuForm;
 use common\models\Menu;
 use common\widgets\ckeditor\CkEditor;
+use frontend\models\AdvancedSearchForm;
 use kartik\select2\Select2;
 use yii\bootstrap4\ActiveForm;
 use yii\helpers\Html;
@@ -78,7 +79,7 @@ $menuIdJson = Json::htmlEncode($menuId);
                             <div class="col-md-12"><?= $form->field($model, 'status')->dropDownList(Menu::statusOptions()) ?></div>
                             <div class="col-md-12"><?= $form->field($model, 'show_in_menu')->dropDownList(Menu::booleanOptions()) ?></div>
                             <div class="col-md-12"><?= $form->field($model, 'position')->input('number') ?></div>
-                            <div class="col-md-12"><?= $form->field($model, 'tag')->dropDownList(\frontend\models\AdvancedSearchForm::getCategories()) ?></div>
+                            <div class="col-md-12"><?= $form->field($model, 'tag')->dropDownList(['0' => '-- select search tag --']+AdvancedSearchForm::getCategories()) ?></div>
                         </div>
 
                     </div>

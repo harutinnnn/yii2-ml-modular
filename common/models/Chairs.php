@@ -24,7 +24,7 @@ class Chairs extends ActiveRecord
 
     public static function tableName(): string
     {
-        return '{{%chairs}}';
+        return 'chairs';
     }
 
     public function behaviors(): array

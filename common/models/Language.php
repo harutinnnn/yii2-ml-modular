@@ -19,7 +19,7 @@ class Language extends ActiveRecord
 {
     public static function tableName(): string
     {
-        return '{{%language}}';
+        return 'language';
     }
 
     public function behaviors(): array

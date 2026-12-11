@@ -17,7 +17,7 @@ class EducationPlanMl extends ActiveRecord
 {
     public static function tableName(): string
     {
-        return '{{%education_plan_ml}}';
+        return 'education_plan_ml';
     }
 
     public function rules(): array

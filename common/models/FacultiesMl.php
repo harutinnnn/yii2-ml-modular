@@ -18,7 +18,7 @@ class FacultiesMl extends ActiveRecord
 {
     public static function tableName(): string
     {
-        return '{{%faculties_ml}}';
+        return 'faculties_ml';
     }
 
     public function rules(): array

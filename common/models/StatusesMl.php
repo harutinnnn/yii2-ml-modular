@@ -23,7 +23,7 @@ class StatusesMl extends \yii\db\ActiveRecord
      */
     public static function tableName()
     {
-        return '{{%statuses_ml}}';
+        return 'statuses_ml';
     }
 
     /**

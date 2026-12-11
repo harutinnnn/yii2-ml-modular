@@ -41,7 +41,7 @@ class Journal extends \yii\db\ActiveRecord
      */
     public static function tableName(): string
     {
-        return '{{%journal}}';
+        return 'journal';
     }
 
 

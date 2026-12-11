@@ -16,7 +16,7 @@ class NewsCategoriesMl extends ActiveRecord
 {
     public static function tableName(): string
     {
-        return '{{%news_categories_ml}}';
+        return 'news_categories_ml';
     }
 
     public function rules(): array

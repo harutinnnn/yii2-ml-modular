@@ -20,7 +20,7 @@ class EmailContent extends ActiveRecord
 
     public static function tableName(): string
     {
-        return '{{%emailContent}}';
+        return 'emailContent';
     }
 
     public function behaviors(): array

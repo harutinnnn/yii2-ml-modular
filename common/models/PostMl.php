@@ -17,7 +17,7 @@ class PostMl extends ActiveRecord
 {
     public static function tableName(): string
     {
-        return '{{%post_ml}}';
+        return 'post_ml';
     }
 
     public function rules(): array

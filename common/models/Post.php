@@ -21,7 +21,7 @@ class Post extends ActiveRecord
 
     public static function tableName(): string
     {
-        return '{{%post}}';
+        return 'post';
     }
 
     public function behaviors(): array

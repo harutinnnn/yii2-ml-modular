@@ -17,7 +17,7 @@ class EducationLevelsMl extends ActiveRecord
 {
     public static function tableName(): string
     {
-        return '{{%education_levels_ml}}';
+        return 'education_levels_ml';
     }
 
     public function rules(): array

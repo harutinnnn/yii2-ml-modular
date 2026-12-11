@@ -16,7 +16,7 @@ class FrontendLanguageMl extends ActiveRecord
 {
     public static function tableName(): string
     {
-        return '{{%frontend_languages_ml}}';
+        return 'frontend_languages_ml';
     }
 
     public function rules(): array

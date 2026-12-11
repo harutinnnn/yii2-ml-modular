@@ -19,7 +19,7 @@ class NewsCategories extends ActiveRecord
 
     public static function tableName(): string
     {
-        return '{{%news_categories}}';
+        return 'news_categories';
     }
 
     public function behaviors(): array

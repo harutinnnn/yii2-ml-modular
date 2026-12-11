@@ -8,7 +8,7 @@ class Section extends ActiveRecord
 {
     public static function tableName(): string
     {
-        return '{{%sections}}';
+        return 'sections';
     }
 
     public function rules(): array

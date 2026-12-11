@@ -25,7 +25,7 @@ class EducationalPrograms extends ActiveRecord
 
     public static function tableName(): string
     {
-        return '{{%educational_programs}}';
+        return 'educational_programs';
     }
 
     public function behaviors(): array

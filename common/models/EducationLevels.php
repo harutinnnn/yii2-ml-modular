@@ -24,7 +24,7 @@ class EducationLevels extends ActiveRecord
 
     public static function tableName(): string
     {
-        return '{{%education_levels}}';
+        return 'education_levels';
     }
 
     public function behaviors(): array

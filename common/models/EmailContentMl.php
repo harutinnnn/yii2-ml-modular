@@ -17,7 +17,7 @@ class EmailContentMl extends ActiveRecord
 {
     public static function tableName(): string
     {
-        return '{{%emailContent_ml}}';
+        return 'emailContent_ml';
     }
 
     public function rules(): array

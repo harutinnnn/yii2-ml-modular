@@ -18,7 +18,7 @@ class ChairsMl extends ActiveRecord
 {
     public static function tableName(): string
     {
-        return '{{%chairs_ml}}';
+        return 'chairs_ml';
     }
 
     public function rules(): array

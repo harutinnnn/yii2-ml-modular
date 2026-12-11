@@ -8,7 +8,7 @@ class Setting extends ActiveRecord
 {
     public static function tableName(): string
     {
-        return '{{%settings}}';
+        return 'settings';
     }
 
     public function rules(): array

@@ -25,7 +25,7 @@ class FrontendLanguage extends ActiveRecord
 
     public static function tableName(): string
     {
-        return '{{%frontend_languages}}';
+        return 'frontend_languages';
     }
 
     public function behaviors(): array

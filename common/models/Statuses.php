@@ -26,7 +26,7 @@ class Statuses extends \yii\db\ActiveRecord
      */
     public static function tableName()
     {
-        return '{{%statuses}}';
+        return 'statuses';
     }
 
     /**

@@ -22,7 +22,7 @@ class EducationPlan extends ActiveRecord
 
     public static function tableName(): string
     {
-        return '{{%education_plan}}';
+        return 'education_plan';
     }
 
     public function behaviors(): array

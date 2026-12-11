@@ -22,7 +22,7 @@ class EducationalProgramsMl extends ActiveRecord
 {
     public static function tableName(): string
     {
-        return '{{%educational_programs_ml}}';
+        return 'educational_programs_ml';
     }
 
     public function rules(): array

@@ -107,6 +107,14 @@ return [
             'class' => \backend\modules\statuses\Module::class,
         ],
     ],
+    'as access' => [
+        'class' => \mdm\admin\components\AccessControl::class,
+        'allowActions' => [
+            'site/login',
+            'site/logout',
+            'site/error',
+        ],
+    ],
     'components' => [
         'frontendUrlManager' => [
             'class' => 'yii\web\UrlManager',

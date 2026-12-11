@@ -28,14 +28,13 @@ class ContactController extends MyController
 
         if ($model->load(Yii::$app->request->post()) && $model->validate()) {
 
-            if ($model->sendEmail($model->email)) {
+            if ($model->sendContactEmail()) {
 
                 Yii::$app->session->setFlash('contact_email_successfully_sent', \common\components\I18n::translate('contact_email_successfully_sent'));
             }
 
             return $this->refresh();
         }
-//        dd($model->errors);
 
 
         $subdivisions = Subdivisions::find()->orderBy(['pos' => SORT_ASC])->all();

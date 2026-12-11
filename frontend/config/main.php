@@ -89,8 +89,10 @@ return [
                 '<language:(en|ru|am)>/education/<type:bachelors-programs|masters-programs|phd-programs>' => 'education/educational-program',
 
                 '<language:(en|ru|am)>/education/<type:bachelors-degree|masters-degree|phd-programs>' => 'education/schedules',
+                '<language:(en|ru|am)>/class-schedules' => 'education/schedules',
                 '<language:(en|ru|am)>/education/exam-schedules' => 'education/exam-schedules',
 
+                '<language:(en|ru|am)>/education' => 'education/all-programs',
                 '<language:(en|ru|am)>/<controller>/all-educational-programs' => 'education/all-programs',
                 '<language:(en|ru|am)>/education/program/<id:\d+>' => 'education/program',
                 '<language:(en|ru|am)>/education/video-lectures' => 'education/video-lectures',

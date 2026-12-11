@@ -2,6 +2,7 @@
 
 use common\components\I18n;
 use common\components\UrlHelper;
+
 ?>
 <footer class="footer" id="contacts">
     <div class="wrap">
@@ -16,23 +17,68 @@ use common\components\UrlHelper;
             <?php
 
             if (isset($this->context->pageData['footerMenuItems']) && !empty($this->context->pageData['footerMenuItems'])): ?>
-                <?php foreach ($this->context->pageData['footerMenuItems'] as $footerMenuItem): ?>
-                    <?php if (isset($footerMenuItem['nodes'])): ?>
 
-                        <div>
-                            <h4><?= $footerMenuItem['menu']->getTranslation(Yii::$app->globalData->lang)->title ?></h4>
+                <?php
+                $parentMenuGroupCounter = 0;
+                ?>
 
-                            <?php foreach ($footerMenuItem['nodes'] as $node): ?>
+                <?php foreach ($this->context->pageData['footerMenuItems'] as $pMenu => $footerMenuItem): ?>
 
-                                <a href="/<?= Yii::$app->globalData->lang ?>/<?= $node['menu']->url ?>">
-                                    <?= $node['menu']->getTranslation(Yii::$app->globalData->lang)->title ?>
-                                </a>
-                            <?php endforeach; ?>
-                        </div>
+                    <?php if (Yii::$app->controller->id == 'site' && Yii::$app->controller->action->id == 'index'): ?>
+
+                        <?php if (isset($footerMenuItem['nodes'])): ?>
+
+                            <div>
+                                <h4><?= $footerMenuItem['menu']->getTranslation(Yii::$app->globalData->lang)->title ?> <?= $pMenu ?></h4>
+
+                                <?php foreach ($footerMenuItem['nodes'] as $node): ?>
+
+                                    <?php
+
+                                    if (str_starts_with($node['menu']->url, '#')) {
+                                        $footerSubMenuUrl = $node['menu']->url;
+                                    } else {
+                                        $footerSubMenuUrl = '/' . Yii::$app->globalData->lang . '/' . $node['menu']->url;
+                                    }
+                                    ?>
+
+                                    <a href="<?= $footerSubMenuUrl ?>">
+                                        <?= $node['menu']->getTranslation(Yii::$app->globalData->lang)->title ?>
+                                    </a>
+                                <?php endforeach; ?>
+                            </div>
 
 
+                        <?php endif; ?>
+
+                    <?php else: ?>
+
+                        <?php if (isset($footerMenuItem['nodes']) && $parentMenuGroupCounter == 0): ?>
+
+                            <div>
+                                <h4><?= $footerMenuItem['menu']->getTranslation(Yii::$app->globalData->lang)->title ?> <?= $pMenu ?></h4>
+
+                                <?php foreach ($footerMenuItem['nodes'] as $node): ?>
+
+                                    <?php
+
+                                    if (str_starts_with($node['menu']->url, '#')) {
+                                        $footerSubMenuUrl = $node['menu']->url;
+                                    } else {
+                                        $footerSubMenuUrl = '/' . Yii::$app->globalData->lang . '/' . $node['menu']->url;
+                                    }
+                                    ?>
+
+                                    <a href="<?= $footerSubMenuUrl ?>">
+                                        <?= $node['menu']->getTranslation(Yii::$app->globalData->lang)->title ?>
+                                    </a>
+                                <?php endforeach; ?>
+                            </div>
+
+
+                        <?php endif; ?>
                     <?php endif; ?>
-
+                    <?php $parentMenuGroupCounter++ ?>
                 <?php endforeach; ?>
             <?php endif; ?>
 

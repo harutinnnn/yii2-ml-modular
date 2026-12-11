@@ -224,11 +224,29 @@ ul.pagination li.next {
     box-shadow: none !important;
 }
 
-.clean-url{
+.clean-url {
     text-decoration: none;
     color: var(--asue-dark);
-    &:hover{
+
+    &:hover {
         text-decoration: underline;
     }
 }
 
+.footer-lang {
+    letter-spacing: .12em;
+    display: flex;
+    align-items: center;
+    gap: .12em;
+    color: #ddd;
+}
+
+.footer-lang .span {
+    display: flex;
+    margin: 0 .12em;
+}
+
+.footer-lang .active {
+    font-size: 14px;
+    color: #777;
+}

@@ -3,7 +3,6 @@
 use common\components\I18n;
 use common\components\UrlHelper;
 use common\components\UserRoles;
-use yii\helpers\Html;
 
 
 $user = Yii::$app->user->identity;

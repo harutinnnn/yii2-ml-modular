@@ -21,6 +21,6 @@ use yii\helpers\Html;
 
     <p>
         <strong>Body: </strong>
-        <?php $model->body ?>
+        <?= $model->body ?>
     </p>
 </div>

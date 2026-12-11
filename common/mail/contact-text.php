@@ -10,4 +10,4 @@ Email: <?php $model->email ?>
 
 Name: <?= $model->name ?>
 
-Body: <?php $model->body ?>
+Body: <?= $model->body ?>

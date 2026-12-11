@@ -33,6 +33,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             ],
                             [
                                     'attribute' => 'text',
+                                    'format' => 'raw',
                                     'value' => static fn($model) => $model->getDisplayTitle(),
                             ],
                             [

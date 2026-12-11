@@ -28,6 +28,10 @@ $menuItems = [
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'statute'
                         ],
+                        ['label' => 'Subdivisions', 'icon' => 'building', 'url' => ['/university/subdivisions/index'],
+                                'visible' => RbacUtilities::allowRoles(['admin']),
+                                'active' => Yii::$app->controller->id == 'subdivisions'
+                        ],
 
                 ]
         ],

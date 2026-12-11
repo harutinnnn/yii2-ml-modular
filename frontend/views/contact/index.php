@@ -1,6 +1,10 @@
 <?php
 
-use common\components\I18n; ?>
+/** @var frontend\models\ContactForm $model */
+
+use common\components\I18n;
+use common\models\TranslationModel;
+use yii\widgets\ActiveForm; ?>
 
 
 <nav class="inner-subnav">
@@ -46,39 +50,37 @@ use common\components\I18n; ?>
 </section>
 <section class="inner-section white" id="units">
     <div class="wrap">
-        <div class="eyebrow red">Ստորաբաժանումներ</div>
-        <h2 class="display-inner">Կոնտակտներ</h2>
+        <div class="eyebrow red"><?= I18n::translate('contact_departments') ?></div>
+        <h2 class="display-inner"><?= I18n::translate('contacts') ?></h2>
         <div>
 
             <div class="table-wrap">
                 <table class="contact-directory">
                     <thead>
                     <tr>
-                        <th>Ստորաբաժանում</th>
-                        <th>Հեռախոս</th>
-                        <th>Էլ. փոստ</th>
+                        <th><?= I18n::translate('contact_departments') ?></th>
+                        <th><?= I18n::translate('phone') ?></th>
+                        <th><?= I18n::translate('email') ?></th>
                     </tr>
                     </thead>
                     <tbody>
-                    <tr>
-                        <th scope="row"><a href="admission.html">Ընդունող հանձնաժողով</a></th>
-                        <td><a href="tel:+37410000001">+374 10 000 001</a></td>
-                        <td><a href="mailto:admission@asue.am">admission@asue.am</a></td>
-                    </tr>
-                    <tr>
-                        <th scope="row"><a href="international.html">Միջազգային կապեր</a></th>
-                        <td><a href="tel:+37410000002">+374 10 000 002</a></td>
-                        <td><a href="mailto:international@asue.am">international@asue.am</a></td>
-                    </tr>
-                    <tr>
-                        <th scope="row"><a href="student.html">Ուսանողական ծառայություններ</a></th>
-                        <td><a href="tel:+37410000003">+374 10 000 003</a></td>
-                        <td><a href="mailto:student@asue.am">student@asue.am</a></td>
-                    </tr>
+                    <?php if (isset($subdivisions) && !empty($subdivisions)): ?>
+                        <?php foreach ($subdivisions as $subdivision): ?>
+                            <tr>
+                                <th scope="row">
+                                    <a href="<?= $subdivision->url ?>">
+                                        <?= TranslationModel::getTranslation($subdivision, Yii::$app->globalData->lang) ?>
+                                    </a>
+                                </th>
+                                <td><a href="tel:<?= $subdivision->phone ?>"><?= $subdivision->phone ?></a></td>
+                                <td><a href="mailto:<?= $subdivision->email ?>"><?= $subdivision->email ?></a></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+
                     </tbody>
                 </table>
             </div>
-            <p data-directory-empty hidden>Համապատասխան կոնտակտներ չկան։</p>
         </div>
     </div>
 </section>
@@ -88,38 +90,53 @@ use common\components\I18n; ?>
         <div>
             <div class="eyebrow red"><?= I18n::translate('feedback') ?></div>
             <h2 class="display-inner"><?= I18n::translate('write_to_us') ?></h2>
-            <form class="form-grid">
-                <div class="field">
-                    <label><?= I18n::translate('name') ?></label>
-                    <input>
-                </div>
-                <div class="field">
-                    <label><?= I18n::translate('email') ?></label>
-                    <input type="email">
-                </div>
-                <div class="field full">
-                    <label><?= I18n::translate('subject') ?></label>
-                    <input>
-                </div>
-                <div class="field full">
-                    <label><?= I18n::translate('new_message') ?></label>
-                    <textarea></textarea>
-                </div>
-                <div class="field full">
-                    <button class="btn-red"><?= I18n::translate('send') ?> →</button>
-                </div>
-            </form>
+            <?php if (Yii::$app->session->hasFlash('contact_email_successfully_sent')): ?>
+            <h2>
+                <?= I18n::translate('contact_email_successfully_sent') ?>
+            </h2>
+            <?php endif; ?>
+            <?php $form = ActiveForm::begin([
+                    'action' => ['?contact=feedback#feedback'],
+                    'options' => [
+                            'class' => 'form-grid',
+                    ],
+                    'fieldConfig' => [
+                            'template' => "{input}\n{hint}\n{error}",
+                            'options' => [
+                                    'class' => 'field-wrapper',
+                            ],
+                    ]
+            ]); ?>
+
+            <div class="field">
+                <label><?= I18n::translate('name') ?></label>
+                <?= $form->field($model, 'name')->textInput(['id' => 'name'])->label(false) ?>
+            </div>
+            <div class="field">
+                <label><?= I18n::translate('email') ?></label>
+                <?= $form->field($model, 'email')->textInput(['id' => 'email', 'type' => 'email'])->label(false) ?>
+            </div>
+            <div class="field full">
+                <label><?= I18n::translate('subject') ?></label>
+                <?= $form->field($model, 'subject')->textInput(['id' => 'subject'])->label(false) ?>
+            </div>
+            <div class="field full">
+                <label><?= I18n::translate('body') ?></label>
+                <?= $form->field($model, 'body')->textarea(['id' => 'body'])->label(false) ?>
+            </div>
+            <div class="field full">
+                <button class="btn-red"><?= I18n::translate('send') ?> →</button>
+            </div>
+            <?php ActiveForm::end(); ?>
         </div>
         <aside>
             <div class="meta-label"><?= I18n::translate('other_addresses') ?></div>
             <div class="facts-list">
                 <div>
-                    <strong>Ավան</strong>
-                    <span>Բաբաջանյան 9</span>
+                    <?= strip_tags(I18n::translatePlural('other_address_1', Yii::$app->globalData->lang), ['span', 'strong']) ?>
                 </div>
                 <div>
-                    <strong>Մասնաշենք</strong>
-                    <span>Պ. Սևակի 77</span>
+                    <?= strip_tags(I18n::translatePlural('other_address_2', Yii::$app->globalData->lang), ['span', 'strong']) ?>
                 </div>
             </div>
         </aside>

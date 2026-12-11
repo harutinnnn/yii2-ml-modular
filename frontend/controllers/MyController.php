@@ -155,9 +155,13 @@ class MyController extends Controller
             $currentUrl = '/';
         }
 
-
         $preParentMenuObj = null;
         $parentMenuObj = null;
+
+        if (Yii::$app->request->get('contact') && $currentUrl == 'contact') {
+            $currentUrl .= '?contact=' . Yii::$app->request->get('contact') . '#' . Yii::$app->request->get('contact');
+        }
+
         $menuObj = Menu::find()->where(['url' => $currentUrl])->one();
 
         $content = null;
@@ -171,7 +175,6 @@ class MyController extends Controller
         if (isset($parentMenuObj->parent_id) && $parentMenuObj->parent_id) {
             $preParentMenuObj = Menu::find()->where(['id' => $parentMenuObj->parent_id])->one() ?? null;
         }
-
 
         $sideMenuList = [];
 
@@ -208,7 +211,6 @@ class MyController extends Controller
                 ];
             }
         }
-
 
 
         $this->pageData['sideMenuList'] = $sideMenuList;

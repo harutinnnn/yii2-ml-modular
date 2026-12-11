@@ -91,6 +91,7 @@ use common\components\UrlHelper;
                 <?php if (isset(Yii::$app->globalData->settings['footer_contact_phone'])): ?>
                     <a href="tel:<?= str_replace(' ', '', Yii::$app->globalData->settings['footer_contact_phone']) ?>"><?= Yii::$app->globalData->settings['footer_contact_phone'] ?></a>
                 <?php endif; ?>
+
                 <a href="/<?= Yii::$app->globalData->lang ?>/contacy#map"><?= I18n::translate('footer_contact_address') ?></a>
                 <a href="#top"><?= I18n::translate('back_to_top') ?> ↑</a>
             </div>

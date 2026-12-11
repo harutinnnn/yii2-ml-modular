@@ -1,6 +1,7 @@
 <?php
 
 /** @var yii\web\View $this */
+
 /** @var backend\modules\frontendlanguage\models\FrontendLanguageForm $model */
 
 use common\models\FrontendLanguage;
@@ -40,11 +41,11 @@ CkEditorAsset::register($this);
                 <?php foreach ($languages as $index => $language): ?>
                     <li class="nav-item">
                         <a
-                            class="nav-link <?= $index === 0 ? 'active' : '' ?>"
-                            id="frontend-language-tab-<?= Html::encode($language->code) ?>"
-                            data-toggle="pill"
-                            href="#frontend-language-pane-<?= Html::encode($language->code) ?>"
-                            role="tab"
+                                class="nav-link <?= $index === 0 ? 'active' : '' ?>"
+                                id="frontend-language-tab-<?= Html::encode($language->code) ?>"
+                                data-toggle="pill"
+                                href="#frontend-language-pane-<?= Html::encode($language->code) ?>"
+                                role="tab"
                         >
                             <?= Html::encode(strtoupper($language->code)) ?>: <?= Html::encode($language->name) ?>
                         </a>
@@ -56,14 +57,15 @@ CkEditorAsset::register($this);
             <div class="tab-content">
                 <?php foreach ($languages as $index => $language): ?>
                     <?php $fieldId = Html::getInputId($model, "translations[{$language->code}][text]"); ?>
-                    <div class="tab-pane fade <?= $index === 0 ? 'show active' : '' ?>" id="frontend-language-pane-<?= Html::encode($language->code) ?>" role="tabpanel">
+                    <div class="tab-pane fade <?= $index === 0 ? 'show active' : '' ?>"
+                         id="frontend-language-pane-<?= Html::encode($language->code) ?>" role="tabpanel">
                         <?= $form->field($model, "translations[{$language->code}][text]")
-                            ->label("Text ({$language->name})")
-                            ->textarea([
-                                'rows' => 8,
-                                'class' => 'form-control js-frontend-language-text',
-                                'data-editor-id' => $fieldId,
-                            ]) ?>
+                                ->label("Text ({$language->name})")
+                                ->textarea([
+                                        'rows' => 8,
+                                        'class' => 'form-control js-frontend-language-text',
+                                        'data-editor-id' => $fieldId,
+                                ]) ?>
                     </div>
                 <?php endforeach; ?>
             </div>
@@ -80,19 +82,19 @@ CkEditorAsset::register($this);
 <?php
 $browseUrl = \mihaildev\elfinder\ElFinder::getManagerUrl('elfinder', ['filter' => 'image', 'lang' => 'en']);
 $ckeditorOptions = Json::htmlEncode([
-    'height' => 300,
-    'filebrowserBrowseUrl' => $browseUrl,
-    'filebrowserImageBrowseUrl' => $browseUrl,
-    'toolbar' => [
-        ['name' => 'document', 'items' => ['Source']],
-        ['name' => 'clipboard', 'items' => ['Undo', 'Redo']],
-        ['name' => 'basicstyles', 'items' => ['Bold', 'Italic', 'Underline', 'RemoveFormat']],
-        ['name' => 'paragraph', 'items' => ['NumberedList', 'BulletedList', 'Blockquote']],
-        ['name' => 'links', 'items' => ['Link', 'Unlink']],
-        ['name' => 'insert', 'items' => ['Image', 'Table', 'HorizontalRule', 'SpecialChar']],
-        ['name' => 'styles', 'items' => ['Format']],
-        ['name' => 'colors', 'items' => ['TextColor', 'BGColor']],
-    ],
+        'height' => 300, 'extraAllowedContent' => 'span(*){*}[*]',
+        'filebrowserBrowseUrl' => $browseUrl,
+        'filebrowserImageBrowseUrl' => $browseUrl,
+        'toolbar' => [
+                ['name' => 'document', 'items' => ['Source']],
+                ['name' => 'clipboard', 'items' => ['Undo', 'Redo']],
+                ['name' => 'basicstyles', 'items' => ['Bold', 'Italic', 'Underline', 'RemoveFormat']],
+                ['name' => 'paragraph', 'items' => ['NumberedList', 'BulletedList', 'Blockquote']],
+                ['name' => 'links', 'items' => ['Link', 'Unlink']],
+                ['name' => 'insert', 'items' => ['Image', 'Table', 'HorizontalRule', 'SpecialChar']],
+                ['name' => 'styles', 'items' => ['Format']],
+                ['name' => 'colors', 'items' => ['TextColor', 'BGColor']],
+        ],
 ]);
 $initialType = Json::htmlEncode($model->type);
 $this->registerJs(<<<JS
@@ -134,5 +136,6 @@ $this->registerJs(<<<JS
         syncEditorMode();
     }
 })();
-JS);
+JS
+);
 ?>

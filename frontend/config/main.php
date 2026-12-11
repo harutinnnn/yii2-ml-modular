@@ -52,6 +52,9 @@ return [
 
                 'verify-email' => 'site/verify-email',
 
+                '<language:(en|ru|am)>/contact' => 'contact/index',
+
+
                 //login
                 '<language:(en|ru|am)>/login' => 'site/login',
                 '<language:(en|ru|am)>/forgot-password' => 'site/request-password-reset',

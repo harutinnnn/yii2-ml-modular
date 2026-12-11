@@ -3,10 +3,12 @@
 namespace frontend\controllers;
 
 use common\components\EmailHelper;
+use common\components\StatusList;
 use common\components\UserRoles;
 use common\helpers\I18n;
 use common\models\EducationalPrograms;
 use common\models\EducationLevels;
+use common\models\Menu;
 use common\models\PageBlockItem;
 use common\models\User;
 use common\models\UserAdditionalData;
@@ -21,6 +23,38 @@ use yii\helpers\ArrayHelper;
  */
 class AdmissionController extends MyController
 {
+
+    public function actionIndex()
+    {
+
+        $educationLevels = EducationLevels::find()->where(['as_edu_level' => StatusList::STATUS_PUBLISHED])->orderBy(['pos' => SORT_ASC])->all();
+
+
+        $pageBlock = $this->pageData['menuObj']->pageBlock ?? null;
+
+        $pageBlockItems = [];
+        if (!empty($pageBlock)) {
+            $pageBlockItems = PageBlockItem::find()->where(['page_block_id' => $pageBlock->id])->orderBy(['pos' => SORT_ASC])->all();
+        }
+
+        $mIds = ArrayHelper::getColumn($educationLevels, 'm_id');
+        $levelAttachedMenus = [];
+
+        if (!empty($mIds)) {
+            $levelAttachedMenus = ArrayHelper::map(Menu::find()->where(['in', 'id', $mIds])->all(), 'id', function ($model) {
+                return $model;
+            });
+        }
+
+        return $this->render('index',
+            [
+                'educationLevels' => $educationLevels,
+                'pageBlockItems' => $pageBlockItems,
+                'levelAttachedMenus' => $levelAttachedMenus,
+            ]
+        );
+
+    }
 
     /**
      * Displays homepage.

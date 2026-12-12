@@ -146,4 +146,59 @@ class Rooms extends \yii\db\ActiveRecord
         ])->count();
         return $rooms > 0;
     }
+
+    public function getFreeTimeSlots(
+        $roomId,
+        $date = null,
+        $dayStart = '09:00:00',
+        $dayEnd = '24:00:00'
+    ) {
+        $date = $date ?? date('Y-m-d');
+
+        $bookings = RoomsBoocking::find()
+            ->where([
+                'room_id' => $roomId,
+                'book_date' => $date,
+            ])
+            ->select(['start_time', 'end_time'])
+            ->asArray()
+            ->all();
+
+
+        $start = strtotime($date . ' ' . $dayStart);
+        $end = strtotime($date . ' ' . $dayEnd);
+
+        $slots = [];
+
+        for ($time = $start; $time + 3600 <= $end; $time += 3600) {
+
+            $slotStart = $time;
+            $slotEnd = $time + 3600;
+
+            $isBusy = false;
+
+            foreach ($bookings as $booking) {
+                $bookingStart = strtotime($date . ' ' . $booking['start_time']);
+                $bookingEnd = strtotime($date . ' ' . $booking['end_time']);
+
+                // Ignore invalid bookings
+                if ($bookingEnd <= $bookingStart) {
+                    continue;
+                }
+
+                if ($slotStart < $bookingEnd && $slotEnd > $bookingStart) {
+                    $isBusy = true;
+                    break;
+                }
+            }
+
+            $slots[] = [
+                'start_time' => date('H:i', $slotStart),
+                'end_time' => date('H:i', $slotEnd),
+                'busy' => $isBusy,
+            ];
+        }
+
+        return $slots;
+    }
 }

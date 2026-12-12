@@ -48,6 +48,27 @@ class RoomBookingController extends MyController
             ->orderBy(['r.pos' => SORT_ASC])
             ->all();
 
+        $roomsCount = Rooms::find()
+            ->alias('r')
+            ->select([
+                'r.*',
+                'is_busy' => new \yii\db\Expression(
+                    'CASE WHEN rb.id IS NULL THEN 0 ELSE 1 END'
+                ),
+            ])
+            ->innerJoin(['rb' => RoomsBoocking::tableName()], [
+                'and',
+                'rb.room_id = r.id',
+                ['rb.status' => StatusList::STATUS_PUBLISHED],
+                ['rb.book_date' => date('Y-m-d')],
+                ['<', 'rb.start_time', date('H:i:s')],
+                ['>', 'rb.end_time', date('H:i:s')],
+            ])
+            ->where(['r.status' => 1])
+            ->groupBy(['r.id', 'is_busy'])
+            ->orderBy(['r.pos' => SORT_ASC])
+            ->count();
+
         $model = new BookingForm();
 
 
@@ -77,11 +98,20 @@ class RoomBookingController extends MyController
             [
                 'model' => $model,
                 'rooms' => $rooms,
+                'roomsCount' => $roomsCount,
                 'roomsList' => ArrayHelper::map($rooms, 'id', function ($model) {
                     return TranslationModel::getTranslation($model, Yii::$app->globalData->lang) . ' (' . TranslationModel::getTranslation($model, Yii::$app->globalData->lang, 'building') . ')';
                 }),
             ]
         );
+    }
+
+    public function actionRoomBookTimes($roomId = null)
+    {
+        Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+
+        $roomModel = new Rooms();
+        return $roomModel->getFreeTimeSlots($roomId,date('Y-m-d'));
     }
 
 }

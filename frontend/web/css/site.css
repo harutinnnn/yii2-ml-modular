@@ -271,3 +271,33 @@ ul.pagination li.next {
 .badge.success {
     background-color: #d1ffd1;
 }
+
+.d-none {
+    display: none !important;
+}
+
+.room-times {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.room-time-item {
+    flex: 0 0 calc((100% - 16px) / 2);
+    box-sizing: border-box;
+    display: flex;
+    border-radius: 10px;
+    font-size: 14px;
+    padding: 5px 15px ;
+    background-color: #d1ffd1;
+    font-weight: bold;
+    color:var(--asue-dark)
+}
+.room-time-item.busy {
+    background-color: #f1e5e7;
+
+}
+
+.room-time-item div:nth-child(2) {
+    margin-left: auto;
+}

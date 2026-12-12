@@ -2,6 +2,7 @@
 
 return [
     'name' => 'ASUE',
+    'timeZone' => 'Asia/Yerevan',
     'aliases' => [
         '@bower' => '@vendor/bower-asset',
         '@npm'   => '@vendor/npm-asset',

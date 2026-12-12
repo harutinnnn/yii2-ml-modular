@@ -33,6 +33,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             ['class' => 'yii\grid\SerialColumn'],
 
                             'first_name',
+                            'created_at',
                             'last_name',
                             [
                                     'attribute' => 'event',

@@ -2,6 +2,7 @@
 
 namespace common\models;
 
+use common\behaviors\DateFormatBehavior;
 use Yii;
 
 /**
@@ -20,6 +21,15 @@ use Yii;
 class EventMemberRegistrations extends \yii\db\ActiveRecord
 {
 
+    public function behaviors()
+    {
+        return array_merge(parent::behaviors(), [
+            'dateFormat' => [
+                'class' => DateFormatBehavior::class,
+                'format' => 'php:d.m.Y H:i:s',
+            ],
+        ]);
+    }
 
     /**
      * {@inheritdoc}
@@ -66,6 +76,24 @@ class EventMemberRegistrations extends \yii\db\ActiveRecord
     public function getEvent()
     {
         return $this->hasOne(Events::class, ['id' => 'event_id']);
+    }
+
+    public function beforeSave($insert)
+    {
+
+        if (!parent::beforeSave($insert)) {
+
+            return false;
+        }
+
+        if ($insert) {
+            $this->created_at = time();
+            $this->updated_at = time();
+        } else {
+            $this->updated_at = time();
+        }
+
+        return true;
     }
 
 }

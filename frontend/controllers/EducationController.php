@@ -96,7 +96,6 @@ class EducationController extends MyController
         );
     }
 
-
     public function actionProgram(int $id)
     {
 

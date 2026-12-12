@@ -283,7 +283,7 @@ ul.pagination li.next {
 }
 
 .room-time-item {
-    flex: 0 0 calc((100% - 16px) / 2);
+    flex: 0 0 calc((100% - 32px) / 4);
     box-sizing: border-box;
     display: flex;
     border-radius: 10px;

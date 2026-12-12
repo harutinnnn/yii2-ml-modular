@@ -2,6 +2,7 @@
 
 namespace frontend\controllers;
 
+use common\components\StatusList;
 use common\helpers\I18n;
 use common\models\Rooms;
 use common\models\RoomsBoocking;
@@ -37,6 +38,7 @@ class RoomBookingController extends MyController
             ->leftJoin(['rb' => RoomsBoocking::tableName()], [
                 'and',
                 'rb.room_id = r.id',
+                ['rb.status' => StatusList::STATUS_PUBLISHED],
                 ['rb.book_date' => date('Y-m-d')],
                 ['<', 'rb.start_time', date('H:i:s')],
                 ['>', 'rb.end_time', date('H:i:s')],
@@ -52,18 +54,6 @@ class RoomBookingController extends MyController
         if ($model->load(Yii::$app->request->post()) && $model->validate()) {
 
             $roomModel = new Rooms();
-
-//            dump(
-//                date('Y-m-d', strtotime($model->date_start)),
-//                date('H:i:s')
-//            );
-//            dd(
-//                $roomModel->isBusy(
-//                    date('Y-m-d', strtotime($model->date_start)),
-//                    date('H:i:s'),
-//                    $model->room_id
-//                )
-//            );
 
             if (!$roomModel->isBusy(
                 date('Y-m-d', strtotime($model->date_start)),

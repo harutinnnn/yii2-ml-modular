@@ -2,12 +2,16 @@
 
 namespace backend\modules\rooms\controllers;
 
+use backend\modules\rooms\models\RoomsBookingSearch;
 use backend\modules\rooms\models\RoomsForm;
 use backend\modules\rooms\models\RoomsSearch;
 use common\components\EntityTypes;
 use common\models\ActionLogs;
 use common\models\Rooms;
+use common\models\RoomsBoocking;
+use common\models\TranslationModel;
 use Yii;
+use yii\helpers\ArrayHelper;
 use yii\helpers\FileHelper;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
@@ -122,47 +126,6 @@ class RoomsController extends Controller
         return $this->redirect(['index']);
     }
 
-    public function actionUploadImage(): array
-    {
-        Yii::$app->response->format = Response::FORMAT_JSON;
-
-        $file = UploadedFile::getInstanceByName('image');
-        if ($file === null) {
-            return [
-                'success' => 0,
-                'message' => 'Image file is required.',
-            ];
-        }
-
-        $allowedExtensions = ['png', 'jpg', 'jpeg', 'gif', 'webp'];
-        if (!in_array(strtolower((string) $file->extension), $allowedExtensions, true)) {
-            return [
-                'success' => 0,
-                'message' => 'Unsupported image format.',
-            ];
-        }
-
-        $basePath = dirname(__DIR__, 4) . '/frontend/web/uploads/rooms/editorjs';
-        FileHelper::createDirectory($basePath);
-
-        $fileName = Yii::$app->security->generateRandomString(16) . '.' . $file->extension;
-        $filePath = $basePath . '/' . $fileName;
-
-        if (!$file->saveAs($filePath)) {
-            return [
-                'success' => 0,
-                'message' => 'Failed to save uploaded image.',
-            ];
-        }
-
-        return [
-            'success' => 1,
-            'file' => [
-                'url' => '/uploads/rooms/editorjs/' . $fileName,
-            ],
-        ];
-    }
-
     protected function findModel(int $id): Rooms
     {
         $model = Rooms::find()->with('translations')->where(['id' => $id])->one();
@@ -172,5 +135,51 @@ class RoomsController extends Controller
         }
 
         return $model;
+    }
+
+
+    public function actionBooking($roomId): string
+    {
+        $searchModel = new RoomsBookingSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams, null, $roomId);
+
+        $room = Rooms::findOne($roomId);
+
+        return $this->render('bookings', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'room' => $room,
+            'roomId' => $roomId,
+        ]);
+    }
+
+
+    public function actionBookingUpdate(int $id, $roomId): string|Response
+    {
+        $model = RoomsBoocking::find()->where(['id' => $id, 'room_id' => $roomId])->one();
+
+        $changedValues = $model->attributes;
+
+        if ($model->load(Yii::$app->request->post()) && $model->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_UPDATE,
+                'RoomsBoocking',
+                EntityTypes::ADMIN,
+                $model->id,
+                $changedValues,
+                $model->attributes,
+            );
+
+            Yii::$app->session->setFlash('success', 'Rooms updated.');
+
+            return $this->redirect(['booking', 'roomId' => $roomId]);
+        }
+
+        $room = Rooms::findOne($roomId);
+        return $this->render('booking-update', [
+            'model' => $model,
+            'room' => $room,
+        ]);
     }
 }

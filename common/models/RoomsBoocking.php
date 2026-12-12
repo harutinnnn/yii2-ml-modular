@@ -2,6 +2,7 @@
 
 namespace common\models;
 
+use common\components\StatusList;
 use Yii;
 
 /**
@@ -10,6 +11,7 @@ use Yii;
  * @property int $id
  * @property int $status
  * @property int $room_id
+ * @property int $user_id
  * @property string|null $book_date
  * @property string|null $start_time
  * @property string|null $end_time
@@ -23,8 +25,6 @@ use Yii;
  */
 class RoomsBoocking extends \yii\db\ActiveRecord
 {
-
-
     /**
      * {@inheritdoc}
      */
@@ -41,8 +41,8 @@ class RoomsBoocking extends \yii\db\ActiveRecord
         return [
             [['book_date', 'start_time', 'end_time', 'book_owner', 'purpose_of_use_or_name', 'created_at', 'updated_at', 'equipment'], 'default', 'value' => null],
             [['room_id'], 'required'],
-            [['room_id', 'created_at', 'updated_at','status'], 'integer'],
-            [['status'], 'default', 'value' => 0],
+            [['room_id', 'created_at', 'updated_at','status','user_id'], 'integer'],
+            [['status'], 'default', 'value' => StatusList::STATUS_PENDING],
             [['book_date', 'start_time', 'end_time'], 'safe'],
             [['book_owner', 'purpose_of_use_or_name', 'equipment'], 'string', 'max' => 255],
             [['room_id'], 'exist', 'skipOnError' => true, 'targetClass' => Rooms::class, 'targetAttribute' => ['room_id' => 'id']],
@@ -56,6 +56,7 @@ class RoomsBoocking extends \yii\db\ActiveRecord
     {
         return [
             'id' => 'ID',
+            'user_id' => 'User',
             'room_id' => 'Room ID',
             'book_date' => 'Book Date',
             'start_time' => 'Start Time',

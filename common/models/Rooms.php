@@ -2,6 +2,7 @@
 
 namespace common\models;
 
+use common\components\StatusList;
 use Yii;
 
 /**
@@ -141,13 +142,8 @@ class Rooms extends \yii\db\ActiveRecord
             ['book_date' => $date],
             ['<', 'start_time', $time],
             ['>', 'end_time', $time],
+            ['status' => StatusList::STATUS_PUBLISHED],
         ])->count();
         return $rooms > 0;
-//        dd($rooms);
-//        return $this->getRoomsBoockings()
-//            ->andWhere(['book_date' => $date])
-//            ->andWhere(['<', 'start_time', $time])
-//            ->andWhere(['>', 'end_time', $time])
-//            ->count();
     }
 }

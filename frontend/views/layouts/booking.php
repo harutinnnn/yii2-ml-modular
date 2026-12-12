@@ -34,7 +34,7 @@ AppAsset::register($this);
     <body class="module-body" id="top">
     <?php $this->beginBody() ?>
 
-    <?= $this->render('//library/library-header') ?>
+    <?= $this->render('//room-booking/nav') ?>
 
     <main class="login-shell">
         <?= $content ?>

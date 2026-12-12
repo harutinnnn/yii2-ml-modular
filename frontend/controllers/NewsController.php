@@ -135,12 +135,15 @@ class NewsController extends MyController
         Yii::$app->globalData->setPageData('headerImage', '/images/editorial/campus-entrance.jpg');
 
 
+        $otherNews = News::find()->where(['<>', 'id', $newsItem->id])->limit(3)->all();
+
 
         return $this->render('view',
             [
                 'newsItem' => $newsItem,
                 'newsItemCheckOtherLang' => $newsItemCheckOtherLang,
-                'navLangList' => $navLangList
+                'navLangList' => $navLangList,
+                'otherNews' => $otherNews
             ]
         );
     }

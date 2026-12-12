@@ -5,6 +5,7 @@ namespace frontend\controllers;
 use common\components\StatusList;
 use common\helpers\I18n;
 use common\models\EventMediaFiles;
+use common\models\EventMemberRegistrations;
 use common\models\Events;
 use common\models\EventsMl;
 use common\models\News;
@@ -113,7 +114,7 @@ class EventController extends MyController
             ->orderBy(['id' => SORT_DESC])->limit(3)->all();
 
 
-        $eventMediaFiles = EventMediaFiles::find()->where(['event_id' => $id,'status' => StatusList::STATUS_PUBLISHED])->all();
+        $eventMediaFiles = EventMediaFiles::find()->where(['event_id' => $id, 'status' => StatusList::STATUS_PUBLISHED])->all();
 
 
         return $this->render('view',
@@ -147,13 +148,14 @@ class EventController extends MyController
 
             }
         }
-//        dd($model->errors);
 
+        $applicantsCount = EventMemberRegistrations::find()->where(['event_id' => $eventId])->count();
 
         return $this->render('registration',
             [
                 'event' => $event,
                 'model' => $model,
+                'applicantsCount' => $applicantsCount
             ]
         );
 

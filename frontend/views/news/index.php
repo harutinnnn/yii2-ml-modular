@@ -41,6 +41,7 @@ use yii\widgets\LinkPager;
                                  alt="<?= TranslationModel::getTranslation($newsItem, Yii::$app->globalData->lang) ?>"/>
                         </div>
                         <div class="story-copy">
+
                             <small class="meta-label">
                                 <?= date('d', strtotime($newsItem->date)) ?>
                                 <?= DateHelper::getMonthsShort($newsItem->date, Yii::$app->globalData->lang) ?> ·
@@ -50,7 +51,8 @@ use yii\widgets\LinkPager;
                             <p>
                                 <?= TranslationModel::getTranslation($newsItem, Yii::$app->globalData->lang, 'short') ?>
                             </p>
-                            <a href="/<?= Yii::$app->globalData->lang ?>/news/<?= TranslationModel::getTranslation($newsItem, Yii::$app->globalData->lang, 'slug') ?>"><?= I18n::translate('read_more') ?>
+                            <a href="/<?= Yii::$app->globalData->lang ?>/news/<?= TranslationModel::getTranslation($newsItem, Yii::$app->globalData->lang, 'slug') ?>">
+                                <?= I18n::translate('read_more') ?>
                                 →</a>
                         </div>
                     </article>

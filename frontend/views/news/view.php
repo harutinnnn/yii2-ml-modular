@@ -28,7 +28,7 @@ $languages = ArrayHelper::map(Language::find()->all(), 'code', 'name');
                     <?= TranslationModel::getTranslation($newsItem, Yii::$app->globalData->lang) ?>
                 </h2>
                 <div class="body-copy">
-                        <?= EditorJsHelper::render(TranslationModel::getTranslation($newsItem, Yii::$app->globalData->lang, 'text')) ?>
+                    <?= EditorJsHelper::render(TranslationModel::getTranslation($newsItem, Yii::$app->globalData->lang, 'text')) ?>
                 </div>
             <?php else: ?>
 
@@ -69,27 +69,34 @@ $languages = ArrayHelper::map(Language::find()->all(), 'code', 'name');
         <div class="eyebrow red">Պատմություններ համալսարանից</div>
         <h2 class="display-inner">Վերջին թեմաները՝ լուսանկարներով</h2>
         <div class="story-grid">
-            <article class="story-card">
-                <div class="story-img"><img src="/images/editorial/graduates-group.jpg" alt="Շրջանավարտներ"></div>
-                <div class="story-copy"><small class="meta-label">Ուսանողներ</small>
-                    <h3>Ավարտական օր՝ նոր ճանապարհի սկիզբ</h3>
-                    <p>ՀՊՏՀ համայնքը նշում է ուսանողների հերթական կարևոր հանգրվանը։</p><a href="news-detail.html">Կարդալ
-                        →</a></div>
-            </article>
-            <article class="story-card">
-                <div class="story-img"><img src="/images/editorial/aerial-balloon.jpg" alt="ՀՊՏՀ միջոցառում"></div>
-                <div class="story-copy"><small class="meta-label">Համալսարան</small>
-                    <h3>ՀՊՏՀ-ն քաղաքային մշակութային օրակարգում</h3>
-                    <p>Համալսարանական նախաձեռնությունները դուրս են գալիս լսարանից և միավորում համայնքը։</p><a
-                            href="news-detail.html">Կարդալ →</a></div>
-            </article>
-            <article class="story-card">
-                <div class="story-img"><img src="/images/editorial/student-discussion.jpg" alt="Քննարկում"></div>
-                <div class="story-copy"><small class="meta-label">Կրթություն</small>
-                    <h3>Բաց քննարկումներ և նոր ուսումնական ձևաչափեր</h3>
-                    <p>Ուսանողները և դասախոսները քննարկում են արդի տնտեսական թեմաները։</p><a
-                            href="news-detail.html">Կարդալ →</a></div>
-            </article>
+            <?php if (isset($otherNews) && !empty($otherNews)): ?>
+                <?php foreach ($otherNews as $newsItem): ?>
+
+                    <article class="story-card">
+                        <div class="story-img">
+                            <img src="<?= $newsItem->image ?>" alt="Շրջանավարտներ">
+                        </div>
+                        <div class="story-copy">
+                            <small class="meta-label">
+                                <?= TranslationModel::getTranslation($newsItem->category,Yii::$app->globalData->lang) ?>
+                                Ուսանողներ
+                            </small>
+                            <h3>
+                                <?= TranslationModel::getTranslation($newsItem, Yii::$app->globalData->lang) ?>
+                            </h3>
+                            <p>
+                                <?= TranslationModel::getTranslation($newsItem, Yii::$app->globalData->lang, 'short') ?>
+                            </p>
+                            <a href="<?= Yii::$app->globalData->lang ?>/news/<?= TranslationModel::getTranslation($newsItem, Yii::$app->globalData->lang, 'slug') ?>">
+                                <?= I18n::translate('read_more') ?> →
+                            </a>
+                        </div>
+                    </article>
+
+                <?php endforeach; ?>
+            <?php endif; ?>
+
+
         </div>
     </div>
 </section>

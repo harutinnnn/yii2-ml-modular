@@ -295,6 +295,7 @@ ul.pagination li.next {
 }
 .room-time-item.busy {
     background-color: #f1e5e7;
+    color: #6a0411;
 
 }
 

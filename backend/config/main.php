@@ -106,6 +106,9 @@ return [
         'statuses' => [
             'class' => \backend\modules\statuses\Module::class,
         ],
+        'rooms' => [
+            'class' => \backend\modules\rooms\Module::class,
+        ],
     ],
     'as access' => [
         'class' => \mdm\admin\components\AccessControl::class,

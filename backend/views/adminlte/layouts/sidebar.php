@@ -183,9 +183,6 @@ $menuItems = [
         ['label' => 'Conversations/Groups', 'icon' => 'comments', 'url' => ['/conversations/index'],
                 'visible' => RbacUtilities::allowRoles([UserRoles::ADMIN,UserRoles::TEACHER]), 'active' => Yii::$app->controller->id == 'conversations'
         ],
-        ['label' => 'Actions/Logs', 'icon' => 'boxes', 'url' => ['/action-logs/index'],
-                'visible' => RbacUtilities::allowRoles(['admin'])
-        ],
 
         [
                 'label' => 'News / Media',
@@ -216,10 +213,12 @@ $menuItems = [
                 ]
         ],
 
+        ['label' => 'Rooms', 'icon' => 'person-booth', 'url' => ['/rooms/rooms/index'],
+                'visible' => RbacUtilities::allowRoles(['admin'])
+        ],
 
-        ['label' => 'Posts', 'icon' => 'file-alt', 'url' => ['/posts/post/index'],
-                'visible' => RbacUtilities::allowRoles(['teacher', 'admin']),
-                'active' => Yii::$app->controller->id == 'post'
+        ['label' => 'Actions/Logs', 'icon' => 'boxes', 'url' => ['/action-logs/index'],
+                'visible' => RbacUtilities::allowRoles(['admin'])
         ],
 
 

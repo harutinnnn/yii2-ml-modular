@@ -3,6 +3,7 @@
 
 use common\components\I18n;
 use common\models\TranslationModel;
+use yii\web\View;
 use yii\widgets\ActiveForm;
 
 $this->registerCssFile('@web/css/spec-modules.css');
@@ -30,69 +31,25 @@ $this->params['customHeader'] = '/room-booking/nav';
         <form class="filters">
             <label class="field">
                 <?= I18n::translate('date') ?>
-                <input type="date" value="2026-08-20">
+                <input type="date" id="book-date-filter" value="<?= date('Y-m-d') ?>">
             </label>
             <label class="field">
                 <?= I18n::translate('start') ?>
-                <input type="time" value="14:00">
+                <input type="time" id="book-time-filter" value="<?= date('H:i') ?>">
             </label>
             <label class="field">
                 <?= I18n::translate('duration') ?>
-                <select>
-                    <option>1 ժամ</option>
-                    <option>2 ժամ</option>
-                    <option>3 ժամ</option>
+                <select id="book-duration-filter">
+                    <?php for ($i = 1; $i <= 12; $i++): ?>
+                        <option value="<?= $i ?>"><?= $i ?> <?= I18n::translate('time') ?></option>
+                    <?php endfor; ?>
                 </select>
             </label>
         </form>
-        <section class="module-section">
-            <h2><?= I18n::translate('available_classrooms') ?></h2>
-            <table class="data-table">
-                <thead>
-                <tr>
-                    <th><?= I18n::translate('classroom') ?></th>
-                    <th><?= I18n::translate('building') ?></th>
-                    <th><?= I18n::translate('capacity') ?></th>
-                    <th><?= I18n::translate('equipment') ?></th>
-                    <th><?= I18n::translate('status') ?></th>
-                </tr>
-                </thead>
-                <tbody>
-                <?php if (isset($rooms) && !empty($rooms)): ?>
-                    <?php foreach ($rooms as $room): ?>
-                        <tr>
-                            <td><?= TranslationModel::getTranslation($room, Yii::$app->globalData->lang) ?></td>
-                            <td><?= TranslationModel::getTranslation($room, Yii::$app->globalData->lang, 'building') ?></td>
-                            <td><?= $room->capacity ?></td>
-                            <td><?= TranslationModel::getTranslation($room, Yii::$app->globalData->lang, 'equipment') ?></td>
-                            <td>
-                                <div style="display: flex;">
-                                <span class="badge <?= $room->is_busy ? '' : 'success' ?>">
-                                    <?= $room->is_busy ? I18n::translate('busy') : I18n::translate('available') ?>
-                                </span>
+        <section class="module-section" id="rooms-container">
 
-                                    <div style="margin-left: auto" class="get-room-times"
-                                         data-room-id="<?= $room->id ?>">
-                                        <i class="fa fa-chevron-down">
-                                            See times
-                                        </i>
-                                    </div>
+            <?= $this->render('//room-booking/rooms', ['rooms' => $rooms ?? []]) ?>
 
-                                </div>
-                            </td>
-                        </tr>
-                        <tr class="d-none times-<?= $room->id ?> room-times-container">
-                            <td colspan="5">
-                                <div style="width: 100%" class="room-times">
-
-                                </div>
-                            </td>
-                        </tr>
-                    <?php endforeach; ?>
-                <?php endif; ?>
-
-                </tbody>
-            </table>
         </section>
 
         <section class="module-section" id="bookingForm">
@@ -152,30 +109,12 @@ $this->params['customHeader'] = '/room-booking/nav';
 
 
 $lang = Yii::$app->globalData->lang;
-$this->registerJs(<<<JS
-        
-    
-    let _lang = "$lang";
-   $('.get-room-times').click(function() {
-        const id = $(this).attr('data-room-id'); 
-        
-        $.ajax({
-            type: 'GET',
-            url: '/'+ _lang + '/room-book-times/'+id,
-            dataType: 'json',
-            success: function(data) {
-            $('.times-'+id).find('.room-times').html('')
-            $('.times-'+id).removeClass('d-none')
-                $.each(data, function(key, value) {
-                    $('.times-'+id).find('.room-times').append(
-                        '<div class="room-time-item '+(value.busy ? 'busy':'')+'"><div>'+value.start_time+'–'+value.end_time+'</div><div>' +(value.busy ? 'Busy':'Free' )+'</div></div>'
-                    );
-                })
-            }
-        })
-  })
-    
-    
-JS, \yii\web\View::POS_END);
 
+$this->registerJs(<<<JS
+    let _lang = "$lang";
+JS, \yii\web\View::POS_END);
+$this->registerJsFile('@web/js/room-booking.js', [
+        'position' => View::POS_END,
+        'depends' => [\yii\web\JqueryAsset::class],
+]);
 ?>

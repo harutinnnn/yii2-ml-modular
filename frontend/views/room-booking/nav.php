@@ -14,6 +14,6 @@ use common\components\I18n;
         <a href="admin-dashboard.html"><?= I18n::translate('management') ?></a>
     </nav>
     <span class="module-user">
-        <a href="login.html" data-logout="">Ելք</a>
+        <a href="/<?= Yii::$app->globalData->lang ?>/logout" data-logout="">Ելք</a>
     </span>
 </header>

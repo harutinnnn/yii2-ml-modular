@@ -123,6 +123,7 @@ return [
 
                 '<language:(en|ru|am)>/hall-classroom-booking' => 'room-booking/index',
                 '<language:(en|ru|am)>/room-book-times/<roomId>' => 'room-booking/room-book-times',
+                '<language:(en|ru|am)>/get-available-rooms' => 'room-booking/get-available-rooms',
 
                 '<language:(en|ru|am)>/<type:(bachelors-admissions|phd-admissions|masters-admissions|admission-foreign-applicants)>' => 'admission/admission-info',
 //                '<language:(en|ru|am)>/bachelors-admissions' => 'admission/admission-info',

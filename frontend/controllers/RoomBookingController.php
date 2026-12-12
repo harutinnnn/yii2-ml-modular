@@ -10,6 +10,7 @@ use common\models\TranslationModel;
 use frontend\models\BookingForm;
 use Yii;
 use yii\helpers\ArrayHelper;
+use function Adminer\where;
 
 /**
  * Site controller
@@ -111,7 +112,24 @@ class RoomBookingController extends MyController
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
 
         $roomModel = new Rooms();
-        return $roomModel->getFreeTimeSlots($roomId,date('Y-m-d'));
+        return $roomModel->getFreeTimeSlots($roomId, date('Y-m-d'));
+    }
+
+    public function actionGetAvailableRooms()
+    {
+
+        $post = Yii::$app->request;
+        $rooms = BookingForm::findAvailable(
+            $post->post('dateFilter'),
+            $post->post('timeFilter'),
+            $post->post('durationFilter')
+        );
+
+        return $this->renderPartial('rooms',
+            [
+                'rooms' => $rooms,
+            ]
+        );
     }
 
 }

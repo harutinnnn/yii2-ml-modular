@@ -3,6 +3,7 @@
 namespace frontend\controllers;
 
 use common\helpers\I18n;
+use common\models\EventMediaFiles;
 use common\models\Events;
 use common\models\EventsMl;
 use common\models\News;
@@ -111,11 +112,15 @@ class EventController extends MyController
             ->orderBy(['id' => SORT_DESC])->limit(3)->all();
 
 
+        $eventMediaFiles = EventMediaFiles::find()->where(['event_id' => $id])->all();
+
+
         return $this->render('view',
             [
                 'eventItem' => $eventItem,
                 'navLangList' => $navLangList,
-                'universityMotion' => $universityMotion
+                'universityMotion' => $universityMotion,
+                'eventMediaFiles' => $eventMediaFiles,
             ]
         );
     }

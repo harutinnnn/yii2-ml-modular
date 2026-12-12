@@ -32,4 +32,11 @@ class FileHelper
         return end($fileExpl);
     }
 
+    public static function isFileTypeImg($file)
+    {
+        $fileExpl = explode('.', $file);
+        return end($fileExpl) === 'png' || end($fileExpl) === 'jpg' || end($fileExpl) === 'jpeg';
+
+    }
+
 }

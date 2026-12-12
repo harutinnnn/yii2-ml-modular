@@ -1,6 +1,7 @@
 <?php
 
 use common\components\DateHelper;
+use common\components\FileHelper;
 use common\components\I18n;
 use common\helpers\EditorJsHelper;
 use common\models\Language;
@@ -10,6 +11,10 @@ use yii\helpers\ArrayHelper;
 $this->params['hideMainHeader'] = true;
 $this->params['customHeader'] = '//partial/dynamic-header';
 $languages = ArrayHelper::map(Language::find()->all(), 'code', 'name');
+
+$this->registerCssFile('https://cdn.jsdelivr.net/npm/lightbox3@1.4.0/dist/lightbox3.min.css');
+$this->registerJsFile('https://cdn.jsdelivr.net/npm/lightbox3@1.4.0/dist/lightbox3.min.js');
+
 ?>
 <section class="inner-section">
     <div class="wrap event-detail-grid">
@@ -22,7 +27,28 @@ $languages = ArrayHelper::map(Language::find()->all(), 'code', 'name');
                     <?= EditorJsHelper::render(TranslationModel::getTranslation($eventItem, Yii::$app->globalData->lang, 'text')) ?>
                 </div>
 
+                <?php if (isset($eventMediaFiles) && !empty($eventMediaFiles)): ?>
+                    <h2><?= I18n::translate('event_media_files') ?></h2>
+                    <div class="event-media-files">
+                        <?php foreach ($eventMediaFiles as $eventMediaFile): ?>
+                            <div class="event-media-file">
+                                <?php if (FileHelper::isFileTypeImg($eventMediaFile->file)): ?>
+                                    <a href="<?= $eventMediaFile->file ?>"
+                                       data-lightbox="mixed">
+                                        <img src="<?= $eventMediaFile->file ?>" alt="">
+                                    </a>
+                                <?php else: ?>
+                                    <a href="<?= $eventMediaFile->file ?>" target="_blank">
+                                        <img src="<?= FileHelper::getFileTypeIcon(FileHelper::fileType($eventMediaFile->file), $eventMediaFile->file) ?>"
+                                             alt="">
+                                    </a>
+                                <?php endif; ?>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
             </article>
+
             <aside>
                 <div class="event-info">
                     <div>

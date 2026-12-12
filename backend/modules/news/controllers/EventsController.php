@@ -2,11 +2,13 @@
 
 namespace backend\modules\news\controllers;
 
+use backend\modules\news\models\EventMediaFilesSearch;
 use backend\modules\news\models\EventMemberRegistrationsSearch;
 use backend\modules\news\models\EventsForm;
 use backend\modules\news\models\EventsSearch;
 use common\components\EntityTypes;
 use common\models\ActionLogs;
+use common\models\EventMediaFiles;
 use common\models\EventMemberRegistrations;
 use common\models\Events;
 use Yii;
@@ -177,6 +179,16 @@ class EventsController extends Controller
 
         return $model;
     }
+    protected function findMediaModel(int $id): EventMediaFiles
+    {
+        $model = EventMediaFiles::findOne($id);
+
+        if ($model === null) {
+            throw new NotFoundHttpException('The requested Events does not exist.');
+        }
+
+        return $model;
+    }
 
     public function actionApplicants($id): string
     {
@@ -196,7 +208,7 @@ class EventsController extends Controller
         EventMemberRegistrations::findOne([
             'event_id' => $event_id, 'id' => $id])->delete();
         Yii::$app->session->setFlash('success', 'Events applicant deleted.');
-        return $this->redirect(['applicants','id' => $event_id]);
+        return $this->redirect(['applicants', 'id' => $event_id]);
     }
 
 
@@ -208,15 +220,81 @@ class EventsController extends Controller
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
             Yii::$app->session->setFlash('success', 'Events updated.');
 
-            return $this->redirect(['applicants','id' => $event_id]);
+            return $this->redirect(['applicants', 'id' => $event_id]);
         }
-
 
         return $this->render('update_applicant', [
             'model' => $model,
         ]);
+    }
 
+    public function actionMedia($eventId): string
+    {
 
+        $event = Events::findOne($eventId);
+        if (!$event) {
+            $this->redirect('/admin/news/events');
+        }
 
+        $searchModel = new EventMediaFilesSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams, null, $eventId);
+
+        return $this->render('media', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'eventId' => $eventId
+        ]);
+    }
+
+    public function actionCreateMedia($eventId): string|Response
+    {
+        $event = Events::findOne($eventId);
+        if (!$event) {
+            $this->redirect('/admin/news/events');
+        }
+
+        $form = new EventMediaFiles();
+        $form->event_id = $eventId;
+
+        if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                'Event',
+                EntityTypes::ADMIN,
+                $form->id,
+                [],
+                $form->attributes,
+            );
+
+            Yii::$app->session->setFlash('success', 'Events created.');
+
+            return $this->redirect(['media', 'eventId' => $eventId]);
+        }
+//        dd($form->errors);
+
+        return $this->render('create-media', [
+            'model' => $form,
+        ]);
+    }
+
+    public function actionDeleteMedia(int $id, $eventId): Response
+    {
+        $form = $this->findMediaModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            'EventMediaFiles',
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
+
+        Yii::$app->session->setFlash('success', 'Events deleted.');
+
+        return $this->redirect(['media','eventId' => $eventId]);
     }
 }

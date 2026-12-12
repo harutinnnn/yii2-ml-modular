@@ -250,3 +250,20 @@ ul.pagination li.next {
     font-size: 14px;
     color: #777;
 }
+
+.event-media-files {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+
+}
+
+.event-media-file {
+    height: 100px;
+}
+
+.event-media-file img,
+.event-media-file a img {
+    height: 100%;
+    width: auto;
+}

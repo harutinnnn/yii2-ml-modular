@@ -19,7 +19,7 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="post-index">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <?= Html::a('Back', ['/news/events'], ['class' => 'btn btn-primary']) ?>
-        <?= ExportTools::export($dataProvider) ?>
+        <?= ExportTools::exportEventApplicants($dataProvider) ?>
     </div>
 
     <div class="card">

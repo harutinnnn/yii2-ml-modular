@@ -46,10 +46,54 @@ class ExportTools
             'bsVersion' => '4.x',
             'exportConfig' => [
                 ExportMenu::FORMAT_HTML => false,
-                ExportMenu::FORMAT_CSV => false,
+                ExportMenu::FORMAT_CSV => [
+                    'label' => 'CSV',
+                ],
                 ExportMenu::FORMAT_TEXT => false,
                 ExportMenu::FORMAT_PDF => false,
-                ExportMenu::FORMAT_EXCEL => false,
+                ExportMenu::FORMAT_EXCEL => [
+                    'label' => 'Excel XLS',
+                ],
+
+                ExportMenu::FORMAT_EXCEL_X => [
+                    'label' => 'Excel XLSX',
+                ],
+            ],
+        ]);
+
+    }
+    public static function exportEventApplicants($dataProvider)
+    {
+
+
+        $columns = [
+            'id',
+        ];
+
+        $columns[] = 'created_at';
+        $columns[] = 'updated_at';
+        $columns[] = 'event_id';
+        $columns[] = 'first_name';
+        $columns[] = 'last_name';
+        $columns[] = 'email';
+        $columns[] = 'phone';
+
+        return ExportMenu::widget([
+            'dataProvider' => $dataProvider,
+            'columns' => $columns,
+            'filename' => 'users',
+            'clearBuffers' => true,
+            'bsVersion' => '4.x',
+            'exportConfig' => [
+                ExportMenu::FORMAT_HTML => false,
+                ExportMenu::FORMAT_CSV => [
+                    'label' => 'CSV',
+                ],
+                ExportMenu::FORMAT_TEXT => false,
+                ExportMenu::FORMAT_PDF => false,
+                ExportMenu::FORMAT_EXCEL => [
+                    'label' => 'Excel XLS',
+                ],
 
                 ExportMenu::FORMAT_EXCEL_X => [
                     'label' => 'Excel XLSX',

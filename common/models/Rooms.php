@@ -21,6 +21,7 @@ use Yii;
 class Rooms extends \yii\db\ActiveRecord
 {
 
+    public $is_busy;
 
     /**
      * {@inheritdoc}
@@ -97,5 +98,56 @@ class Rooms extends \yii\db\ActiveRecord
         }
 
         return true;
+    }
+
+    /*
+     | $rooms = Rooms::findWithAvailability(
+     | '2026-12-17',
+     | '17:30:00',
+     | '18:30:00'
+     | )->all();
+     */
+    public static function findWithAvailability($date, $startTime, $endTime)
+    {
+        return static::find()
+            ->alias('r')
+            ->select([
+                'r.*',
+                'is_busy' => new \yii\db\Expression(
+                    'CASE WHEN EXISTS (
+                    SELECT 1
+                    FROM rooms_boocking rb
+                    WHERE rb.room_id = r.id
+                    AND rb.book_date = :book_date
+                    AND rb.start_time < :end_time
+                    AND rb.end_time > :start_time
+                ) THEN 1 ELSE 0 END',
+                    [
+                        ':book_date' => $date,
+                        ':start_time' => $startTime,
+                        ':end_time' => $endTime,
+                    ]
+                ),
+            ])
+            ->where(['r.status' => 1])
+            ->orderBy(['r.pos' => SORT_ASC]);
+    }
+
+    public function isBusy($date, $time, $roomId)
+    {
+        $rooms = RoomsBoocking::find()->where([
+            'and',
+            ['room_id' => $roomId],
+            ['book_date' => $date],
+            ['<', 'start_time', $time],
+            ['>', 'end_time', $time],
+        ])->count();
+        return $rooms > 0;
+//        dd($rooms);
+//        return $this->getRoomsBoockings()
+//            ->andWhere(['book_date' => $date])
+//            ->andWhere(['<', 'start_time', $time])
+//            ->andWhere(['>', 'end_time', $time])
+//            ->count();
     }
 }

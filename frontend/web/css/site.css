@@ -267,3 +267,7 @@ ul.pagination li.next {
     height: 100%;
     width: auto;
 }
+
+.badge.success {
+    background-color: #d1ffd1;
+}

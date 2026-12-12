@@ -8,6 +8,7 @@ use Yii;
  * This is the model class for table "rooms_boocking".
  *
  * @property int $id
+ * @property int $status
  * @property int $room_id
  * @property string|null $book_date
  * @property string|null $start_time
@@ -16,6 +17,7 @@ use Yii;
  * @property string|null $purpose_of_use_or_name
  * @property int|null $created_at
  * @property int|null $updated_at
+ * @property string|null $equipment
  *
  * @property Rooms $room
  */
@@ -37,11 +39,12 @@ class RoomsBoocking extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['book_date', 'start_time', 'end_time', 'book_owner', 'purpose_of_use_or_name', 'created_at', 'updated_at'], 'default', 'value' => null],
+            [['book_date', 'start_time', 'end_time', 'book_owner', 'purpose_of_use_or_name', 'created_at', 'updated_at', 'equipment'], 'default', 'value' => null],
             [['room_id'], 'required'],
-            [['room_id', 'created_at', 'updated_at'], 'integer'],
+            [['room_id', 'created_at', 'updated_at','status'], 'integer'],
+            [['status'], 'default', 'value' => 0],
             [['book_date', 'start_time', 'end_time'], 'safe'],
-            [['book_owner', 'purpose_of_use_or_name'], 'string', 'max' => 255],
+            [['book_owner', 'purpose_of_use_or_name', 'equipment'], 'string', 'max' => 255],
             [['room_id'], 'exist', 'skipOnError' => true, 'targetClass' => Rooms::class, 'targetAttribute' => ['room_id' => 'id']],
         ];
     }
@@ -61,6 +64,8 @@ class RoomsBoocking extends \yii\db\ActiveRecord
             'purpose_of_use_or_name' => 'Purpose Of Use Or Name',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
+            'equipment' => 'Equipment',
+            'status' => 'Status',
         ];
     }
 

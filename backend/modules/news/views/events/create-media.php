@@ -3,7 +3,7 @@
 /** @var yii\web\View $this */
 /** @var backend\modules\news\models\EventsForm $model */
 
-$this->title = 'Create Event';
+$this->title = 'Create Event media file';
 $this->params['breadcrumbs'][] = ['label' => 'Event media files', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>

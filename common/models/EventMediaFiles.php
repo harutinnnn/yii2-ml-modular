@@ -63,7 +63,7 @@ class EventMediaFiles extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['status'], 'default', 'value' => 0],
+            [['status'], 'default', 'value' => 1],
             [['event_id'], 'required'],
             [['event_id', 'status', 'created_at', 'updated_at'], 'integer'],
             [['event_id'], 'exist', 'skipOnError' => true, 'targetClass' => Events::class, 'targetAttribute' => ['event_id' => 'id']],

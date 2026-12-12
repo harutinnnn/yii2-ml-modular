@@ -2,6 +2,7 @@
 
 namespace frontend\controllers;
 
+use common\components\StatusList;
 use common\helpers\I18n;
 use common\models\EventMediaFiles;
 use common\models\Events;
@@ -112,7 +113,7 @@ class EventController extends MyController
             ->orderBy(['id' => SORT_DESC])->limit(3)->all();
 
 
-        $eventMediaFiles = EventMediaFiles::find()->where(['event_id' => $id])->all();
+        $eventMediaFiles = EventMediaFiles::find()->where(['event_id' => $id,'status' => StatusList::STATUS_PUBLISHED])->all();
 
 
         return $this->render('view',

@@ -179,6 +179,7 @@ class EventsController extends Controller
 
         return $model;
     }
+
     protected function findMediaModel(int $id): EventMediaFiles
     {
         $model = EventMediaFiles::findOne($id);
@@ -271,9 +272,42 @@ class EventsController extends Controller
 
             return $this->redirect(['media', 'eventId' => $eventId]);
         }
-//        dd($form->errors);
+
 
         return $this->render('create-media', [
+            'model' => $form,
+        ]);
+    }
+
+    public function actionUpdateMedia($id, $eventId): string|Response
+    {
+
+        $event = EventMediaFiles::findOne($id);
+        if (!$event) {
+            $this->redirect('/admin/news/events');
+        }
+
+        $form = EventMediaFiles::findOne($id);
+
+        if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                'EventMediaFiles',
+                EntityTypes::ADMIN,
+                $form->id,
+                [],
+                $form->attributes,
+            );
+
+            Yii::$app->session->setFlash('success', 'Events created.');
+
+            return $this->redirect(['media', 'eventId' => $eventId]);
+        }
+
+
+
+        return $this->render('update-media', [
             'model' => $form,
         ]);
     }
@@ -295,6 +329,6 @@ class EventsController extends Controller
 
         Yii::$app->session->setFlash('success', 'Events deleted.');
 
-        return $this->redirect(['media','eventId' => $eventId]);
+        return $this->redirect(['media', 'eventId' => $eventId]);
     }
 }

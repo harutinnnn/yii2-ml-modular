@@ -47,7 +47,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                     'template' => '{update} {delete}',
                                     'contentOptions' => ['class' => 'text-nowrap'],
                                     'buttons' => [
-                                            'update' => static fn($url, $model) => Html::a('Edit', ['update', 'id' => $model->id, 'eventId' => $eventId], ['class' => 'btn btn-success btn-sm mr-1']),
+                                            'update' => static fn($url, $model) => Html::a('Edit', ['update-media', 'id' => $model->id, 'eventId' => $eventId], ['class' => 'btn btn-success btn-sm mr-1']),
                                             'delete' => static fn($url, $model) => Html::a('Remove', ['delete-media', 'id' => $model->id, 'eventId' => $eventId], [
                                                     'class' => 'btn btn-danger btn-sm',
                                                     'data-method' => 'post',

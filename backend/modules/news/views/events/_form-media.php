@@ -4,6 +4,7 @@
 
 /** @var backend\modules\news\models\EventsForm $model */
 
+use common\components\FileHelper;
 use common\components\StatusList;
 use yii\bootstrap4\ActiveForm;
 use yii\bootstrap4\Html;
@@ -25,17 +26,30 @@ use yii\bootstrap4\Html;
                 </div>
             </div>
 
-            <div class="row">
-                <?= $form->field($model, 'file')->fileInput([
-                        'accept' => implode(',', array_map(
-                                fn($extension) => '.' . $extension,
-                                array_merge(
-                                        $model::IMAGE_EXTENSIONS,
-                                        $model::DOCUMENT_EXTENSIONS
-                                )
-                        ))
-                ]) ?>
-            </div>
+
+            <?= $form->field($model, 'file')->fileInput([
+                    'accept' => implode(',', array_map(
+                            fn($extension) => '.' . $extension,
+                            array_merge(
+                                    $model::IMAGE_EXTENSIONS,
+                                    $model::DOCUMENT_EXTENSIONS
+                            )
+                    ))
+            ]) ?>
+
+            <?php if ($model->file): ?>
+                <p class="mb-0">
+                    <?php if (FileHelper::isFileTypeImg($model->file)): ?>
+                        <img src="<?= Html::encode($model->file) ?>" alt="" style="max-height: 100px;">
+                    <?php else: ?>
+                        <a href="<?= $model->file ?>" target="_blank">
+                            <img src="<?= FileHelper::getFileTypeIcon(FileHelper::fileType($model->file), $model->file) ?>"
+                                 alt="" style="max-height: 100px;">
+                        </a>
+                    <?php endif; ?>
+                </p>
+            <?php endif; ?>
+
 
         </div>
     </div>

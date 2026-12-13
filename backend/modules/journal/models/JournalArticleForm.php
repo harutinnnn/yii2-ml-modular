@@ -35,6 +35,8 @@ class JournalArticleForm extends Model
             $this->doi = $this->journalArticle->doi;
             $this->keywords = $this->journalArticle->keywords;
             $this->first_page = $this->journalArticle->first_page;
+
+
             $this->last_page = $this->journalArticle->last_page;
 
             foreach ($this->journalArticle->translations as $translation) {

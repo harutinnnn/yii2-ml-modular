@@ -206,6 +206,10 @@ class JournalArticles extends \yii\db\ActiveRecord
     {
         return self::statusLabels()[$this->status] ?? 'Unknown';
     }
+    public static function getStatusLabelStatic($status): string
+    {
+        return self::statusLabels()[$status] ?? 'Unknown';
+    }
 
     /**
      * @return string

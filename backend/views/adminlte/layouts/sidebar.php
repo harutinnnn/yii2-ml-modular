@@ -127,6 +127,10 @@ $menuItems = [
                         ['label' => 'Journal sections', 'icon' => 'th-list', 'url' => ['/journal/journal-sections/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'journal-sections'
+                        ],
+                        ['label' => 'Submitted articles', 'icon' => 'newspaper', 'url' => ['/journal/submitted-articles/index'],
+                                'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
+                                'active' => Yii::$app->controller->id == 'submitted-articles'
                         ]
                 ]
         ],

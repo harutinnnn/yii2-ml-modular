@@ -1,13 +1,20 @@
 <?php
 
+use common\components\DateHelper;
 use common\components\I18n;
+use common\components\NumberHelper;
+use common\models\TranslationModel;
 
 ?>
 <section class="stats-red">
     <div><b><?= $facultiesCount ?? '-' ?></b><span><?= I18n::translate('faculty') ?></span></div>
     <div><b><?= $chairCount ?? '-' ?></b><span><?= I18n::translate('chair_and_professional_direction') ?></span></div>
-    <div><b><?= Yii::$app->globalData->settings['educational_program'] ?></b><span><?= I18n::translate('educational_program') ?></span></div>
-    <div><b><?= Yii::$app->globalData->settings['student_and_researcher'] ?></b><span><?= I18n::translate('student_and_researcher') ?></span></div>
+    <div>
+        <b><?= Yii::$app->globalData->settings['educational_program'] ?></b><span><?= I18n::translate('educational_program') ?></span>
+    </div>
+    <div>
+        <b><?= Yii::$app->globalData->settings['student_and_researcher'] ?></b><span><?= I18n::translate('student_and_researcher') ?></span>
+    </div>
 </section>
 
 <section class="section o1-intro" id="about">
@@ -23,6 +30,7 @@ use common\components\I18n;
                     class="link-arrow" href="about.html">Բացահայտել ՀՊՏՀ-ն</a></div>
     </div>
 </section>
+
 <section class="section" id="education">
     <div class="wrap">
         <div class="kicker" style="color:var(--red)"><?= I18n::translate('education') ?></div>
@@ -30,31 +38,27 @@ use common\components\I18n;
         <p class="lead">Ընտրեք կրթական մակարդակը և ուղղությունը՝ տնտեսագիտությունից ու ֆինանսներից մինչև կառավարում,
             մարքեթինգ, հաշվապահություն և թվային տնտեսություն։</p>
         <div class="grid-4" style="margin-top:46px">
-            <article class="edu-card reveal">
-                <div class="num">01</div>
-                <h3>Բակալավրիատ</h3>
-                <p>Հիմնարար գիտելիք, կիրառական հմտություններ և մասնագիտական կողմնորոշում առաջին իսկ կուրսից։</p><a
-                        class="link-arrow" href="bachelor.html">Տեսնել ծրագրերը</a></article>
-            <article class="edu-card reveal">
-                <div class="num">02</div>
-                <h3>Մագիստրատուրա</h3>
-                <p>Խորացված մասնագիտացում, հետազոտական աշխատանք և կապ ոլորտային փորձագետների հետ։</p><a
-                        class="link-arrow" href="bachelor.html">Տեսնել ծրագրերը</a></article>
-            <article class="edu-card reveal">
-                <div class="num">03</div>
-                <h3>Ասպիրանտուրա</h3>
-                <p>Գիտական հետազոտություն և ակադեմիական կարիերայի զարգացում տնտեսագիտական ուղղություններով։</p><a
-                        class="link-arrow" href="phd.html">Գիտական ուղի</a></article>
-            <article class="edu-card reveal">
-                <div class="num">04</div>
-                <h3>Շարունակական կրթություն</h3>
-                <p>Կարճաժամկետ ծրագրեր և մասնագիտական վերապատրաստում փոփոխվող աշխատաշուկայի համար։</p><a
-                        class="link-arrow" href="short-courses.html">Իմանալ ավելին</a></article>
+            <?php if (isset($educationLevels) && !empty($educationLevels)): ?>
+                <?php foreach ($educationLevels as $i => $educationLevel): ?>
+                    <article class="edu-card reveal">
+                        <div class="num"><?= NumberHelper::numberZeroFill($i + 1) ?></div>
+                        <h3><?= TranslationModel::getTranslation($educationLevel, Yii::$app->globalData->lang) ?></h3>
+                        <?= TranslationModel::getTranslation($educationLevel, Yii::$app->globalData->lang, 'text') ?>
+                        <?php ?>
+                        <a class="link-arrow"
+                           href="/<?= Yii::$app->globalData->lang ?>/education/<?= $levelAttachedMenus[$educationLevel->m_id]->url ?>">
+                            <?= I18n::translate('view_programs') ?>
+                        </a>
+                    </article>
+                <?php endforeach; ?>
+            <?php endif; ?>
         </div>
     </div>
 </section>
 <section class="o1-feature" id="research">
-    <div aria-label="Ուսանողական քննարկում" class="o1-feature-image" role="img"></div>
+    <div aria-label="Ուսանողական քննարկում"
+         style="background: url('/images/home/student-discussion.jpg') center/cover no-repeat" class="o1-feature-image"
+         role="img"></div>
     <div class="o1-feature-copy reveal">
         <div class="kicker">Գիտություն և հետազոտություն</div>
         <h2 class="display">Գաղափարներից՝ կիրառելի լուծումների</h2>
@@ -73,23 +77,27 @@ use common\components\I18n;
                 <h2 class="display">ՀՊՏՀ համայնքի վերջին պատմությունները</h2></div>
             <a class="link-arrow" href="news.html">Բոլոր նորությունները</a></div>
         <div class="grid-3" style="margin-top:38px">
-            <article class="news-card reveal"><img alt="Շրջանավարտներ"
-                                                   src="/images/home/graduates-close.jpg"/><small>ՀԱՄԱՅՆՔ ·
-                    08.08.2026</small>
-                <h3>Նոր շրջանավարտներ՝ նոր հնարավորությունների ճանապարհին</h3>
-                <p>Ամփոփում ենք ավարտական շրջանի կարևոր պահերը և մեր շրջանավարտների ձեռքբերումները։</p><a
-                        class="link-arrow" href="news-detail.html">Կարդալ</a></article>
-            <article class="news-card reveal"><img alt="Ուսանողական քննարկում"
-                                                   src="/images/home/student-discussion.jpg"/><small>ԿՐԹՈՒԹՅՈՒՆ ·
-                    05.08.2026</small>
-                <h3>Նոր ուսումնական տարին՝ ծրագրային նոր շեշտադրումներով</h3>
-                <p>Գործնական նախագծերը և ոլորտային համագործակցությունը ավելի մեծ տեղ են զբաղեցնելու ծրագրերում։</p>
-                <a class="link-arrow" href="news-detail.html">Կարդալ</a></article>
-            <article class="news-card reveal"><img alt="ՀՊՏՀ միջոցառում" src="/images/home/asue-balloon.jpg"/><small>ՀԱՄԱԼՍԱՐԱՆ
-                    · 01.08.2026</small>
-                <h3>ՀՊՏՀ-ն նշում է համալսարանական կարևոր տարեդարձը</h3>
-                <p>Միջոցառումներ, հանդիպումներ և պատմություններ, որոնք միավորում են սերունդներին։</p><a
-                        class="link-arrow" href="news-detail.html">Կարդալ</a></article>
+
+            <?php if (isset($latestNews) && !empty($latestNews)): ?>
+                <?php foreach ($latestNews as $latestNewsItem): ?>
+                    <article class="news-card reveal">
+                        <img alt="Շրջանավարտներ" src="<?= $latestNewsItem->image ?>"/>
+                        <small>
+                            <?= TranslationModel::getTranslation($latestNewsItem->category, Yii::$app->globalData->lang) ?>
+                            ·
+                            <?= date('d.m.Y', strtotime($latestNewsItem->date)) ?>
+                        </small>
+                        <h3><?= TranslationModel::getTranslation($latestNewsItem, Yii::$app->globalData->lang) ?></h3>
+                        <p>
+                            <?= TranslationModel::getTranslation($latestNewsItem, Yii::$app->globalData->lang, 'short') ?>
+                        </p>
+                        <a class="link-arrow"
+                           href="/<?= Yii::$app->globalData->lang ?>/news/<?= TranslationModel::getTranslation($latestNewsItem, Yii::$app->globalData->lang, 'slug') ?>"><?= I18n::translate('read') ?></a>
+                    </article>
+                <?php endforeach; ?>
+            <?php endif; ?>
+
+
         </div>
     </div>
 </section>
@@ -98,21 +106,29 @@ use common\components\I18n;
         <div class="kicker" style="color:#d4a1a6">Օրացույց</div>
         <h2 class="display" style="color:#fff">Առաջիկա միջոցառումներ</h2>
         <div style="margin-top:35px">
-            <article class="event-row">
-                <div class="event-date"><b>04</b><span>ՍԵՊՏԵՄԲԵՐ</span></div>
-                <h3>Բաց դռների օր ապագա դիմորդների համար</h3>
-                <div class="place">Գլխավոր մասնաշենք · 14:00</div>
-            </article>
-            <article class="event-row">
-                <div class="event-date"><b>12</b><span>ՍԵՊՏԵՄԲԵՐ</span></div>
-                <h3>Տնտեսական զարգացման նոր միտումներ. բաց դասախոսություն</h3>
-                <div class="place">Գիտաժողովների դահլիճ · 16:30</div>
-            </article>
-            <article class="event-row">
-                <div class="event-date"><b>20</b><span>ՍԵՊՏԵՄԲԵՐ</span></div>
-                <h3>Միջազգային շարժունության ծրագրերի տեղեկատվական հանդիպում</h3>
-                <div class="place">Միջազգային կենտրոն · 13:00</div>
-            </article>
+
+            <?php if (isset($events) && !empty($events)): ?>
+                <?php foreach ($events as $event): ?>
+                    <?php
+                    $url = '/' . Yii::$app->globalData->lang . '/events/view/' . $event->id;
+                    ?>
+                    <article class="event-row">
+                        <div class="event-date">
+                            <b><?= date('d', strtotime($event->date)) ?></b>
+                            <span><?= mb_strtoupper(DateHelper::getMonth($event->date, Yii::$app->globalData->lang)) ?></span>
+                        </div>
+                        <h3>
+                            <a href="<?= $url ?>">
+                                <?= TranslationModel::getTranslation($event, Yii::$app->globalData->lang) ?>
+                            </a>
+                        </h3>
+                        <div class="place">
+                            <?= TranslationModel::getTranslation($event, Yii::$app->globalData->lang, 'place') ?> ·
+                            <?= substr($event->time, 0, 5) ?>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            <?php endif; ?>
         </div>
     </div>
 </section>

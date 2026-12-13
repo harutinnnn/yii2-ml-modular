@@ -5,12 +5,19 @@ namespace frontend\controllers;
 use backend\modules\user\models\ApplicantForm;
 use common\components\UserRoles;
 use common\models\Chairs;
+use common\models\EducationLevels;
+use common\models\Events;
+use common\models\EventsMl;
 use common\models\Faculties;
+use common\models\Menu;
+use common\models\News;
+use common\models\NewsMl;
 use common\models\User;
 use frontend\models\ResendVerificationEmailForm;
 use frontend\models\VerifyEmailForm;
 use Yii;
 use yii\base\InvalidArgumentException;
+use yii\helpers\ArrayHelper;
 use yii\web\BadRequestHttpException;
 use yii\filters\VerbFilter;
 use yii\filters\AccessControl;
@@ -80,10 +87,40 @@ class SiteController extends MyController
      */
     public function actionIndex()
     {
+
+        $educationLevels = EducationLevels::find()->where(['as_edu_level' => 1])->all();
+
+        $mIds = ArrayHelper::getColumn($educationLevels, 'm_id');
+        $levelAttachedMenus = [];
+
+        if (!empty($mIds)) {
+            $levelAttachedMenus = ArrayHelper::map(Menu::find()->where(['in', 'id', $mIds])->all(), 'id', function ($model) {
+                return $model;
+            });
+        }
+
+
+        $latestNews = News::find()
+            ->innerJoin(
+                NewsMl::tableName(),
+                NewsMl::tableName() . '.news_id = ' . News::tableName() . '.id AND ' . NewsMl::tableName() . '.lang = "' . \Yii::$app->globalData->lang . '"'
+            )
+            ->orderBy(['created_at' => SORT_DESC])->limit(3)->all();
+
+
+        $events = Events::find()
+            ->innerJoin(EventsMl::tableName(), EventsMl::tableName() . '.events_id = ' . Events::tableName() . '.id AND ' . EventsMl::tableName() . '.lang = "' . \Yii::$app->globalData->lang . '"')
+            ->where(['status' => 1])->limit(3)->all();
+
+
         return $this->render('index',
             [
                 'facultiesCount' => Faculties::find()->count(),
                 'chairCount' => Chairs::find()->count(),
+                'educationLevels' => $educationLevels,
+                "levelAttachedMenus" => $levelAttachedMenus,
+                'latestNews' => $latestNews,
+                'events' => $events
             ]);
     }
 

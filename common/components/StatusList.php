@@ -38,4 +38,12 @@ class StatusList
         ];
     }
 
+    public static function statusOptionsRejectShort(): array{
+        return [
+            self::STATUS_PENDING => 'Pending',
+            self::STATUS_PUBLISHED => 'Published',
+            self::STATUS_REJECTED => 'Rejected',
+        ];
+    }
+
 }

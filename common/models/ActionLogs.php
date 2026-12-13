@@ -35,6 +35,8 @@ class ActionLogs extends \yii\db\ActiveRecord
     public const ACTION_LOGOUT = 'LOGOUT';
     public const ACTION_STATUS_CHANGE = 'STATUS_CHANGE';
 
+    public const ACTION_REJECTED = 'REJECTED';
+
 
     public static function getActions(): array
     {

@@ -13,4 +13,4 @@ $this->params['breadcrumbs'][] = ['label' => 'Room booking', 'url' => ['index']]
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 
-<?= $this->render('_booking-form', ['model' => $model]) ?>
+<?= $this->render('_booking-form', ['model' => $model,'roomId' => $roomId]) ?>

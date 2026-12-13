@@ -6,6 +6,7 @@ use backend\modules\rooms\models\RoomsBookingSearch;
 use backend\modules\rooms\models\RoomsForm;
 use backend\modules\rooms\models\RoomsSearch;
 use common\components\EntityTypes;
+use common\components\StatusList;
 use common\models\ActionLogs;
 use common\models\Rooms;
 use common\models\RoomsBoocking;
@@ -180,6 +181,29 @@ class RoomsController extends Controller
         return $this->render('booking-update', [
             'model' => $model,
             'room' => $room,
+            'roomId' => $roomId
         ]);
+    }
+
+    public function actionReject($id, $roomId)
+    {
+
+        $model = RoomsBoocking::find()->where(['id' => $id, 'room_id' => $roomId])->one();
+
+        $model->setAttribute('status', StatusList::STATUS_REJECTED);
+        $model->update();
+
+
+        $changedValues = $model->attributes;
+        ActionLogs::log(
+            ActionLogs::ACTION_REJECTED,
+            'RoomsBoocking',
+            EntityTypes::APPLICANT,
+            $model->id,
+            $changedValues,
+            $model->attributes,
+        );
+
+        return $this->redirect(['rooms/booking', 'roomId' => $roomId]);
     }
 }

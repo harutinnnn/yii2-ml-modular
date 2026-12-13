@@ -17,7 +17,7 @@ use yii\bootstrap4\Html;
         <div class="card-body">
             <div class="row">
                 <div class="col-md-6">
-                    <?= $form->field($model, 'status')->dropDownList(StatusList::statusOptionsShort()) ?>
+                    <?= $form->field($model, 'status')->dropDownList(StatusList::statusOptionsRejectShort()) ?>
                 </div>
 
             </div>
@@ -54,7 +54,7 @@ use yii\bootstrap4\Html;
 
         <div class="card-footer">
             <?= Html::submitButton($model->status === null ? 'Create' : 'Update', ['class' => 'btn btn-primary']) ?>
-            <?= Html::a('Cancel', ['index'], ['class' => 'btn btn-default']) ?>
+            <?= Html::a('Cancel', ['booking','roomId' => $roomId], ['class' => 'btn btn-default']) ?>
         </div>
     </div>
 

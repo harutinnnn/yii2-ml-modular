@@ -40,13 +40,13 @@ $this->params['breadcrumbs'][] = $this->title;
                             'end_time',
                             [
                                     'attribute' => 'status',
-                                    'filter' => StatusList::statusOptionsShort(),
+                                    'filter' => StatusList::statusOptionsRejectShort(),
                                     'value' => static fn($model) => StatusList::getStatusLabel($model->status),
                             ],
                             [
                                     'class' => ActionColumn::class,
                                     'header' => 'Actions',
-                                    'template' => '{update} {delete} {bookings}',
+                                    'template' => '{update} {delete} {reject}',
                                     'contentOptions' => ['class' => 'text-nowrap'],
                                     'buttons' => [
                                             'update' => static fn($url, $model) => Html::a('Edit', ['booking-update', 'id' => $model->id, 'roomId' => $roomId ?? 0], ['class' => 'btn btn-success btn-sm mr-1']),
@@ -54,6 +54,11 @@ $this->params['breadcrumbs'][] = $this->title;
                                                     'class' => 'btn btn-danger btn-sm',
                                                     'data-method' => 'post',
                                                     'data-confirm' => 'Are you sure you want to delete this item?',
+                                            ]),
+                                            'reject' => static fn($url, $model) => Html::a('Reject', ['reject', 'id' => $model->id, 'roomId' => $roomId ?? 0], [
+                                                    'class' => 'btn btn-warning btn-sm',
+                                                    'data-method' => 'post',
+                                                    'data-confirm' => 'Are you sure you want to reject this item?',
                                             ]),
                                     ],
                             ],

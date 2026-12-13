@@ -12,6 +12,8 @@ use Yii;
  * @property int $year
  * @property int $number
  * @property string|null $status
+ * @property int $created_at
+ * @property int|null $updated_at
  *
  * @property Journal $journal
  */
@@ -40,7 +42,7 @@ class JournalNumbers extends \yii\db\ActiveRecord
         return [
             [['status'], 'default', 'value' => 'inactive'],
             [['journal_id', 'year', 'number'], 'required'],
-            [['journal_id', 'year', 'number'], 'integer'],
+            [['journal_id', 'year', 'number','created_at', 'updated_at'], 'integer'],
             [['status'], 'string'],
             ['status', 'in', 'range' => array_keys(self::optsStatus())],
             [['journal_id'], 'exist', 'skipOnError' => true, 'targetClass' => Journal::class, 'targetAttribute' => ['journal_id' => 'id']],
@@ -58,6 +60,8 @@ class JournalNumbers extends \yii\db\ActiveRecord
             'year' => 'Year',
             'number' => 'Number',
             'status' => 'Status',
+            'created_at' => 'Created At',
+            'updated_at' => 'Updated At',
         ];
     }
 
@@ -134,4 +138,5 @@ class JournalNumbers extends \yii\db\ActiveRecord
             self::STATUS_INACTIVE => 'inactive',
         ];
     }
+
 }

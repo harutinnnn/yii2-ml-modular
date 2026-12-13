@@ -25,9 +25,25 @@ $csrfToken = Yii::$app->request->csrfToken;
         <div class="card-body">
             <?= $form->field($model, 'number_id')->hiddenInput()->label(false) ?>
             <?= $form->field($model, "journal_id")->hiddenInput()->label(false) ?>
-            <?= $form->field($model, 'status')->dropDownList(JournalArticles::optsStatus()) ?>
+            <div class="row">
+                <div class="col-md-6">
+                    <?= $form->field($model, 'status')->dropDownList(JournalArticles::optsStatus()) ?>
+                </div>
 
-            <?= $form->field($model, "doi")->textInput(['maxlength' => true]) ?>
+                <div class="col-md-6">
+
+                    <?= $form->field($model, "doi")->textInput(['maxlength' => true]) ?>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <?= $form->field($model, "first_page")->textInput() ?>
+                </div>
+                <div class="col-md-6">
+                    <?= $form->field($model, "last_page")->textInput() ?>
+                </div>
+            </div>
+            <?= $form->field($model, "keywords")->textInput() ?>
         </div>
     </div>
 
@@ -65,6 +81,13 @@ $csrfToken = Yii::$app->request->csrfToken;
                                 ->textInput([
                                         'maxlength' => true,
                                         'placeholder' => "Title in {$language->name}",
+                                ]) ?>
+
+                        <?= $form->field($model, "translations[{$language->code}][abstract]")
+                                ->label("Abstract ({$language->name})")
+                                ->textarea([
+                                        'maxlength' => true,
+                                        'placeholder' => "Abstract in {$language->name}",
                                 ]) ?>
 
 
@@ -112,7 +135,6 @@ $this->registerJsFile('https://cdn.jsdelivr.net/npm/@editorjs/quote@latest', ['p
 $this->registerJsFile('https://cdn.jsdelivr.net/npm/@editorjs/paragraph@latest', ['position' => \yii\web\View::POS_END]);
 $this->registerJsFile('https://cdn.jsdelivr.net/npm/@editorjs/delimiter@latest', ['position' => \yii\web\View::POS_END]);
 $this->registerJsFile('https://cdn.jsdelivr.net/npm/@editorjs/image@latest', ['position' => \yii\web\View::POS_END]);
-
 
 
 $this->registerJs(<<<JS

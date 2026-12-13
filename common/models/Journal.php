@@ -96,6 +96,11 @@ class Journal extends \yii\db\ActiveRecord
         return $this->hasMany(JournalArticles::class, ['journal_id' => 'id']);
     }
 
+    public function getAuthors()
+    {
+        return $this->hasMany(JournalAuthorsLcp::class, ['journal_id' => 'id']);
+    }
+
     /**
      * Gets query for [[JournalMls]].
      *

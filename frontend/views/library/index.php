@@ -79,7 +79,9 @@ use common\models\TranslationModel;
         <h2>
             <?= I18n::translate('about_the_library') ?>
         </h2>
-        <p>Պատմություն · ծառայություններ · կանոններ </p>
+        <p>
+            <?= I18n::translate('library_history_services_rules') ?>
+        </p>
         <div>
             <div class="library-info-block">
                 <div class="library-info-block-item">

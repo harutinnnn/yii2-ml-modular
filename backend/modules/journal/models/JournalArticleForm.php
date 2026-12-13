@@ -17,6 +17,9 @@ class JournalArticleForm extends Model
     public int $journal_id = 0;
     public int $number_id = 0;
     public string $doi = "";
+    public string|null $keywords = "";
+    public int $first_page = 1;
+    public int $last_page = 1;
     public array $translations = [];
 
     private ?array $_languages = null;
@@ -30,18 +33,22 @@ class JournalArticleForm extends Model
 
             $this->status = (string)$this->journalArticle->status;
             $this->doi = $this->journalArticle->doi;
+            $this->keywords = $this->journalArticle->keywords;
+            $this->first_page = $this->journalArticle->first_page;
+            $this->last_page = $this->journalArticle->last_page;
 
             foreach ($this->journalArticle->translations as $translation) {
                 $this->translations[$translation->lang] = [
                     'title' => $translation->title,
                     'description' => $translation->description,
+                    'abstract' => $translation->abstract,
                 ];
             }
         }
 
         foreach ($this->getLanguages() as $language) {
             $this->translations[$language->code] = array_merge(
-                ['title' => '', 'description' => ''],
+                ['title' => '', 'description' => '', 'abstract' => ''],
                 $this->translations[$language->code] ?? []
             );
         }
@@ -50,7 +57,7 @@ class JournalArticleForm extends Model
     public function rules(): array
     {
         return [
-            [['status', 'doi'], 'required'],
+            [['status', 'doi','keywords', 'first_page', 'last_page'], 'required'],
             [['status',], 'string'],
             [['status'], 'in', 'range' => array_keys(JournalArticles::optsStatus())],
             [['translations'], 'safe'],
@@ -64,6 +71,9 @@ class JournalArticleForm extends Model
             'status' => 'Status',
             'number' => 'Number',
             'doi' => 'Doi prefix',
+            'keywords' => 'Keywords',
+            'first_page' => 'First page',
+            'last_page' => 'Last page',
         ];
     }
 
@@ -73,6 +83,7 @@ class JournalArticleForm extends Model
             $data = $this->translations[$language->code] ?? [];
             $title = trim((string)($data['title'] ?? ''));
             $description = trim((string)($data['description'] ?? ''));
+            $abstract = trim((string)($data['abstract'] ?? ''));
 
             if ($title === '') {
                 $this->addError("translations[{$language->code}][title]", "Title is required for {$language->name}.");
@@ -81,10 +92,14 @@ class JournalArticleForm extends Model
             if ($description === '') {
                 $this->addError("translations[{$language->code}][description]", "Description is required for {$language->name}.");
             }
+
+            if ($abstract === '') {
+                $this->addError("translations[{$language->code}][abstract]", "Abstract is required for {$language->name}.");
+            }
         }
     }
 
-    public function save($journalId,$number_id): bool
+    public function save($journalId, $number_id): bool
     {
 
         $this->journal_id = intval($journalId);
@@ -98,6 +113,9 @@ class JournalArticleForm extends Model
         $journalArticle = $this->journalArticle ?? new JournalArticles();
         $journalArticle->status = $this->status;
         $journalArticle->doi = $this->doi;
+        $journalArticle->keywords = $this->keywords;
+        $journalArticle->first_page = $this->first_page;
+        $journalArticle->last_page = $this->last_page;
         $journalArticle->journal_id = $this->journal_id;
         $journalArticle->number_id = $this->number_id;
 
@@ -120,6 +138,7 @@ class JournalArticleForm extends Model
                 $translation->lang = $language->code;
                 $translation->title = trim((string)$this->translations[$language->code]['title']);
                 $translation->description = trim((string)$this->translations[$language->code]['description']);
+                $translation->abstract = trim((string)$this->translations[$language->code]['abstract']);
 
                 if (!$translation->save()) {
                     $this->addErrors($translation->getErrors());

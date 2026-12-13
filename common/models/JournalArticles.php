@@ -133,7 +133,7 @@ class JournalArticles extends \yii\db\ActiveRecord
      */
     public function getTranslations()
     {
-        return $this->hasMany(JournalArticlesMl::class, ['article_id' => 'id']);
+        return $this->hasMany(JournalArticlesMl::class, ['article_id' => 'id'])->indexBy(['lang']);
     }
 
     public function getTranslation(string $lang): ?JournalArticlesMl
@@ -295,5 +295,32 @@ class JournalArticles extends \yii\db\ActiveRecord
     public function setStatusToArchived()
     {
         $this->status = self::STATUS_ARCHIVED;
+    }
+
+    public function beforeSave($insert)
+    {
+
+        if (!parent::beforeSave($insert)) {
+
+            return false;
+        }
+
+        if ($insert) {
+
+            if($this->status === self::STATUS_ACCEPTED) {
+                $this->received_at = date('Y-m-d H:i:s');
+            }
+
+        } else {
+
+            if($this->status === self::STATUS_PUBLISHED) {
+                $this->published_at = date('Y-m-d H:i:s');
+            }
+            if($this->status === self::STATUS_ACCEPTED) {
+                $this->accepted_at = date('Y-m-d H:i:s');
+            }
+        }
+
+        return true;
     }
 }

@@ -125,6 +125,16 @@ return [
                 '<language:(en|ru|am)>/room-book-times/<roomId>' => 'room-booking/room-book-times',
                 '<language:(en|ru|am)>/get-available-rooms' => 'room-booking/get-available-rooms',
 
+                '<language:(en|ru|am)>/journals/article/<number>/<articleId>/<slug>' => 'journals/article',
+                '<language:(en|ru|am)>/journals/number/<number>/<slug>' => 'journals/number',
+                '<language:(en|ru|am)>/journals/detail/<slug>' => 'journals/detail',
+                '<language:(en|ru|am)>/journals/about' => 'journals/about',
+                '<language:(en|ru|am)>/journals/for-authors' => 'journals/for-authors',
+                '<language:(en|ru|am)>/journals/publications' => 'journals/publications',
+                '<language:(en|ru|am)>/journals/archive' => 'journals/archive',
+                '<language:(en|ru|am)>/journals/contact' => 'journals/contact',
+                '<language:(en|ru|am)>/journals' => 'journals/index',
+
                 '<language:(en|ru|am)>/<type:(bachelors-admissions|phd-admissions|masters-admissions|admission-foreign-applicants)>' => 'admission/admission-info',
 //                '<language:(en|ru|am)>/bachelors-admissions' => 'admission/admission-info',
 //                '<language:(en|ru|am)>/phd-admissions' => 'admission/admission-info',

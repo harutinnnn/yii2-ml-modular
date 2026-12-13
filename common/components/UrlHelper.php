@@ -14,4 +14,9 @@ class UrlHelper
         return '/' . implode('/', $url);
     }
 
+    public static function checkUrlTarget($url)
+    {
+        return strpos($url, '://') === false;
+    }
+
 }

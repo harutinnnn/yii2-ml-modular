@@ -173,6 +173,10 @@ $menuItems = [
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'online-resources'
                         ],
+                        ['label' => 'Online services', 'icon' => 'atlas', 'url' => ['/library/online-services/index'],
+                                'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
+                                'active' => Yii::$app->controller->id == 'online-services'
+                        ],
                         ['label' => 'Conferences/Seminars', 'icon' => 'atlas', 'url' => ['/library/conferences-and-seminars/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'conferences-and-seminars'

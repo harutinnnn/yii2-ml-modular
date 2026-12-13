@@ -1,6 +1,7 @@
 <?php
 
 use common\components\I18n;
+use common\components\UrlHelper;
 use common\models\TranslationModel;
 
 ?>
@@ -12,8 +13,10 @@ use common\models\TranslationModel;
             <p><?= I18n::translate('library_module_header_text') ?></p>
         </div>
         <div class="status-box">
-            <strong>Երկ-Ուրբ 09:00-18:00</strong>
-            <span><?= Yii::$app->globalData->settings['library_email_address'] ?> · Նալբանդյան 128</span>
+            <strong><?= I18n::translate('library_working_times') ?></strong>
+            <span>
+                <?= Yii::$app->globalData->settings['library_email_address'] ?> ·
+                <?= I18n::translate('library_address') ?></span>
         </div>
     </section>
     <section id="digital" class="module-section"><h2><?= I18n::translate('digital_library') ?></h2>
@@ -24,7 +27,7 @@ use common\models\TranslationModel;
                     <div class="panel">
                         <h3><?= TranslationModel::getTranslation($libraryModule, Yii::$app->globalData->lang) ?></h3>
                         <?= TranslationModel::getTranslation($libraryModule, Yii::$app->globalData->lang, 'text') ?>
-                        <a class="btn <?= $i > 0 ? 'secondary' : '' ?>"
+                        <a class="btn secondary"
                            href="/<?= Yii::$app->globalData->lang ?>/digital-library/<?= $libraryModule->slug ?>">
                             <?= I18n::translate('open') ?>
                         </a>
@@ -48,20 +51,61 @@ use common\models\TranslationModel;
 
         </ul>
     </section>
-    <section id="services" class="module-section"><h2>Առցանց ծառայություններ</h2>
+    <section id="services" class="module-section">
+        <h2><?= I18n::translate('online_services') ?></h2>
         <div class="cards">
-            <div class="panel"><h3>Պատվիրել գիրք</h3>
-                <p>Ամրագրում և առձեռնացման ժամի ընտրություն։</p></div>
-            <div class="panel"><h3>Էլեկտրոնային ֆայլ</h3>
-                <p>Իրավասությամբ հասանելի թվային պատճեններ։</p></div>
-            <div class="panel"><h3>Ընթերցողի հաշիվ</h3>
-                <p>Պատվերներ, ժամկետներ և պատմություն։</p></div>
+            <?php if (isset($onlineServices) && !empty($onlineServices)): ?>
+                <?php foreach ($onlineServices as $onlineService): ?>
+                    <div class="panel">
+                        <h3><?= TranslationModel::getTranslation($onlineService, Yii::$app->globalData->lang) ?></h3>
+                        <p><?= TranslationModel::getTranslation($onlineService, Yii::$app->globalData->lang, 'text') ?></p>
+                        <a class="btn secondary"
+                           target="<?= !UrlHelper::checkUrlTarget($onlineService->url) ? '_blank' : '_self' ?>"
+                           href="/<?= Yii::$app->globalData->lang ?>/digital-library/<?= $onlineService->url ?>">
+                            <?= I18n::translate('open') ?>
+                        </a>
+                    </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
+
         </div>
     </section>
-    <section id="users" class="module-section"><h2>Օգտատերերի համար</h2>
-        <p>Ուսանողների, նոր ընթերցողների և այցելուների գրանցման, օգտագործման ու սպասարկման ուղեցույցներ։</p></section>
-    <section id="about" class="module-section"><h2>Գրադարանի մասին</h2>
-        <p>Պատմություն · ծառայություններ · կանոններ · հասցե և քարտեզ · սոցիալական մեդիա</p><a class="btn secondary"
-                                                                                              href="contact.html#map">Քարտեզ</a>
+    <section id="users" class="module-section">
+        <h2><?= I18n::translate('for_users') ?></h2>
+        <p><?= I18n::translatePlural('comprehensive_guidelines_students', Yii::$app->globalData->lang) ?></p>
+    </section>
+
+    <section id="about" class="module-section">
+        <h2>
+            <?= I18n::translate('about_the_library') ?>
+        </h2>
+        <p>Պատմություն · ծառայություններ · կանոններ </p>
+        <div>
+            <div class="library-info-block">
+                <div class="library-info-block-item">
+
+                    <h3>
+                        <?= I18n::translate('social_media') ?>
+                    </h3>
+
+                    <div class="library-info-block-items">
+                        <?php if (isset(Yii::$app->globalData->settings['library_social_facebook'])): ?>
+                            <a href="<?= Yii::$app->globalData->settings['library_social_facebook'] ?>" target="_blank">Facebook</a>
+                        <?php endif; ?>
+                        <?php if (isset(Yii::$app->globalData->settings['library_social_twitter'])): ?>
+                            <a href="<?= Yii::$app->globalData->settings['library_social_twitter'] ?>" target="_blank">Twitter</a>
+                        <?php endif; ?>
+                        <?php if (isset(Yii::$app->globalData->settings['library_social_insta'])): ?>
+                            <a href="<?= Yii::$app->globalData->settings['library_social_insta'] ?>" target="_blank">Instagram</a>
+                        <?php endif; ?>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a class="btn secondary" href="/<?= Yii::$app->globalData->lang ?>/contact?contact=map#map">
+            <?= I18n::translate('map') ?>
+        </a>
     </section>
 </main>

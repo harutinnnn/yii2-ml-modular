@@ -5,7 +5,7 @@ $this->params['customHeader'] = '//partial/dynamic-header';
     <div class="wrap">
         <div class="listing-toolbar">
             <div class="filter-group">
-                <a href="">
+                <a href="?year=0">
                     <button class="filter-pill <?= !$yearFilter ? 'active' : '' ?>"><?= \common\components\I18n::translate('all') ?></button>
                 </a>
                 <?php foreach ($years as $year): ?>

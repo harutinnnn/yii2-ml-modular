@@ -8,6 +8,7 @@ use common\models\ConferencesAndSeminarsMl;
 use common\models\LibraryItem;
 use common\models\LibraryModule;
 use common\models\OnlineResources;
+use common\models\OnlineServices;
 use common\models\TranslationModel;
 use mysql_xdevapi\CollectionModify;
 use Yii;
@@ -35,11 +36,13 @@ class LibraryController extends MyController
 
         $onlineResources = OnlineResources::find()->orderBy(['pos' => SORT_DESC])->all();
 
+        $onlineServices = OnlineServices::find()->orderBy(['pos' => SORT_DESC])->all();
 
         return $this->render('index',
             [
                 'libraryModules' => $libraryModules,
                 'onlineResources' => $onlineResources,
+                'onlineServices' => $onlineServices,
             ]);
     }
 
@@ -52,7 +55,7 @@ class LibraryController extends MyController
 
         $yearFilter = Yii::$app->request->get('year');
 
-        if ($yearFilter) {
+        if ($yearFilter > 0) {
 
             $libraryItems = LibraryItem::find()->where(['library_module_id' => $libraryModule->id, 'year' => $yearFilter])->orderBy(['year' => SORT_DESC])->all();
         } else {
@@ -66,9 +69,7 @@ class LibraryController extends MyController
             ->groupBy('year')->select('year')->column();
 
         Yii::$app->globalData->setPageData('bread', TranslationModel::getTranslation($libraryModule, Yii::$app->globalData->lang));
-//        Yii::$app->globalData->setPageData('preTitle', \common\components\I18n::translate('structure'));
         Yii::$app->globalData->setPageData('pageTitle', TranslationModel::getTranslation($libraryModule, Yii::$app->globalData->lang, 'text'));
-//        Yii::$app->globalData->setPageData('afterTitle', TranslationModel::getTranslation($menuObj, Yii::$app->globalData->lang, 'description'));
         Yii::$app->globalData->setPageData('headerImage', $libraryModule->img ?? '-');
 
         return $this->render('module',

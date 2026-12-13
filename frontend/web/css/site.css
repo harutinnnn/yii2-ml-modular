@@ -288,11 +288,12 @@ ul.pagination li.next {
     display: flex;
     border-radius: 10px;
     font-size: 14px;
-    padding: 5px 15px ;
+    padding: 5px 15px;
     background-color: #d1ffd1;
     font-weight: bold;
-    color:var(--asue-dark)
+    color: var(--asue-dark)
 }
+
 .room-time-item.busy {
     background-color: #f1e5e7;
     color: #6a0411;
@@ -302,15 +303,45 @@ ul.pagination li.next {
 .room-time-item div:nth-child(2) {
     margin-left: auto;
 }
-#rooms-container{
-    position:relative;
+
+#rooms-container {
+    position: relative;
 }
-#rooms-container .rooms-loader{
+
+#rooms-container .rooms-loader {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: url("/images/loader.svg") center #ffffffe3 no-repeat ;
+    background: url("/images/loader.svg") center #ffffffe3 no-repeat;
     background-size: 100px;
+}
+
+.library-info-block {
+    display: flex;
+    flex-direction: row;
+}
+
+.library-info-block .library-info-block-item {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.library-info-block .library-info-block-item h3 {
+    margin: 10px 0;
+}
+
+.library-info-block .library-info-block-item .library-info-block-items {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    color: #337ab7
+}
+
+.library-info-block .library-info-block-item .library-info-block-items a {
+    text-decoration: none;
+    font-weight: bold;
+    color: #337ab7
 }

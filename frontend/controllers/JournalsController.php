@@ -160,9 +160,26 @@ class JournalsController extends MyController
         $journal = Journal::find()->where(['id' => intval($journalId)])->one();
         $this->pageData['journal-p'] = $journal;
 
+        $JOURNAL_PURPOSE_AND_VISION = JournalSections::find()->where(['journal_id' => $journalId, 'journal_section_type' => JournalSections::JOURNAL_PURPOSE_AND_VISION])->one();
+        $JOURNAL_PUBLICATION_POLICIES = JournalSections::find()->where(['journal_id' => $journalId, 'journal_section_type' => JournalSections::JOURNAL_PUBLICATION_POLICIES])->one();
+        $JOURNAL_INDEXING = JournalSections::find()->where(['journal_id' => $journalId, 'journal_section_type' => JournalSections::JOURNAL_INDEXING])->one();
+        $JOURNAL_EDITOR_IN_CHIEF = JournalSections::find()
+            ->where(['journal_id' => $journalId, 'journal_section_type' => JournalSections::JOURNAL_EDITOR_IN_CHIEF])->one();
+        $JOURNAL_INTERNATIONAL_COUNCIL = JournalSections::find()
+            ->where(['journal_id' => $journalId, 'journal_section_type' => JournalSections::JOURNAL_INTERNATIONAL_COUNCIL])->one();
+        $JOURNAL_HEADINGS = JournalSections::find()
+            ->where(['journal_id' => $journalId, 'journal_section_type' => JournalSections::JOURNAL_HEADINGS])->one();
+
+
         return $this->render('about',
             [
-                'journal' => $journal
+                'journal' => $journal,
+                'JOURNAL_PURPOSE_AND_VISION' => $JOURNAL_PURPOSE_AND_VISION,
+                'JOURNAL_PUBLICATION_POLICIES' => $JOURNAL_PUBLICATION_POLICIES,
+                'JOURNAL_INDEXING' => $JOURNAL_INDEXING,
+                'JOURNAL_EDITOR_IN_CHIEF' => $JOURNAL_EDITOR_IN_CHIEF,
+                'JOURNAL_INTERNATIONAL_COUNCIL' => $JOURNAL_INTERNATIONAL_COUNCIL,
+                'JOURNAL_HEADINGS' => $JOURNAL_HEADINGS,
             ]
         );
     }

@@ -30,6 +30,12 @@ class JournalSections extends \yii\db\ActiveRecord
 
     const JOURNAL_SECTION_MANUSCRIPT_REQUIREMENTS = 'manuscript_requirements';
     const JOURNAL_SECTION_REFERENCE_FORMATTING_GUIDELINES = 'reference_formatting_guidelines';
+    const JOURNAL_PURPOSE_AND_VISION = 'purpose_and_vision';
+    const JOURNAL_PUBLICATION_POLICIES = 'publication_policies';
+    const JOURNAL_INDEXING = 'indexing';
+    const JOURNAL_EDITOR_IN_CHIEF = 'editor_in_chief';
+    const JOURNAL_INTERNATIONAL_COUNCIL = 'international_council';
+    const JOURNAL_HEADINGS = 'headings';
 
     /**
      * {@inheritdoc}
@@ -86,16 +92,22 @@ class JournalSections extends \yii\db\ActiveRecord
         ];
     }
 
-
     /**
      * column journal_section_type ENUM value labels
      * @return string[]
      */
+
     public static function optsJournalSectionType()
     {
         return [
-            self::JOURNAL_SECTION_MANUSCRIPT_REQUIREMENTS => 'manuscript_requirements',
-            self::JOURNAL_SECTION_REFERENCE_FORMATTING_GUIDELINES => 'reference_formatting_guidelines',
+            self::JOURNAL_SECTION_MANUSCRIPT_REQUIREMENTS => self::JOURNAL_SECTION_MANUSCRIPT_REQUIREMENTS,
+            self::JOURNAL_SECTION_REFERENCE_FORMATTING_GUIDELINES => self::JOURNAL_SECTION_REFERENCE_FORMATTING_GUIDELINES,
+            self::JOURNAL_PURPOSE_AND_VISION => self::JOURNAL_PURPOSE_AND_VISION,
+            self::JOURNAL_PUBLICATION_POLICIES => self::JOURNAL_PUBLICATION_POLICIES,
+            self::JOURNAL_INDEXING => self::JOURNAL_INDEXING,
+            self::JOURNAL_EDITOR_IN_CHIEF => self::JOURNAL_EDITOR_IN_CHIEF,
+            self::JOURNAL_INTERNATIONAL_COUNCIL => self::JOURNAL_INTERNATIONAL_COUNCIL,
+            self::JOURNAL_HEADINGS => self::JOURNAL_HEADINGS,
         ];
     }
 
@@ -105,6 +117,12 @@ class JournalSections extends \yii\db\ActiveRecord
             [
                 self::JOURNAL_SECTION_MANUSCRIPT_REQUIREMENTS => 'Manuscript requirements',
                 self::JOURNAL_SECTION_REFERENCE_FORMATTING_GUIDELINES => 'Reference formatting guidelines',
+                self::JOURNAL_PURPOSE_AND_VISION => 'Purpose and vision',
+                self::JOURNAL_PUBLICATION_POLICIES => 'Publication policies',
+                self::JOURNAL_INDEXING => 'Indexing',
+                self::JOURNAL_EDITOR_IN_CHIEF => 'Editor in chief',
+                self::JOURNAL_INTERNATIONAL_COUNCIL => 'International council',
+                self::JOURNAL_HEADINGS => 'Headings',
             ];
     }
 

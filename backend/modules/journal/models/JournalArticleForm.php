@@ -18,8 +18,8 @@ class JournalArticleForm extends Model
     public int $number_id = 0;
     public string $doi = "";
     public string|null $keywords = "";
-    public int $first_page = 1;
-    public int $last_page = 1;
+    public int|null $first_page = 1;
+    public int|null $last_page = 1;
     public array $translations = [];
 
     private ?array $_languages = null;

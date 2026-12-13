@@ -251,9 +251,20 @@ class JournalsController extends MyController
         $journal = Journal::find()->where(['id' => intval($journalId)])->one();
         $this->pageData['journal-p'] = $journal;
 
+        $minYear = JournalNumbers::find()->select('year')->where(['journal_id' => $journalId])->orderBy(['year' => SORT_ASC])->one();
+        $minYear = $minYear->year ?? 0;
+
+        $maxYear = JournalNumbers::find()->select('year')->where(['journal_id' => $journalId])->orderBy(['year' => SORT_DESC])->one();
+        $maxYear = $maxYear->year;
+
+        $numbers = JournalNumbers::find()->where(['journal_id' => $journalId])->orderBy(['year' => SORT_DESC, 'number' => SORT_DESC])->all();
+
+
         return $this->render('archive',
             [
-                'journal' => $journal
+                'journal' => $journal,
+                'years' => $maxYear - $minYear,
+                "numbers" => $numbers
             ]
         );
     }

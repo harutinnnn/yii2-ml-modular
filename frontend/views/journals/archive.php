@@ -1,28 +1,55 @@
 <?php
+
+use common\components\I18n;
+use common\models\TranslationModel;
+
+$title = TranslationModel::getTranslation($journal, Yii::$app->globalData->lang);
+
 ?>
 
 <section class="module-hero">
     <div>
-        <div class="eyebrow">Արխիվ</div>
-        <h1>Համարներ ըստ տարիների</h1>
-        <p>Ամբողջական արխիվ և «Բանբեր» հայերեն թողարկումներ։</p></div>
-    <div class="status-box"><strong>9 տարի</strong><span>36 համար</span></div>
+        <div class="eyebrow"><?= I18n::translate('archive') ?></div>
+        <h1><?= I18n::translate('issues_by_year') ?></h1>
+        <p><?= str_replace('{journal}', $title, I18n::translate('jouornal_archive_header_text')) ?></p></div>
+    <div class="status-box">
+        <strong><?= $years ?? 0 ?> <?= I18n::translate('year') ?></strong>
+        <span><?= count($numbers ?? []) ?> <?= I18n::translate('issue') ?></span>
+    </div>
 </section>
-<form class="filters" data-filter="[data-issue]"><label class="field">Բանալի բառ<input name="q"
-                                                                                       type="search"></label><label
-        class="field">Տարի<select>
+<form class="filters" data-filter="[data-issue]">
+    <label class="field">
+        Բանալի բառ
+        <input name="q" type="search">
+    </label>
+    <label class="field">
+        Տարի
+        <select>
             <option>Բոլորը</option>
             <option>2026</option>
             <option>2025</option>
-        </select></label></form>
+        </select>
+    </label>
+</form>
+
 <section class="module-section">
     <div class="cards">
-        <article class="panel" data-issue><span class="badge">Վերջին</span>
-            <h3>2026 · N2</h3>
-            <p>12 հոդված</p><a class="btn" href="journal-issue.html">Բացել համարը</a></article>
-        <article class="panel" data-issue><h3>2026 · N1</h3>
-            <p>10 հոդված</p><a class="btn secondary" href="journal-issue.html">Բացել համարը</a></article>
-        <article class="panel" data-issue><h3>Բանբեր · 2025 · N4</h3>
-            <p>11 հայերեն հոդված</p><a class="btn secondary" href="journal-issue.html">Բացել համարը</a></article>
+
+        <?php if (isset($numbers) && !empty($numbers)) : ?>
+            <?php foreach ($numbers as $i => $number): ?>
+
+                <article class="panel" data-issue>
+                    <?php if($i == 0): ?>
+                    <span class="badge">Վերջին</span>
+                    <?php endif; ?>
+                    <h3>2026 · N2</h3>
+                    <p>12 հոդված</p>
+                    <a class="btn" href="journal-issue.html">
+                        Բացել համարը
+                    </a>
+                </article>
+            <?php endforeach; ?>
+        <?php endif; ?>
+
     </div>
 </section>

@@ -5,6 +5,7 @@ namespace frontend\controllers;
 use common\models\Journal;
 use common\models\JournalArticles;
 use common\models\JournalNumbers;
+use common\models\JournalSections;
 use frontend\models\JournalContactForm;
 use Yii;
 use yii\helpers\ArrayHelper;
@@ -176,9 +177,15 @@ class JournalsController extends MyController
         $journal = Journal::find()->where(['id' => intval($journalId)])->one();
         $this->pageData['journal-p'] = $journal;
 
+
+        $JOURNAL_SECTION_MANUSCRIPT_REQUIREMENTS = JournalSections::find()->where(['journal_id' => $journalId, 'journal_section_type' => JournalSections::JOURNAL_SECTION_MANUSCRIPT_REQUIREMENTS])->one();
+        $JOURNAL_SECTION_REFERENCE_FORMATTING_GUIDELINES = JournalSections::find()->where(['journal_id' => $journalId, 'journal_section_type' => JournalSections::JOURNAL_SECTION_REFERENCE_FORMATTING_GUIDELINES])->one();
+
         return $this->render('for-authors',
             [
-                'journal' => $journal
+                'journal' => $journal,
+                "JOURNAL_SECTION_MANUSCRIPT_REQUIREMENTS" => $JOURNAL_SECTION_MANUSCRIPT_REQUIREMENTS,
+                "JOURNAL_SECTION_REFERENCE_FORMATTING_GUIDELINES" => $JOURNAL_SECTION_REFERENCE_FORMATTING_GUIDELINES,
             ]
         );
     }

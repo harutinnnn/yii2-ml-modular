@@ -26,6 +26,7 @@ use yii\widgets\ActiveForm;
 
     <h2><?= I18n::translate('submit_an_article') ?></h2>
     <?php $form = ActiveForm::begin([
+            'action' => '#submission',
             'options' => [
                     'enctype' => 'multipart/form-data',
                     'class' => '',

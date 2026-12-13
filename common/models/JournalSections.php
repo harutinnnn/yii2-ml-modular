@@ -27,16 +27,9 @@ class JournalSections extends \yii\db\ActiveRecord
     /**
      * ENUM field values
      */
-    const JOURNAL_SECTION_TYPE_PORPOSE_AND_VISION = 'porpose_and_vision';
-    const JOURNAL_SECTION_TYPE_EDITORIAL_BOARD = 'editorial_board';
-    const JOURNAL_SECTION_TYPE_THEMES = 'themes';
-    const JOURNAL_SECTION_TYPE_COPYRIGHT = 'copyright';
-    const JOURNAL_SECTION_TYPE_PUBLICATION_ETHICS = 'publication_ethics';
-    const JOURNAL_SECTION_TYPE_REVIEW_PROCEDURE = 'review_procedure';
-    const JOURNAL_SECTION_TYPE_OPEN_ACCESS = 'open_access';
-    const JOURNAL_SECTION_TYPE_INDEXING = 'indexing';
-    const JOURNAL_SECTION_TYPE_ANTI_PLAGIARISM_POLICY = 'anti_plagiarism_policy';
-    const JOURNAL_SECTION_TYPE_THE_BENEFITS_OD_AI = 'the_benefits_od_AI';
+
+    const JOURNAL_SECTION_MANUSCRIPT_REQUIREMENTS = 'manuscript_requirements';
+    const JOURNAL_SECTION_REFERENCE_FORMATTING_GUIDELINES = 'reference_formatting_guidelines';
 
     /**
      * {@inheritdoc}
@@ -101,16 +94,8 @@ class JournalSections extends \yii\db\ActiveRecord
     public static function optsJournalSectionType()
     {
         return [
-            self::JOURNAL_SECTION_TYPE_PORPOSE_AND_VISION => 'porpose_and_vision',
-            self::JOURNAL_SECTION_TYPE_EDITORIAL_BOARD => 'editorial_board',
-            self::JOURNAL_SECTION_TYPE_THEMES => 'themes',
-            self::JOURNAL_SECTION_TYPE_COPYRIGHT => 'copyright',
-            self::JOURNAL_SECTION_TYPE_PUBLICATION_ETHICS => 'publication_ethics',
-            self::JOURNAL_SECTION_TYPE_REVIEW_PROCEDURE => 'review_procedure',
-            self::JOURNAL_SECTION_TYPE_OPEN_ACCESS => 'open_access',
-            self::JOURNAL_SECTION_TYPE_INDEXING => 'indexing',
-            self::JOURNAL_SECTION_TYPE_ANTI_PLAGIARISM_POLICY => 'anti_plagiarism_policy',
-            self::JOURNAL_SECTION_TYPE_THE_BENEFITS_OD_AI => 'the_benefits_od_AI',
+            self::JOURNAL_SECTION_MANUSCRIPT_REQUIREMENTS => 'manuscript_requirements',
+            self::JOURNAL_SECTION_REFERENCE_FORMATTING_GUIDELINES => 'reference_formatting_guidelines',
         ];
     }
 
@@ -118,16 +103,9 @@ class JournalSections extends \yii\db\ActiveRecord
     {
         return
             [
-                self::JOURNAL_SECTION_TYPE_PORPOSE_AND_VISION => 'Purpose and vision',
-                self::JOURNAL_SECTION_TYPE_EDITORIAL_BOARD => 'Editorial board',
-                self::JOURNAL_SECTION_TYPE_THEMES => 'Themes',
-                self::JOURNAL_SECTION_TYPE_COPYRIGHT => 'Copyright',
-                self::JOURNAL_SECTION_TYPE_PUBLICATION_ETHICS => 'Publication ethics',
-                self::JOURNAL_SECTION_TYPE_REVIEW_PROCEDURE => 'Review procedure',
-                self::JOURNAL_SECTION_TYPE_OPEN_ACCESS => 'Open access',
-                self::JOURNAL_SECTION_TYPE_INDEXING => 'Indexing',
-                self::JOURNAL_SECTION_TYPE_ANTI_PLAGIARISM_POLICY => 'Anti plagiarism policy',
-                self::JOURNAL_SECTION_TYPE_THE_BENEFITS_OD_AI => 'The benefits od AI'];
+                self::JOURNAL_SECTION_MANUSCRIPT_REQUIREMENTS => 'Manuscript requirements',
+                self::JOURNAL_SECTION_REFERENCE_FORMATTING_GUIDELINES => 'Reference formatting guidelines',
+            ];
     }
 
     /**
@@ -138,135 +116,6 @@ class JournalSections extends \yii\db\ActiveRecord
         return self::optsJournalSectionType()[$this->journal_section_type];
     }
 
-    /**
-     * @return bool
-     */
-    public function isJournalSectionTypePorposeandvision()
-    {
-        return $this->journal_section_type === self::JOURNAL_SECTION_TYPE_PORPOSE_AND_VISION;
-    }
-
-    public function setJournalSectionTypeToPorposeandvision()
-    {
-        $this->journal_section_type = self::JOURNAL_SECTION_TYPE_PORPOSE_AND_VISION;
-    }
-
-    /**
-     * @return bool
-     */
-    public function isJournalSectionTypeEditorialboard()
-    {
-        return $this->journal_section_type === self::JOURNAL_SECTION_TYPE_EDITORIAL_BOARD;
-    }
-
-    public function setJournalSectionTypeToEditorialboard()
-    {
-        $this->journal_section_type = self::JOURNAL_SECTION_TYPE_EDITORIAL_BOARD;
-    }
-
-    /**
-     * @return bool
-     */
-    public function isJournalSectionTypeThemes()
-    {
-        return $this->journal_section_type === self::JOURNAL_SECTION_TYPE_THEMES;
-    }
-
-    public function setJournalSectionTypeToThemes()
-    {
-        $this->journal_section_type = self::JOURNAL_SECTION_TYPE_THEMES;
-    }
-
-    /**
-     * @return bool
-     */
-    public function isJournalSectionTypeCopyright()
-    {
-        return $this->journal_section_type === self::JOURNAL_SECTION_TYPE_COPYRIGHT;
-    }
-
-    public function setJournalSectionTypeToCopyright()
-    {
-        $this->journal_section_type = self::JOURNAL_SECTION_TYPE_COPYRIGHT;
-    }
-
-    /**
-     * @return bool
-     */
-    public function isJournalSectionTypePublicationethics()
-    {
-        return $this->journal_section_type === self::JOURNAL_SECTION_TYPE_PUBLICATION_ETHICS;
-    }
-
-    public function setJournalSectionTypeToPublicationethics()
-    {
-        $this->journal_section_type = self::JOURNAL_SECTION_TYPE_PUBLICATION_ETHICS;
-    }
-
-    /**
-     * @return bool
-     */
-    public function isJournalSectionTypeReviewprocedure()
-    {
-        return $this->journal_section_type === self::JOURNAL_SECTION_TYPE_REVIEW_PROCEDURE;
-    }
-
-    public function setJournalSectionTypeToReviewprocedure()
-    {
-        $this->journal_section_type = self::JOURNAL_SECTION_TYPE_REVIEW_PROCEDURE;
-    }
-
-    /**
-     * @return bool
-     */
-    public function isJournalSectionTypeOpenaccess()
-    {
-        return $this->journal_section_type === self::JOURNAL_SECTION_TYPE_OPEN_ACCESS;
-    }
-
-    public function setJournalSectionTypeToOpenaccess()
-    {
-        $this->journal_section_type = self::JOURNAL_SECTION_TYPE_OPEN_ACCESS;
-    }
-
-    /**
-     * @return bool
-     */
-    public function isJournalSectionTypeIndexing()
-    {
-        return $this->journal_section_type === self::JOURNAL_SECTION_TYPE_INDEXING;
-    }
-
-    public function setJournalSectionTypeToIndexing()
-    {
-        $this->journal_section_type = self::JOURNAL_SECTION_TYPE_INDEXING;
-    }
-
-    /**
-     * @return bool
-     */
-    public function isJournalSectionTypeAntiplagiarismpolicy()
-    {
-        return $this->journal_section_type === self::JOURNAL_SECTION_TYPE_ANTI_PLAGIARISM_POLICY;
-    }
-
-    public function setJournalSectionTypeToAntiplagiarismpolicy()
-    {
-        $this->journal_section_type = self::JOURNAL_SECTION_TYPE_ANTI_PLAGIARISM_POLICY;
-    }
-
-    /**
-     * @return bool
-     */
-    public function isJournalSectionTypeThebenefitsodai()
-    {
-        return $this->journal_section_type === self::JOURNAL_SECTION_TYPE_THE_BENEFITS_OD_AI;
-    }
-
-    public function setJournalSectionTypeToThebenefitsodai()
-    {
-        $this->journal_section_type = self::JOURNAL_SECTION_TYPE_THE_BENEFITS_OD_AI;
-    }
 
     public function getLanguages(): array
     {

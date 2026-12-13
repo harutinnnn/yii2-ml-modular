@@ -13,7 +13,7 @@ class JournalSectionsForm extends Model
     public ?JournalSections $journalSections = null;
     public int $status = JournalSections::STATUS_ACTIVE;
     public int $journal_id = 0;
-    public string $journal_section_type = JournalSections::JOURNAL_SECTION_TYPE_PORPOSE_AND_VISION;
+    public string $journal_section_type = JournalSections::JOURNAL_SECTION_MANUSCRIPT_REQUIREMENTS;
     public array $translations = [];
 
     private ?array $_languages = null;

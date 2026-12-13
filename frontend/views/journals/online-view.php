@@ -1,0 +1,53 @@
+<?php
+
+/** @var common\models\JournalNumbers $number */
+/** @var common\models\Journal $journal */
+
+/** @var common\models\JournalArticles $article */
+
+use common\components\I18n;
+use common\helpers\EditorJsHelper;
+use common\models\TranslationModel;
+use yii\helpers\Inflector;
+
+$title = TranslationModel::getTranslation($journal, Yii::$app->globalData->lang);
+?>
+<article>
+    <div class="eyebrow"><?= I18n::translate('research_article') ?></div>
+    <h1 style="font:52px Georgia,serif">
+        <?= TranslationModel::getTranslation($article, Yii::$app->globalData->lang) ?>
+    </h1>
+    <p class="meta">
+        <?php
+        $authorsLcp = $journal->authors;
+
+        $authors = [];
+        if (!empty($authorsLcp)) {
+            foreach ($authorsLcp as $author) {
+                if (isset($author->author->first_name)) {
+                    $authors[] = $author->author->first_name . ' ' . $author->author->last_name;
+                }
+            }
+        }
+        ?>
+
+        <?= implode(' · ', $authors) ?> ·
+        DOI:<?= $journal->doi_prefix ?>/<?= $article->doi ?>
+    </p>
+    <div class="module-tabs">
+        <span class="pill">
+            <?= I18n::translate('received') ?> <?= date('d.m.Y', strtotime($article->received_at)) ?>
+        </span>
+        <span class="pill">
+            <?= I18n::translate('accepted') ?> <?= date('d.m.Y', strtotime($article->accepted_at)) ?>
+        </span>
+        <span class="pill">
+            <?= I18n::translate('published') ?> <?= date('d.m.Y', strtotime($article->published_at)) ?>
+        </span>
+    </div>
+    <section class="module-section">
+        <div class="artivle-view">
+            <?= EditorJsHelper::render(TranslationModel::getTranslation($article, Yii::$app->globalData->lang, 'description')) ?>
+        </div>
+    </section>
+</article>

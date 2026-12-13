@@ -349,3 +349,6 @@ ul.pagination li.next {
 .flex{
     display:flex;
 }
+.artivle-view img{
+    max-width:100%
+}

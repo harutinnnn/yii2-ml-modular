@@ -7,7 +7,9 @@
 
 use common\components\I18n;
 use common\models\TranslationModel;
+use yii\helpers\Inflector;
 
+$title = TranslationModel::getTranslation($journal, Yii::$app->globalData->lang);
 ?>
 <article>
     <div class="eyebrow"><?= I18n::translate('research_article') ?></div>
@@ -55,7 +57,8 @@ use common\models\TranslationModel;
     </section>
 
     <section class="module-section">
-        <a class="btn" href="journal-article.html">
+        <a class="btn"
+           href="/<?= Yii::$app->globalData->lang ?>/journals/article/online-view/<?= $number->number ?>/<?= Inflector::slug(TranslationModel::getTranslation($article,Yii::$app->globalData->lang)) . '-' . $article->id ?>/<?= Inflector::slug($title) . '-' . $journal->id ?>">
             <?= I18n::translate('read_online') ?>
         </a>
         <a class="btn secondary" href="journal-article.html">

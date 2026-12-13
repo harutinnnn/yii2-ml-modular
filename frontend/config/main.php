@@ -125,8 +125,11 @@ return [
                 '<language:(en|ru|am)>/room-book-times/<roomId>' => 'room-booking/room-book-times',
                 '<language:(en|ru|am)>/get-available-rooms' => 'room-booking/get-available-rooms',
 
+                '<language:(en|ru|am)>/journals/article/online-view/<number>/<articleId>/<slug>' => 'journals/online-view',
                 '<language:(en|ru|am)>/journals/article/<number>/<articleId>/<slug>' => 'journals/article',
+                '<language:(en|ru|am)>/journals/article/archived/<number>/<articleId>/<slug>' => 'journals/archived-article',
                 '<language:(en|ru|am)>/journals/number/<number>/<slug>' => 'journals/number',
+                '<language:(en|ru|am)>/journals/archived-articles/<number>/<slug>' => 'journals/archived-articles',
                 '<language:(en|ru|am)>/journals/detail/<slug>' => 'journals/detail',
                 '<language:(en|ru|am)>/journals/about/<slug>' => 'journals/about',
                 '<language:(en|ru|am)>/journals/for-authors/<slug>' => 'journals/for-authors',

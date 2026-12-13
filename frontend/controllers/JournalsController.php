@@ -113,6 +113,40 @@ class JournalsController extends MyController
         );
     }
 
+    public function actionArchivedArticles($number, $slug)
+    {
+        $this->layout = 'journal';
+
+        $journalId = explode('-', $slug);
+        $journalId = end($journalId);
+
+        $journal = Journal::find()->where(['id' => intval($journalId)])->one();
+        if (empty($journal)) {
+            return $this->redirect('/' . Yii::$app->globalData->lang . '/journals');
+        }
+        $number = JournalNumbers::find()->where(['number' => $number, 'journal_id' => $journal])->one();
+        if (empty($number)) {
+            return $this->redirect('/' . Yii::$app->globalData->lang . '/journals');
+        }
+
+        $articles = JournalArticles::find()->where([
+            'journal_id' => $journalId,
+            'number_id' => $number->id,
+            'status' => JournalArticles::STATUS_ARCHIVED
+        ])->orderBy(['id' => 'DESC'])->all();
+
+        $this->pageData['journal-p'] = $journal;
+        $this->pageData['number-p'] = $number;
+
+        return $this->render('archived-articles',
+            [
+                'journal' => $journal,
+                'number' => $number,
+                "articles" => $articles
+            ]
+        );
+    }
+
     public function actionArticle($number, $articleId, $slug)
     {
         $this->layout = 'journal';
@@ -133,6 +167,83 @@ class JournalsController extends MyController
         $_articleId = end($_articleId);
 
         $article = JournalArticles::find()->where(['id' => $_articleId, 'status' => JournalArticles::STATUS_PUBLISHED])->one();
+        if (empty($article)) {
+            return $this->redirect('/' . Yii::$app->globalData->lang . '/journals');
+        }
+
+
+        $this->pageData['journal-p'] = $journal;
+        $this->pageData['number-p'] = $number;
+
+        return $this->render('article',
+            [
+                'journal' => $journal,
+                'number' => $number,
+                "article" => $article
+            ]
+        );
+    }
+
+
+    function actionOnlineView($number, $articleId, $slug)
+    {
+
+        $this->layout = 'journal';
+
+        $journalId = explode('-', $slug);
+        $journalId = end($journalId);
+
+        $journal = Journal::find()->where(['id' => intval($journalId)])->one();
+        if (empty($journal)) {
+            return $this->redirect('/' . Yii::$app->globalData->lang . '/journals');
+        }
+        $number = JournalNumbers::find()->where(['number' => $number, 'journal_id' => $journal])->one();
+        if (empty($number)) {
+            return $this->redirect('/' . Yii::$app->globalData->lang . '/journals');
+        }
+
+        $_articleId = explode('-', $articleId);
+        $_articleId = end($_articleId);
+
+        $article = JournalArticles::find()->where(['id' => $_articleId, 'status' => JournalArticles::STATUS_PUBLISHED])->one();
+        if (empty($article)) {
+            return $this->redirect('/' . Yii::$app->globalData->lang . '/journals');
+        }
+
+
+        $this->pageData['journal-p'] = $journal;
+        $this->pageData['number-p'] = $number;
+
+
+        return $this->render('online-view',
+            [
+                'journal' => $journal,
+                'number' => $number,
+                "article" => $article
+            ]
+        );
+    }
+
+    public function actionArchivedArticle($number, $articleId, $slug)
+    {
+        $this->layout = 'journal';
+
+        $journalId = explode('-', $slug);
+        $journalId = end($journalId);
+
+        $journal = Journal::find()->where(['id' => intval($journalId)])->one();
+        if (empty($journal)) {
+            return $this->redirect('/' . Yii::$app->globalData->lang . '/journals');
+        }
+        $number = JournalNumbers::find()->where(['number' => $number, 'journal_id' => $journal])->one();
+        if (empty($number)) {
+            return $this->redirect('/' . Yii::$app->globalData->lang . '/journals');
+        }
+
+        $_articleId = explode('-', $articleId);
+        $_articleId = end($_articleId);
+
+        $article = JournalArticles::find()->where(['id' => $_articleId, 'status' => JournalArticles::STATUS_ARCHIVED])->one();
         if (empty($article)) {
             return $this->redirect('/' . Yii::$app->globalData->lang . '/journals');
         }
@@ -258,13 +369,27 @@ class JournalsController extends MyController
         $maxYear = $maxYear->year;
 
         $numbers = JournalNumbers::find()->where(['journal_id' => $journalId])->orderBy(['year' => SORT_DESC, 'number' => SORT_DESC])->all();
+        $numberIds = ArrayHelper::getColumn($numbers, 'id');
+        $articlesCount = [];
+
+
+        if (!empty($numberIds)) {
+            $articles = JournalArticles::find()->where(['IN', 'number_id', $numberIds])->andWhere(['status' => JournalArticles::STATUS_ARCHIVED])->all();
+            foreach ($articles as $article) {
+                if (!isset($articlesCount[$article->number_id])) {
+                    $articlesCount[$article->number_id] = 0;
+                }
+                $articlesCount[$article->number_id]++;
+            }
+        }
 
 
         return $this->render('archive',
             [
                 'journal' => $journal,
                 'years' => $maxYear - $minYear,
-                "numbers" => $numbers
+                "numbers" => $numbers,
+                'articlesCount' => $articlesCount,
             ]
         );
     }

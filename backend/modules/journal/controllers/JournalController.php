@@ -234,7 +234,6 @@ class JournalController extends Controller
 
             return $this->redirect(['articles', 'id' => $journalId, 'number_id' => $number_id]);
         }
-        dd($form->errors);
 
 
         return $this->render('create_article', [

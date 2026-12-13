@@ -11,7 +11,7 @@ $title = TranslationModel::getTranslation($journal, Yii::$app->globalData->lang)
 $journalSlug = Inflector::slug($title) . '-' . $journal->id;
 ?>
 <header class="module-header">
-    <a href="index.html">
+    <a href="/<?=Yii::$app->globalData->lang ?>">
         <img src="/images/logo_am.svg" alt="ՀՊՏՀ"></a>
     <nav>
         <a href="/<?= Yii::$app->globalData->lang ?>/journals"><?= I18n::translate('header_bread_main') ?></a>

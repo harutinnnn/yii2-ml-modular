@@ -90,7 +90,7 @@ $title = TranslationModel::getTranslation($journal, Yii::$app->globalData->lang)
         <div class="panel">
             <h3><?= I18n::translate('about_the_journal') ?></h3>
             <p><?= I18n::translate('about_the_journal_text') ?></p>
-            <a href="/<?= Yii::$app->globalData->lang ?>/jounals/about/<?= Inflector::slug($title) . '-' . $journal->id ?>">
+            <a href="/<?= Yii::$app->globalData->lang ?>/journals/about/<?= Inflector::slug($title) . '-' . $journal->id ?>">
                 Մանրամասներ →
             </a>
         </div>
@@ -98,14 +98,14 @@ $title = TranslationModel::getTranslation($journal, Yii::$app->globalData->lang)
         <div class="panel">
             <h3><?= I18n::translate('for_authors') ?></h3>
             <p><?= I18n::translate('for_authors_text') ?></p>
-            <a href="<?= Yii::$app->globalData->lang ?>/jounals/for-authors/<?= Inflector::slug($title) . '-' . $journal->id ?>">
+            <a href="/<?= Yii::$app->globalData->lang ?>/journals/for-authors/<?= Inflector::slug($title) . '-' . $journal->id ?>">
                 Ուղեցույց →
             </a>
         </div>
         <div class="panel">
             <h3><?= I18n::translate('archive') ?></h3>
             <p><?= I18n::translate('archive_text') ?></p>
-            <a href="<?= Yii::$app->globalData->lang ?>/jounals/archive/<?= Inflector::slug($title) . '-' . $journal->id ?>">
+            <a href="/<?= Yii::$app->globalData->lang ?>/journals/archive/<?= Inflector::slug($title) . '-' . $journal->id ?>">
                 Դիտել →
             </a>
         </div>

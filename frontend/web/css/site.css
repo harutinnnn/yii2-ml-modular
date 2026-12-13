@@ -345,3 +345,7 @@ ul.pagination li.next {
     font-weight: bold;
     color: #337ab7
 }
+
+.flex{
+    display:flex;
+}

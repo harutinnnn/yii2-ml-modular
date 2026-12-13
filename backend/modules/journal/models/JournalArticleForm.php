@@ -104,6 +104,7 @@ class JournalArticleForm extends Model
     public function save($journalId, $number_id): bool
     {
 
+
         $this->journal_id = intval($journalId);
         $this->number_id = intval($number_id);
 
@@ -120,6 +121,7 @@ class JournalArticleForm extends Model
         $journalArticle->last_page = $this->last_page;
         $journalArticle->journal_id = $this->journal_id;
         $journalArticle->number_id = $this->number_id;
+
 
 
         $transaction = Yii::$app->db->beginTransaction();

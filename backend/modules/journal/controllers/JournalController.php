@@ -227,12 +227,14 @@ class JournalController extends Controller
     {
 
         $form = new JournalArticleForm();
+        $form->number_id = $number_id;
 
         if ($form->load(Yii::$app->request->post()) && $form->save($journalId, $number_id)) {
             Yii::$app->session->setFlash('success', 'Journal created.');
 
             return $this->redirect(['articles', 'id' => $journalId, 'number_id' => $number_id]);
         }
+        dd($form->errors);
 
 
         return $this->render('create_article', [

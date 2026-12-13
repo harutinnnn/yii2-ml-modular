@@ -65,9 +65,18 @@ class JournalArticles extends \yii\db\ActiveRecord
             [['status', 'abstract', 'keywords'], 'string'],
             [['doi', 'pdf_file', 'doi_suffix'], 'string', 'max' => 255],
             ['status', 'in', 'range' => array_keys(self::optsStatus())],
-//            [['journal_id'], 'unique', 'targetAttribute' => ['journal_id']],
-            [['journal_id'], 'exist', 'skipOnError' => true, 'targetClass' => Journal::class, 'targetAttribute' => ['journal_id' => 'id']],
-            [['number_id'], 'exist', 'skipOnError' => true, 'targetClass' => JournalNumbers::class, 'targetAttribute' => ['journal_id' => 'id']],
+            [['journal_id'],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => Journal::class,
+                'targetAttribute' => ['journal_id' => 'id']
+            ],
+            [['number_id'],
+                'exist',
+                'skipOnError' => true,
+                'targetClass' => JournalNumbers::class,
+                'targetAttribute' => ['number_id' => 'id']
+            ],
         ];
     }
 

@@ -37,7 +37,7 @@ $title = TranslationModel::getTranslation($journal, Yii::$app->globalData->lang)
     </div>
     <form class="filters" data-filter="[data-home-article]">
         <label class="field">
-            Որոնել հոդված
+            <?= I18n::translate('search_for_an_article') ?>
             <input name="q" type="search"></label>
 
     </form>
@@ -45,8 +45,8 @@ $title = TranslationModel::getTranslation($journal, Yii::$app->globalData->lang)
     <table class="data-table">
         <thead>
         <tr>
-            <th>Հոդված</th>
-            <th>Հեղինակներ</th>
+            <th><?= I18n::translate('article') ?></th>
+            <th><?= I18n::translate('authors') ?></th>
             <th>DOI</th>
         </tr>
         </thead>
@@ -88,23 +88,23 @@ $title = TranslationModel::getTranslation($journal, Yii::$app->globalData->lang)
 <section class="module-section">
     <div class="cards">
         <div class="panel">
-            <h3>Ամսագրի մասին</h3>
-            <p>Խորհուրդ, էթիկա, գրախոսություն, բաց հասանելիություն և ինդեքսացիա։</p>
+            <h3><?= I18n::translate('about_the_journal') ?></h3>
+            <p><?= I18n::translate('about_the_journal_text') ?></p>
             <a href="/<?= Yii::$app->globalData->lang ?>/jounals/about/<?= Inflector::slug($title) . '-' . $journal->id ?>">
                 Մանրամասներ →
             </a>
         </div>
 
         <div class="panel">
-            <h3>Հեղինակների համար</h3>
-            <p>Ձեռագրի և հղումների ուղեցույց, ներկայացման workflow։</p>
+            <h3><?= I18n::translate('for_authors') ?></h3>
+            <p><?= I18n::translate('for_authors_text') ?></p>
             <a href="<?= Yii::$app->globalData->lang ?>/jounals/for-authors/<?= Inflector::slug($title) . '-' . $journal->id ?>">
                 Ուղեցույց →
             </a>
         </div>
         <div class="panel">
-            <h3>Արխիվ</h3>
-            <p>Նախորդ և հատուկ թողարկումներ՝ որոնմամբ։</p>
+            <h3><?= I18n::translate('archive') ?></h3>
+            <p><?= I18n::translate('archive_text') ?></p>
             <a href="<?= Yii::$app->globalData->lang ?>/jounals/archive/<?= Inflector::slug($title) . '-' . $journal->id ?>">
                 Դիտել →
             </a>

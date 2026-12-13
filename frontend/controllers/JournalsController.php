@@ -5,7 +5,10 @@ namespace frontend\controllers;
 use common\models\Journal;
 use common\models\JournalArticles;
 use common\models\JournalNumbers;
+use frontend\models\JournalContactForm;
 use Yii;
+use yii\helpers\ArrayHelper;
+use yii\web\UploadedFile;
 
 /**
  * Site controller
@@ -64,6 +67,8 @@ class JournalsController extends MyController
         ])->orderBy(['id' => 'DESC'])->all();
 
 
+        $this->pageData['journal-p'] = $journal;
+
         return $this->render('detail',
             [
                 'journal' => $journal,
@@ -72,7 +77,6 @@ class JournalsController extends MyController
             ]
         );
     }
-
 
     public function actionNumber($number, $slug)
     {
@@ -96,6 +100,9 @@ class JournalsController extends MyController
             'status' => JournalArticles::STATUS_PUBLISHED
         ])->orderBy(['id' => 'DESC'])->all();
 
+        $this->pageData['journal-p'] = $journal;
+        $this->pageData['number-p'] = $number;
+
         return $this->render('number',
             [
                 'journal' => $journal,
@@ -104,7 +111,6 @@ class JournalsController extends MyController
             ]
         );
     }
-
 
     public function actionArticle($number, $articleId, $slug)
     {
@@ -131,6 +137,9 @@ class JournalsController extends MyController
         }
 
 
+        $this->pageData['journal-p'] = $journal;
+        $this->pageData['number-p'] = $number;
+
         return $this->render('article',
             [
                 'journal' => $journal,
@@ -140,51 +149,127 @@ class JournalsController extends MyController
         );
     }
 
-
-    public function actionAbout()
+    public function actionAbout($slug)
     {
         $this->layout = 'journal';
+
+        $journalId = explode('-', $slug);
+        $journalId = end($journalId);
+
+        $journal = Journal::find()->where(['id' => intval($journalId)])->one();
+        $this->pageData['journal-p'] = $journal;
 
         return $this->render('about',
             [
+                'journal' => $journal
             ]
         );
     }
-    public function actionForAuthors()
+
+    public function actionForAuthors($slug)
     {
         $this->layout = 'journal';
+
+        $journalId = explode('-', $slug);
+        $journalId = end($journalId);
+
+        $journal = Journal::find()->where(['id' => intval($journalId)])->one();
+        $this->pageData['journal-p'] = $journal;
 
         return $this->render('for-authors',
             [
+                'journal' => $journal
             ]
         );
     }
 
-    public function actionPublications()
+    public function actionPublications($slug)
     {
         $this->layout = 'journal';
+
+        $journalId = explode('-', $slug);
+        $journalId = end($journalId);
+
+        $journal = Journal::find()->where(['id' => intval($journalId)])->one();
+        $this->pageData['journal-p'] = $journal;
+
+
+        $articles = JournalArticles::find()
+            ->where([JournalArticles::tableName() . '.status' => JournalArticles::STATUS_PUBLISHED])
+            ->innerJoin(JournalNumbers::tableName(), JournalArticles::tableName() . '.number_id = ' . JournalNumbers::tableName() . '.id')
+            ->orderBy([JournalNumbers::tableName() . '.number' => 'DESC', JournalNumbers::tableName() . '.year' => 'DESC'])
+            ->all();
+
+        $numberIds = ArrayHelper::map($articles, 'number_id', 'number_id');
+
+        $numbers = [];
+        if (!empty($numberIds)) {
+            $numbers = JournalNumbers::find()->where(['IN', 'id', $numberIds])->indexBy('id')->all();
+        }
+
 
         return $this->render('publications',
             [
+                'journal' => $journal,
+                'articles' => $articles,
+                'numbers' => $numbers
             ]
         );
     }
-    public function actionArchive()
+
+    public function actionArchive($slug)
     {
         $this->layout = 'journal';
+
+        $journalId = explode('-', $slug);
+        $journalId = end($journalId);
+
+        $journal = Journal::find()->where(['id' => intval($journalId)])->one();
+        $this->pageData['journal-p'] = $journal;
 
         return $this->render('archive',
             [
+                'journal' => $journal
             ]
         );
     }
 
-    public function actionContact()
+    public function actionContact($slug)
     {
         $this->layout = 'journal';
 
+
+        $model = new JournalContactForm();
+
+
+        if ($model->load(Yii::$app->request->post())) {
+
+            $model->uploadFile = UploadedFile::getInstance(
+                $model,
+                'uploadFile'
+            );
+
+            if ($model->validate()) {
+                if ($model->save()) {
+
+                    Yii::$app->session->setFlash('contactFormSubmitted');
+                    return $this->refresh();
+                }
+            }
+
+        }
+//        dd($model->errors);
+
+        $journalId = explode('-', $slug);
+        $journalId = end($journalId);
+
+        $journal = Journal::find()->where(['id' => intval($journalId)])->one();
+        $this->pageData['journal-p'] = $journal;
+
         return $this->render('contact',
             [
+                'journal' => $journal,
+                'model' => $model
             ]
         );
     }

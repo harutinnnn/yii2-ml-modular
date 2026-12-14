@@ -41,34 +41,9 @@ use common\models\TranslationModel;
 </section>
 
 
-<section class="inner-section white">
-    <div class="wrap">
-        <div class="eyebrow red"><?= I18n::translate('sections') ?></div>
-        <h2 class="display-inner"><?= I18n::translate('educational_programs') ?></h2>
-        <div class="cards">
-            <?php if (isset($educationalPrograms) && !empty($educationalPrograms)): ?>
-                <?php foreach ($educationalPrograms as $i => $educationalProgram): ?>
-
-                    <article class="card">
-                        <div class="card-number"><?= NumberHelper::numberZeroFill($i + 1) ?></div>
-                        <h3>
-                            <?= TranslationModel::getTranslation($educationalProgram->educationProgramm, Yii::$app->globalData->lang) ?>
-                        </h3>
-                        <p>
-                            <?= TranslationModel::getTranslation($educationalProgram->educationProgramm, Yii::$app->globalData->lang, 'desc') ?>
-                        </p>
-                        <a href="/<?= Yii::$app->globalData->lang ?>/education/program/<?= $educationalProgram->educationProgramm->id ?>"><?= I18n::translate('open') ?>
-                            →</a>
-                    </article>
-                <?php endforeach; ?>
-            <?php endif; ?>
-        </div>
-    </div>
-</section>
 
 <section class="inner-section white">
     <div class="wrap">
-        <div class="eyebrow red"><?= I18n::translate('sections') ?></div>
         <h2 class="display-inner"><?= I18n::translate('departments') ?></h2>
         <div class="cards">
             <?php if (isset($chairs) && !empty($chairs)): ?>

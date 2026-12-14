@@ -89,7 +89,7 @@ $this->params['customHeader'] = '/room-booking/nav';
                 </label>
                 <label class="field">
                     <?= I18n::translate('equipment') ?>
-                    <?= $form->field($model, 'purpose_of_use_or_name')->textInput(['placeholder' => 'Տեսաձայնային պահանջներ'])->label(false) ?>
+                    <?= $form->field($model, 'equipment')->textInput(['placeholder' => 'Տեսաձայնային պահանջներ'])->label(false) ?>
                 </label>
             </div>
             <button class="btn" type="submit">

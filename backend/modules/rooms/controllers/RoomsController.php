@@ -157,6 +157,7 @@ class RoomsController extends Controller
 
     public function actionBookingUpdate(int $id, $roomId): string|Response
     {
+
         $model = RoomsBoocking::find()->where(['id' => $id, 'room_id' => $roomId])->one();
 
         $changedValues = $model->attributes;

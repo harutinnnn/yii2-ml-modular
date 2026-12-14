@@ -1,6 +1,7 @@
 <?php
 
 use common\components\I18n;
+use common\components\UrlHelper;
 use common\models\TranslationModel;
 use yii\widgets\ActiveForm;
 
@@ -18,7 +19,39 @@ $this->registerCssFile("/css/spec-modules.css");
         <a href="/<?= Yii::$app->globalData->lang ?>/notofocations"><?= I18n::translate('notifications') ?></a>
     </nav>
 
-    <span>HY · EN · RU</span>
+    <span>
+                         <?php
+
+                         $currentUrl = Yii::$app->request->url;
+
+
+                         $langList = [];
+                         foreach (Yii::$app->globalData->languages as $langCode => $langTitle) {
+
+                             if (isset(Yii::$app->globalData->customLanguageSLugs[$langCode])) {
+
+
+                                 if ($langCode == Yii::$app->globalData->lang) {
+                                     $langList[Yii::$app->globalData->customLanguageSLugs[$langCode]] = '<span class="active">' . strtoupper($langCode) . '</span>';
+                                 } else {
+                                     $langList[Yii::$app->globalData->customLanguageSLugs[$langCode]] = '<a href="' . Yii::$app->globalData->customLanguageSLugs[$langCode] . '">' . strtoupper($langCode) . '</a>';
+                                 }
+
+                             } else {
+
+                                 $newUrl = UrlHelper::findAndChangeUrlLang($currentUrl, $langCode);
+
+                                 $isActive = '';
+                                 if ($langCode == Yii::$app->globalData->lang) {
+                                     $langList[$langCode] = '<span class="active">' . strtoupper($langCode) . '</span>';
+                                 } else {
+                                     $langList[$langCode] = '<a href="' . $newUrl . '">' . strtoupper($langCode) . '</a>';
+                                 }
+                             }
+                         }
+                         ?>
+                         <?= implode(' · ', $langList) ?>
+    </span>
 </header>
 
 <main class="module-main">

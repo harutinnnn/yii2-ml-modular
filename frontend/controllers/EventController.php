@@ -9,6 +9,7 @@ use common\models\EventMemberRegistrations;
 use common\models\Events;
 use common\models\EventsMl;
 use common\models\News;
+use common\models\NewsMl;
 use common\models\TranslationModel;
 use frontend\models\EventUserRegistration;
 use Yii;
@@ -38,7 +39,7 @@ class EventController extends MyController
         $query = Events::find()
             ->innerJoin(EventsMl::tableName(), EventsMl::tableName() . '.events_id = ' . Events::tableName() . '.id AND ' . EventsMl::tableName() . '.lang = "' . \Yii::$app->globalData->lang . '"')
             ->where(['status' => 1])
-            ->orderBy(['id' => SORT_DESC]);
+            ->orderBy(['id' => SORT_ASC]);
 
         if ($date) {
             $query->andWhere(['date' => $date]);
@@ -55,7 +56,14 @@ class EventController extends MyController
         ]);
 
 
-        $latestNews = News::find()->limit(3)->orderBy(['date' => SORT_DESC])->all();
+        $latestNews = News::find()
+            ->innerJoin(
+                NewsMl::tableName(),
+                NewsMl::tableName() . '.news_id = ' . News::tableName() . '.id'
+            )
+            ->limit(3)->orderBy(['date' => SORT_DESC])->all();
+
+
 
         return $this->render('index',
             [

@@ -65,7 +65,8 @@ use common\models\TranslationModel;
         <p>ՀՊՏՀ-ում հետազոտությունը կենտրոնանում է Հայաստանի տնտեսության, ֆինանսական համակարգերի, կառավարման,
             հանրային քաղաքականության և տարածաշրջանային զարգացման արդիական խնդիրների վրա։ Ուսանողները ներգրավվում են
             գիտական նախագծերում և աշխատում դասախոսների ու ոլորտային գործընկերների հետ։</p>
-        <div style="margin-top:28px"><a class="btn ghost-light" href="research.html">Հետազոտական նորություններ</a>
+        <div style="margin-top:28px">
+            <a class="btn ghost-light" href="/<?= Yii::$app->globalData->lang ?>/news">Հետազոտական նորություններ</a>
         </div>
     </div>
 </section>
@@ -75,7 +76,7 @@ use common\models\TranslationModel;
             <div>
                 <div class="kicker" style="color:var(--red)">Նորություններ</div>
                 <h2 class="display">ՀՊՏՀ համայնքի վերջին պատմությունները</h2></div>
-            <a class="link-arrow" href="news.html">Բոլոր նորությունները</a></div>
+            <a class="link-arrow" href="/<?= Yii::$app->globalData->lang ?>/news">Բոլոր նորությունները</a></div>
         <div class="grid-3" style="margin-top:38px">
 
             <?php if (isset($latestNews) && !empty($latestNews)): ?>
@@ -178,7 +179,10 @@ use common\models\TranslationModel;
     </div>
 </section>
 <section class="cta-wide" id="admission">
-    <div class="wrap cta-layout"><h2>Պատրա՞ստ եք սկսել ձեր հաջորդ քայլը ՀՊՏՀ-ում։</h2><a class="btn light"
-                                                                                         href="admission.html">Ընդունելություն
-            2026 ↗</a></div>
+    <div class="wrap cta-layout">
+        <h2>Պատրա՞ստ եք սկսել ձեր հաջորդ քայլը ՀՊՏՀ-ում։</h2>
+        <a class="btn light" href="/<?= Yii::$app->globalData->lang ?>/online-application">
+            Ընդունելություն 2026 ↗
+        </a>
+    </div>
 </section>

@@ -1,6 +1,7 @@
 <?php
 
 use common\components\I18n;
+use common\components\UrlHelper;
 use yii\helpers\Html;
 
 $parentCounter = 0;
@@ -123,6 +124,40 @@ $mainMenuItems = $this->context->pageData['mainMenuItems'];
         </div>
     </div>
     <div class="menu-bottom">
-        <span>Հայաստանի պետական տնտեսագիտական համալսարան</span><span>Նալբանդյան 128, Երևան</span><span>HY · EN · RU</span>
+        <span>Հայաստանի պետական տնտեսագիտական համալսարան</span>
+        <span>Նալբանդյան 128, Երևան</span>
+        <span>
+                             <?php
+
+                             $currentUrl = Yii::$app->request->url;
+
+
+                             $langList = [];
+                             foreach (Yii::$app->globalData->languages as $langCode => $langTitle) {
+
+                                 if (isset(Yii::$app->globalData->customLanguageSLugs[$langCode])) {
+
+
+                                     if ($langCode == Yii::$app->globalData->lang) {
+                                         $langList[Yii::$app->globalData->customLanguageSLugs[$langCode]] = '<span class="active">' . strtoupper($langCode) . '</span>';
+                                     } else {
+                                         $langList[Yii::$app->globalData->customLanguageSLugs[$langCode]] = '<a href="' . Yii::$app->globalData->customLanguageSLugs[$langCode] . '">' . strtoupper($langCode) . '</a>';
+                                     }
+
+                                 } else {
+
+                                     $newUrl = UrlHelper::findAndChangeUrlLang($currentUrl, $langCode);
+
+                                     $isActive = '';
+                                     if ($langCode == Yii::$app->globalData->lang) {
+                                         $langList[$langCode] = '<span class="active">' . strtoupper($langCode) . '</span>';
+                                     } else {
+                                         $langList[$langCode] = '<a href="' . $newUrl . '">' . strtoupper($langCode) . '</a>';
+                                     }
+                                 }
+                             }
+                             ?>
+                             <?= implode(' · ', $langList) ?>
+        </span>
     </div>
 </div>

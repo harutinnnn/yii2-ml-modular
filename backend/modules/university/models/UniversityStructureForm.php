@@ -43,7 +43,7 @@ class UniversityStructureForm extends Model
 
         foreach ($this->getLanguages() as $language) {
             $this->translations[$language->code] = array_merge(
-                ['title' => '','text' => ''],
+                ['title' => '', 'text' => ''],
                 $this->translations[$language->code] ?? []
             );
         }
@@ -52,7 +52,7 @@ class UniversityStructureForm extends Model
     public function rules(): array
     {
         return [
-            [['status', 'pos','url'], 'required'],
+            [['status', 'pos', 'url'], 'required'],
             [['status', 'pos'], 'integer'],
             [['status'], 'in', 'range' => array_keys(StatusList::statusOptionsShort())],
             [['translations'], 'safe'],
@@ -63,9 +63,9 @@ class UniversityStructureForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'status' => 'Status',
-            'url' => 'Url',
-            'pos' => 'Position',
+            'status' => Yii::t('app', 'status'),
+            'url' => Yii::t('app', 'url'),
+            'pos' => Yii::t('app', 'position'),
         ];
     }
 

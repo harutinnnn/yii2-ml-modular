@@ -47,6 +47,7 @@ class UniversityStructureSearch extends UniversityStructure
         $query->andFilterWhere([
             'p.id' => $this->id,
             'p.status' => $this->status,
+            'p.pos' => $this->pos,
         ]);
 
         $query->andFilterWhere(['like', 't.title', $this->title]);

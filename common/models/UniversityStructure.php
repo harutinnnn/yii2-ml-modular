@@ -48,11 +48,11 @@ class UniversityStructure extends \yii\db\ActiveRecord
     {
         return [
             'id' => 'ID',
-            'status' => 'Status',
-            'pos' => 'Pos',
-            'url' => 'Url',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'status' => Yii::t('app', 'status'),
+            'pos' => Yii::t('app','position'),
+            'url' => Yii::t('app','url'),
+            'created_at' => Yii::t('app', 'created_at'),
+            'updated_at' => Yii::t('app', 'updated_at'),
         ];
     }
 

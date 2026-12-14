@@ -50,11 +50,11 @@ $menuItems = [
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'student'
                         ],
-                        ['label' => Yii::t('app','staff'), 'icon' => 'chalkboard-teacher', 'url' => ['/user/teacher/index'],
+                        ['label' => Yii::t('app', 'staff'), 'icon' => 'chalkboard-teacher', 'url' => ['/user/teacher/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'teacher'
                         ],
-                        ['label' => Yii::t('app','admins'), 'icon' => 'users-cog', 'url' => ['/user/admin/index'],
+                        ['label' => Yii::t('app', 'admins'), 'icon' => 'users-cog', 'url' => ['/user/admin/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'admin'
                         ],
@@ -62,28 +62,28 @@ $menuItems = [
         ],
 
         [
-                'label' => Yii::t('app','menus_contents'),
+                'label' => Yii::t('app', 'menus_contents'),
                 'icon' => 'list',
                 'visible' => RbacUtilities::allowRoles(['admin']),
 
                 'items' => [
-                        ['label' => 'Sections', 'icon' => 'folder', 'url' => ['/section/section/index'],
+                        ['label' => Yii::t('app', 'sections'), 'icon' => 'folder', 'url' => ['/section/section/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'section'
                         ],
-                        ['label' => 'Menu', 'icon' => 'bars', 'url' => ['/menu/menu/index'],
+                        ['label' => Yii::t('app', 'menu'), 'icon' => 'bars', 'url' => ['/menu/menu/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'menu'
                         ],
-                        ['label' => 'Content Items', 'icon' => 'copy', 'url' => ['/content/content/index'],
+                        ['label' => Yii::t('app', 'content_items'), 'icon' => 'copy', 'url' => ['/content/content/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'content'
                         ],
-                        ['label' => 'Page blocks', 'icon' => 'th-large', 'url' => ['/content/page-block/index'],
+                        ['label' => Yii::t('app', 'page_blocks'), 'icon' => 'th-large', 'url' => ['/content/page-block/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'page-block' || Yii::$app->controller->id == 'page-block-item'
                         ],
-                        ['label' => 'Email Contents', 'icon' => 'envelope', 'url' => ['/email-content/email-content/index'],
+                        ['label' => Yii::t('app', 'email_contents'), 'icon' => 'envelope', 'url' => ['/email-content/email-content/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'email-content'
                         ],
@@ -92,15 +92,15 @@ $menuItems = [
         ],
 
         [
-                'label' => 'Faculties/Chairs',
+                'label' => Yii::t('app', 'faculties_chairs'),
                 'icon' => 'user-graduate',
                 'visible' => RbacUtilities::allowRoles(['admin']),
                 'items' => [
-                        ['label' => 'Faculties', 'icon' => 'folder', 'url' => ['/faculties/faculty/index'],
+                        ['label' => Yii::t('app', 'faculties'), 'icon' => 'folder', 'url' => ['/faculties/faculty/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'faculty'
                         ],
-                        ['label' => 'Chairs', 'icon' => 'chalkboard-teacher', 'url' => ['/faculties/chair/index'],
+                        ['label' => Yii::t('app', 'chairs'), 'icon' => 'chalkboard-teacher', 'url' => ['/faculties/chair/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'chair'
                         ],
@@ -109,23 +109,23 @@ $menuItems = [
 
 
         [
-                'label' => 'Journals',
+                'label' => Yii::t('app', 'journals'),
                 'icon' => 'journal-whills',
                 'visible' => RbacUtilities::allowRoles(['admin']),
                 'items' => [
-                        ['label' => 'Journals', 'icon' => 'newspaper', 'url' => ['/journal/journal/index'],
+                        ['label' => Yii::t('app', 'journals'), 'icon' => 'newspaper', 'url' => ['/journal/journal/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'journal'
                         ],
-                        ['label' => 'Journal authors', 'icon' => 'users', 'url' => ['/journal/journal-authors/index'],
+                        ['label' => Yii::t('app', 'journal_authors'), 'icon' => 'users', 'url' => ['/journal/journal-authors/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'journal-authors'
                         ],
-                        ['label' => 'Journal sections', 'icon' => 'th-list', 'url' => ['/journal/journal-sections/index'],
+                        ['label' => Yii::t('app', 'journal_sections'), 'icon' => 'th-list', 'url' => ['/journal/journal-sections/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'journal-sections'
                         ],
-                        ['label' => 'Submitted articles', 'icon' => 'newspaper', 'url' => ['/journal/submitted-articles/index'],
+                        ['label' => Yii::t('app', 'submitted_articles'), 'icon' => 'newspaper', 'url' => ['/journal/submitted-articles/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'submitted-articles'
                         ]
@@ -133,121 +133,117 @@ $menuItems = [
         ],
 
         [
-                'label' => 'Education',
+                'label' => Yii::t('app', 'education'),
                 'icon' => 'graduation-cap',
                 'visible' => RbacUtilities::allowRoles(['admin']),
                 'items' => [
-                        ['label' => 'Education Levels', 'icon' => 'graduation-cap', 'url' => ['/education/education-levels/index'],
+                        ['label' => Yii::t('app', 'education_levels'), 'icon' => 'graduation-cap', 'url' => ['/education/education-levels/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'education-levels'
                         ],
-                        ['label' => 'Educational programs', 'icon' => 'graduation-cap', 'url' => ['/education/educational-programs/index'],
+                        ['label' => Yii::t('app', 'educational_programs'), 'icon' => 'graduation-cap', 'url' => ['/education/educational-programs/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'educational-programs'
                         ],
-                        ['label' => 'Schedule', 'icon' => 'clipboard-list', 'url' => ['/education/schedule/index'],
+                        ['label' => Yii::t('app', 'schedule'), 'icon' => 'clipboard-list', 'url' => ['/education/schedule/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'schedule'
                         ],
-//                        ['label' => 'Admissions', 'icon' => 'graduation-cap', 'url' => ['/education/admissions/index'],
-//                                'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
-//                                'active' => Yii::$app->controller->id == 'admissions'
-//                        ]
                 ]
         ],
 
         [
-                'label' => 'Science',
+                'label' => Yii::t('app', 'science'),
                 'icon' => 'book-reader',
                 'visible' => RbacUtilities::allowRoles(['admin']),
                 'items' => [
-                        ['label' => 'Electronic Library', 'icon' => 'book', 'url' => ['/library/library-module/index'],
+                        ['label' => Yii::t('app', 'electronic_library'), 'icon' => 'book', 'url' => ['/library/library-module/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'library-module'
                         ],
 
-                        ['label' => 'Library Items', 'icon' => 'icons', 'url' => ['/library/library-item/index'],
+                        ['label' => Yii::t('app', 'library_items'), 'icon' => 'icons', 'url' => ['/library/library-item/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'library-item'
                         ],
-                        ['label' => 'Online resources', 'icon' => 'atlas', 'url' => ['/library/online-resources/index'],
+                        ['label' => Yii::t('app', 'online_resources'), 'icon' => 'atlas', 'url' => ['/library/online-resources/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'online-resources'
                         ],
-                        ['label' => 'Online services', 'icon' => 'atlas', 'url' => ['/library/online-services/index'],
+                        ['label' => Yii::t('app', 'online_services'), 'icon' => 'atlas', 'url' => ['/library/online-services/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'online-services'
                         ],
-                        ['label' => 'Conferences/Seminars', 'icon' => 'atlas', 'url' => ['/library/conferences-and-seminars/index'],
+                        ['label' => Yii::t('app', 'conferences_seminars'), 'icon' => 'atlas', 'url' => ['/library/conferences-and-seminars/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'conferences-and-seminars'
                         ],
                 ]
         ],
 
-        ['label' => 'Conversations/Groups', 'icon' => 'comments', 'url' => ['/conversations/index'],
+        ['label' => Yii::t('app', 'conversations_groups'), 'icon' => 'comments', 'url' => ['/conversations/index'],
                 'visible' => RbacUtilities::allowRoles([UserRoles::ADMIN, UserRoles::TEACHER]), 'active' => Yii::$app->controller->id == 'conversations'
         ],
 
         [
-                'label' => 'News / Media',
+                'label' => Yii::t('app', 'news_media'),
                 'icon' => 'rss-square',
                 'visible' => RbacUtilities::allowRoles(['admin']),
                 'items' => [
-                        ['label' => 'News', 'icon' => 'newspaper', 'url' => ['/news/news/index'],
+                        ['label' => Yii::t('app', 'news'), 'icon' => 'newspaper', 'url' => ['/news/news/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'news'
                         ],
-                        ['label' => 'Events', 'icon' => 'calendar-alt', 'url' => ['/news/events/index'],
+                        ['label' => Yii::t('app', 'events'), 'icon' => 'calendar-alt', 'url' => ['/news/events/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'events'
                         ],
-                        ['label' => 'Announcements', 'icon' => 'bullhorn', 'url' => ['/news/announcements/index'],
+                        ['label' => Yii::t('app', 'announcements'), 'icon' => 'bullhorn', 'url' => ['/news/announcements/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'announcements'
                         ],
-                        ['label' => 'Categories', 'icon' => 'gem', 'url' => ['/news/news-categories/index'],
+                        ['label' => Yii::t('app', 'categories'), 'icon' => 'gem', 'url' => ['/news/news-categories/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'news-categories'
                         ],
 
-                        ['label' => 'News tags', 'icon' => 'tags', 'url' => ['/news/news-tags/index'],
+                        ['label' => Yii::t('app', 'news_tags'), 'icon' => 'tags', 'url' => ['/news/news-tags/index'],
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'news-tags'
                         ],
                 ]
         ],
 
-        ['label' => 'Rooms', 'icon' => 'person-booth', 'url' => ['/rooms/rooms/index'],
+        ['label' => Yii::t('app', 'rooms'), 'icon' => 'person-booth', 'url' => ['/rooms/rooms/index'],
                 'visible' => RbacUtilities::allowRoles(['admin'])
         ],
 
-        ['label' => 'Actions/Logs', 'icon' => 'boxes', 'url' => ['/action-logs/index'],
+        ['label' => Yii::t('app', 'actions_logs'), 'icon' => 'boxes', 'url' => ['/action-logs/index'],
                 'visible' => RbacUtilities::allowRoles(['admin'])
         ],
 
 
         [
-                'label' => 'Languages/Settings',
+                'label' => Yii::t('app', 'languages_settings'),
                 'icon' => 'sliders-h',
                 'visible' => RbacUtilities::allowRoles(['admin']),
                 'items' => [
 
-                        ['label' => 'Frontend Languages', 'icon' => 'tags', 'url' => ['/frontend-language/frontend-language/index'],
+                        ['label' => Yii::t('app', 'frontend_languages'), 'icon' => 'tags', 'url' => ['/frontend-language/frontend-language/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'frontend-language'
                         ],
 
-                        ['label' => 'Languages', 'icon' => 'language', 'url' => ['/language/language/index'],
+                        ['label' => Yii::t('app', 'languages'), 'icon' => 'language', 'url' => ['/language/language/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'language'
                         ],
 
-                        ['label' => 'Settings', 'icon' => 'cogs', 'url' => ['/settings/setting/index'],
+                        ['label' => Yii::t('app', 'settings'), 'icon' => 'cogs', 'url' => ['/settings/setting/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'setting'
                         ],
-                        ['label' => 'Statuses', 'icon' => 'toggle-off', 'url' => ['/statuses/status/index'],
+                        ['label' => Yii::t('app', 'statuses'), 'icon' => 'toggle-off', 'url' => ['/statuses/status/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'status'
                         ],
@@ -262,29 +258,21 @@ $menuItems = [
                 'visible' => RbacUtilities::allowRoles([UserRoles::SUPER_ADMIN]),
                 'items' => [
                         [
-                                'label' => 'Assignment',
+                                'label' => Yii::t('app', 'assignment'),
                                 'icon' => 'users',
                                 'url' => ['/admin/assignment/index'],
                                 'visible' => RbacUtilities::allowRoles([UserRoles::SUPER_ADMIN]),
                                 'active' => Yii::$app->controller->id == 'assignment'
                         ],
                         [
-                                'label' => 'Role',
+                                'label' => Yii::t('app', 'role'),
                                 'icon' => 'user-tag',
                                 'url' => ['/admin/role/index'],
                                 'visible' => RbacUtilities::allowRoles([UserRoles::SUPER_ADMIN]),
                                 'active' => Yii::$app->controller->id == 'role'
                         ],
-
-//                        [
-//                                'label' => 'Permission',
-//                                'icon' => 'lock',
-//                                'url' => ['/admin/permission/index'],
-//                                'visible' => RbacUtilities::allowRoles([UserRoles::SUPER_ADMIN])
-//                        ],
-//
                         [
-                                'label' => 'Route',
+                                'label' => Yii::t('app','route'),
                                 'icon' => 'route',
                                 'url' => ['/admin/route/index'],
                                 'visible' => RbacUtilities::allowRoles([UserRoles::SUPER_ADMIN])

@@ -29,18 +29,17 @@ $csrfToken = Yii::$app->request->csrfToken;
 
 
                 <div class="col-md-6">
-                    <?= $form->field($model, 'status')->dropDownList(StatusList::statusOptionsShort()) ?>
+                    <?= $form->field($model, 'status')->dropDownList(StatusList::statusOptionsShort())->label(Yii::t('app', 'status')) ?>
                 </div>
 
 
                 <div class="col-md-6">
-                    <?= $form->field($model, 'pos')->textInput() ?>
+                    <?= $form->field($model, 'pos')->textInput()->label(Yii::t('app', 'position')) ?>
                 </div>
 
                 <div class="col-md-12">
-                    <?= $form->field($model, 'url')->textInput() ?>
+                    <?= $form->field($model, 'url')->textInput()->label(Yii::t('app', 'url')) ?>
                 </div>
-
 
 
             </div>
@@ -78,15 +77,15 @@ $csrfToken = Yii::$app->request->csrfToken;
                             aria-labelledby="lang-tab-<?= Html::encode($language->code) ?>"
                     >
                         <?= $form->field($model, "translations[{$language->code}][title]")
-                                ->label("Title ({$language->name})")
+                                ->label(Yii::t('app', 'title') . " ({$language->name})")
                                 ->textInput([
                                         'maxlength' => true,
-                                        'placeholder' => "Title in {$language->name}",
+                                        'placeholder' => Yii::t('app', 'title') . " in {$language->name}",
                                 ]) ?>
 
 
                         <?= $form->field($model, "translations[{$language->code}][text]")
-                                ->label("Text ({$language->name})")
+                                ->label(Yii::t('app', 'text') . " ({$language->name})")
                                 ->widget(CkEditor::class, [
                                         'elfinderController' => ['elfinder', 'filter' => 'image', 'lang' => 'en'],
                                         'clientOptions' => [
@@ -105,14 +104,13 @@ $csrfToken = Yii::$app->request->csrfToken;
                                 ]) ?>
 
 
-
                     </div>
                 <?php endforeach; ?>
             </div>
         </div>
         <div class="card-footer">
-            <?= Html::submitButton($model->university_structure === null ? 'Create' : 'Update', ['class' => 'btn btn-primary']) ?>
-            <?= Html::a('Cancel', ['index'], ['class' => 'btn btn-default']) ?>
+            <?= Html::submitButton($model->university_structure === null ? Yii::t('app', 'create') : Yii::t('app', 'update'), ['class' => 'btn btn-primary']) ?>
+            <?= Html::a(Yii::t('app', 'cancel'), ['index'], ['class' => 'btn btn-default']) ?>
         </div>
     </div>
 

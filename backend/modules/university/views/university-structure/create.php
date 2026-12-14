@@ -3,7 +3,7 @@
 /** @var yii\web\View $this */
 /** @var backend\modules\university\models\UniversityStructureForm $model */
 
-$this->title = 'Create University item';
+$this->title = Yii::t('app', 'create');
 $this->params['breadcrumbs'][] = ['label' => 'University items', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>

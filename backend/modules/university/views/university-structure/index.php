@@ -12,13 +12,13 @@ use yii\grid\ActionColumn;
 use yii\grid\GridView;
 use yii\helpers\Html;
 
-$this->title = 'University structure';
+$this->title = 'Համալսարանի կառուցվածքը';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 
 <div class="post-index">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <?= Html::a('Create University structure', ['create'], ['class' => 'btn btn-primary']) ?>
+        <?= Html::a('Ստեղծել համալսարանի կառուցվածք', ['create'], ['class' => 'btn btn-primary']) ?>
     </div>
 
     <div class="card">
@@ -32,10 +32,12 @@ $this->params['breadcrumbs'][] = $this->title;
                             ['class' => 'yii\grid\SerialColumn'],
                             [
                                     'attribute' => 'title',
+                                    'label' => Yii::t('app','title'),
                                     'value' => static fn($model) => TranslationModel::getDisplayTitle($model),
                             ],
                             [
                                     'attribute' => 'status',
+                                    'label' => Yii::t('app','status'),
                                     'filter' => LibraryItem::statusOptions(),
                                     'value' => static fn($model) => StatusList::getStatusLabel($model->status),
                             ],
@@ -43,12 +45,12 @@ $this->params['breadcrumbs'][] = $this->title;
                             'pos',
                             [
                                     'class' => ActionColumn::class,
-                                    'header' => 'Actions',
+                                    'header' => Yii::t('app','actions'),
                                     'template' => '{update} {delete}',
                                     'contentOptions' => ['class' => 'text-nowrap'],
                                     'buttons' => [
-                                            'update' => static fn($url, $model) => Html::a('Edit', ['update', 'id' => $model->id], ['class' => 'btn btn-success btn-sm mr-1']),
-                                            'delete' => static fn($url, $model) => Html::a('Remove', ['delete', 'id' => $model->id], [
+                                            'update' => static fn($url, $model) => Html::a(Yii::t('app','edit'), ['update', 'id' => $model->id], ['class' => 'btn btn-success btn-sm mr-1']),
+                                            'delete' => static fn($url, $model) => Html::a(Yii::t('app','remove'), ['delete', 'id' => $model->id], [
                                                     'class' => 'btn btn-danger btn-sm',
                                                     'data-method' => 'post',
                                                     'data-confirm' => 'Are you sure you want to delete this item?',

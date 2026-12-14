@@ -74,20 +74,11 @@ $mainMenuItems = $this->context->pageData['mainMenuItems'];
                 <?php foreach ($this->context->pageData['mainMenuItems'] as $mainMenuItem): ?>
                     <?php if (isset($mainMenuItem['nodes'])): ?>
 
+
+
                         <?php if (isset($mainMenuItem['is_flat_menu']) && $mainMenuItem['is_flat_menu']): ?>
 
-                            <?php
-                            /*
-                             * Check active menu block
-                             */
-                            $active = null;
 
-                            foreach ($mainMenuItem['nodes'] as $node) {
-                                if ($node['menu']->url == $menuObjUrl) {
-                                    $active = 'active';
-                                }
-                            }
-                            ?>
                             <div class="two-step-panel flat-menu <?= $childCounter == 0 ? 'active' : '' ?>"
                                  data-menu-panel="<?= $mainMenuItem['menu']->id ?>">
                                 <div class="submenu-col">
@@ -112,7 +103,7 @@ $mainMenuItems = $this->context->pageData['mainMenuItems'];
                                         <h4><?= $node['menu']->getTranslation(Yii::$app->globalData->lang)->title ?></h4>
                                         <?php if (isset($node['nodes'])): ?>
                                             <?php foreach ($node['nodes'] as $subNode): ?>
-                                                <a href="/<?= Yii::$app->globalData->lang ?>/<?= $mainMenuItem['menu']->url ?>/<?= $subNode['menu']->url ?>">
+                                                <a href="/<?= Yii::$app->globalData->lang ?>/<?= $mainMenuItem['menu']->url ?>/<?= $subNode['menu']->url ?>" class="<?= $subNode['menu']->url == $menuObjUrl ? 'active' : '' ?>">
                                                     <?= $subNode['menu']->getTranslation(Yii::$app->globalData->lang)->title ?>
                                                 </a>
                                             <?php endforeach; ?>

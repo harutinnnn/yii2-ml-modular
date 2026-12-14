@@ -32,3 +32,16 @@ function initListFilter(inputId, listSelector, textElement) {
     })
 
 }
+
+$(document).ready(function () {
+
+    let activeParentMenu = $('.menu-main-item.active').attr('data-menu-index');
+
+    if (activeParentMenu) {
+        $('.two-step-panel').removeClass('active');
+        $(".two-step-panel[data-menu-panel='" + activeParentMenu + "']").addClass('active');
+    } else {
+        $('.menu-main-item').eq(0).addClass('active');
+        $(".two-step-panel").eq(0).addClass('active');
+    }
+})

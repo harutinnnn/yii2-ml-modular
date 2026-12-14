@@ -37,6 +37,8 @@ class MyController extends Controller
             $this->lang = $lang;
         }
 
+        Yii::$app->language = Yii::$app->globalData->lang == 'am' ? 'hy' : Yii::$app->globalData->lang;
+
         \Yii::$app->globalData->setLang($this->lang);
         \Yii::$app->globalData->init();
 
@@ -227,7 +229,8 @@ class MyController extends Controller
     }
 
 
-    protected function getSubMenuList($menu){
+    protected function getSubMenuList($menu)
+    {
         $sideMenuList = [];
         if (isset($menu->sideMenu) && !empty($menu->sideMenu)) {
             foreach ($menu->sideMenu as $sideMenuObj) {

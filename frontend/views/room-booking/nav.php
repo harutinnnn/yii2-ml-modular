@@ -9,7 +9,6 @@ use common\components\I18n;
     </a>
     <nav>
         <a href="/<?= Yii::$app->globalData->lang ?>/events"><?= I18n::translate('events') ?></a>
-<!--        <a href="room-booking.html">--><?php //= I18n::translate('classrooms') ?><!--</a>-->
         <a href="reports.html"><?= I18n::translate('reports') ?></a>
         <a href="admin-dashboard.html"><?= I18n::translate('management') ?></a>
     </nav>

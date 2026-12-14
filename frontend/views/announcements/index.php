@@ -35,10 +35,9 @@
     </div>
 
 </section>
+
 <section class="rich-photo-section">
     <div class="wrap">
-
-        <!--TODO verjin temaner?-->
         <div class="eyebrow red">Պատմություններ համալսարանից</div>
         <h2 class="display-inner">Վերջին թեմաները՝ լուսանկարներով</h2>
         <div class="story-grid">

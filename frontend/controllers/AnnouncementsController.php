@@ -98,11 +98,15 @@ class AnnouncementsController extends MyController
         Yii::$app->globalData->setPageData('pageTitle', TranslationModel::getTranslation($announcement, Yii::$app->globalData->lang));
         Yii::$app->globalData->setPageData('headerImage', '/images/editorial/campus-entrance.jpg');
 
+
+        $latestNews = News::find()->limit(3)->orderBy(['date' => SORT_DESC])->all();
+
         return $this->render('view',
             [
                 'announcement' => $announcement,
                 'announcementsItemCheckOtherLang' => $announcementsItemCheckOtherLang,
-                'navLangList' => $navLangList
+                'navLangList' => $navLangList,
+                'latestNews' => $latestNews
             ]
         );
     }

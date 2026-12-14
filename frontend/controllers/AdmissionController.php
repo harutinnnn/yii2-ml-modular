@@ -69,7 +69,6 @@ class AdmissionController extends MyController
         if ($admissionForm->load(Yii::$app->request->post()) && $admissionForm->validate()) {
 
             $transaction = Yii::$app->db->beginTransaction();
-            $isError = false;
 
             try {
 

@@ -1,56 +1,1 @@
-<?php
-
-namespace frontend\models;
-
-use yii\base\Model;
-
-/**
- * ContactForm is the model behind the contact form.
- */
-class StudentDataForm extends Model
-{
-    public $id;
-    public $first_name;
-    public $last_name;
-    public $dob;
-    public $passport_details;
-    public $phone;
-    public $email;
-    public $contact_email;
-
-
-    /**
-     * {@inheritdoc}
-     */
-    public function rules()
-    {
-        return [
-            [['first_name', 'last_name','dob', 'passport_details','phone','email','contact_email'], 'required'],
-//            [['passport_details', 'phone', 'email'], 'required'],
-            [['first_name', 'last_name', 'phone', 'passport_details', 'email'], 'string'],
-            [['dob'], 'date', 'format' => 'php:Y-m-d'],
-            ['email', 'email'],
-            ['email', 'unique',
-                'targetClass' => \common\models\User::class,
-                'targetAttribute' => 'email',
-                'message' => 'This email is already registered.',
-                'filter' => function ($query) {
-                    if ($this->id) {
-                        $query->andWhere(['<>', 'id', $this->id]);
-                    }
-                },
-            ],
-            ['contact_email', 'email'],
-            ['contact_email', 'unique',
-                'targetClass' => \common\models\User::class,
-                'targetAttribute' => 'contact_email',
-                'message' => 'This contact email is already registered.',
-                'filter' => function ($query) {
-                    if ($this->id) {
-                        $query->andWhere(['<>', 'id', $this->id]);
-                    }
-                },
-            ],
-        ];
-    }
-}
+<?phpnamespace frontend\models;use common\components\I18n;use yii\base\Model;/** * ContactForm is the model behind the contact form. */class StudentDataForm extends Model{    public $id;    public $first_name;    public $last_name;    public $dob;    public $passport_details;    public $phone;    public $email;    public $contact_email;    /**     * {@inheritdoc}     */    public function rules()    {        return [            [['first_name', 'last_name', 'dob', 'passport_details', 'phone', 'email', 'contact_email'], 'required'],            [['first_name', 'last_name', 'phone', 'passport_details', 'email'], 'string'],            [['dob'], 'date', 'format' => 'php:Y-m-d'],            ['email', 'email'],            ['email', 'unique',                'targetClass' => \common\models\User::class,                'targetAttribute' => 'email',                'message' => 'This email is already registered.',                'filter' => function ($query) {                    if ($this->id) {                        $query->andWhere(['<>', 'id', $this->id]);                    }                },            ],            ['contact_email', 'email'],            ['contact_email', 'unique',                'targetClass' => \common\models\User::class,                'targetAttribute' => 'contact_email',                'message' => 'This contact email is already registered.',                'filter' => function ($query) {                    if ($this->id) {                        $query->andWhere(['<>', 'id', $this->id]);                    }                },            ],        ];    }    public function attributeLabels()    {        return [            'first_name' => I18n::translate('first_name'),            'last_name' => I18n::translate('last_name'),            'dob' => I18n::translate('dob'),            'passport_details' => I18n::translate('passport_details'),            'phone' => I18n::translate('phone'),            'email' => I18n::translate('email'),            'contact_email' => I18n::translate('contact_email'),        ];    }}

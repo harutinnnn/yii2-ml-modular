@@ -4,8 +4,10 @@ namespace backend\modules\faculties\controllers;
 
 use backend\modules\faculties\models\FacultiesForm;
 use backend\modules\faculties\models\FacultiesSearch;
+use backend\modules\user\models\User;
 use common\components\EntityTypes;
 use common\components\StatusList;
+use common\components\UserRoles;
 use common\models\ActionLogs;
 use common\models\EducationLevels;
 use common\models\Faculties;
@@ -74,11 +76,19 @@ class FacultyController extends Controller
 
         $educationLevels  = EducationLevels::find()->where(['as_edu_level' => StatusList::STATUS_PUBLISHED])->all();
 
+
+        $staff = User::find()
+            ->innerJoin('auth_assignment aa', 'aa.user_id = user.id')->where(['aa.item_name' => UserRoles::TEACHER])->orWhere(['aa.item_name' => UserRoles::ADMINISTRATIVE_STAFF])
+            ->joinWith('additional add')->all();
+
         return $this->render('create', [
             'model' => $form,
             'educationLevels' =>ArrayHelper::map($educationLevels, 'id', function ($educationLevel) {
                 return $educationLevel->translations['en']->title;
-            })
+            }),
+            'staff' => ArrayHelper::map($staff, 'id', function ($stafItem) {
+                return $stafItem->additional->first_name ?? '' . ' ' . $stafItem->additional->last_name ?? '';
+            }),
         ]);
     }
 
@@ -105,12 +115,18 @@ class FacultyController extends Controller
 
         $educationLevels  = EducationLevels::find()->where(['as_edu_level' => StatusList::STATUS_PUBLISHED])->all();
 
+        $staff = User::find()
+            ->innerJoin('auth_assignment aa', 'aa.user_id = user.id')->where(['aa.item_name' => UserRoles::TEACHER])->orWhere(['aa.item_name' => UserRoles::ADMINISTRATIVE_STAFF])
+            ->joinWith('additional add')->all();
 
         return $this->render('update', [
             'model' => $form,
             'educationLevels' =>ArrayHelper::map($educationLevels, 'id', function ($educationLevel) {
                 return $educationLevel->translations['en']->title;
-            })
+            }),
+            'staff' => ArrayHelper::map($staff, 'id', function ($stafItem) {
+                return $stafItem->additional->first_name ?? '' . ' ' . $stafItem->additional->last_name ?? '';
+            }),
         ]);
     }
 

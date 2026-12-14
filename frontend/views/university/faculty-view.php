@@ -18,12 +18,16 @@ use common\models\TranslationModel;
                     <?php endif; ?>
                 </div>
             </div>
+            <?php if (is_file(Yii::getAlias('@frontend/web/' . $faculty->statute_file))): ?>
+                <div class="eyebrow red"><?= I18n::translate('statute') ?></div>
+                <a href="<?= $faculty->statute_file ?>" target="_blank">
+                    <?= I18n::translate('read') ?> <span>↗</span>
+                </a>
+            <?php endif; ?>
         </div>
 
-        <?php
-
-        if (isset($sideMenuList) && !empty($sideMenuList)): ?>
-            <aside>
+        <aside>
+            <?php if (isset($sideMenuList) && !empty($sideMenuList)): ?>
                 <div class="meta-label"><?= I18n::translate('quick_links') ?></div>
                 <div class="link-list">
                     <?php foreach ($sideMenuList as $sideMenu): ?>
@@ -34,12 +38,29 @@ use common\models\TranslationModel;
 
                     <?php endforeach; ?>
                 </div>
-            </aside>
-        <?php endif; ?>
+            <?php endif; ?>
+
+            <?php if (isset($dekan) && !empty($dekan)): ?>
+                <br>
+                <div class="meta-label"><?= I18n::translate('dean') ?></div>
+                <a href="/<?= Yii::$app->globalData->lang ?>/about-the-university/head-of-department/profile/<?= $faculty->dekan ?>">
+                    <?= $dekan->additional->first_name . ' ' . $dekan->additional->last_name ?>
+                </a>
+            <?php endif; ?>
+
+            <?php if (isset($sub_dekan) && !empty($sub_dekan)): ?>
+                <br>
+                <br>
+                <div class="meta-label"><?= I18n::translate('deputy_dean') ?></div>
+                <a href="/<?= Yii::$app->globalData->lang ?>/about-the-university/head-of-department/profile/<?= $faculty->sub_dekan ?>">
+                    <?= $sub_dekan->additional->first_name . ' ' . $sub_dekan->additional->last_name ?>
+                </a>
+            <?php endif; ?>
+
+        </aside>
     </div>
 
 </section>
-
 
 
 <section class="inner-section white">

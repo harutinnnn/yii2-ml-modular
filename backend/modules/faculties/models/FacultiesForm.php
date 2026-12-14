@@ -9,6 +9,8 @@ use common\models\Language;
 use Yii;
 use yii\base\Model;
 use yii\helpers\ArrayHelper;
+use yii\helpers\FileHelper;
+use yii\web\UploadedFile;
 
 class FacultiesForm extends Model
 {
@@ -16,8 +18,13 @@ class FacultiesForm extends Model
     public ?Faculties $faculties = null;
     public int $status = Faculties::STATUS_PUBLISHED;
     public int $pos = 1;
+    public int $dekan = 0;
+    public int $sub_dekan = 0;
     public array $translations = [];
     public array $education_levels = [];
+
+    public string $statute_file = '';
+    public $statuteFile = null;
 
     private ?array $_languages = null;
 
@@ -30,6 +37,9 @@ class FacultiesForm extends Model
             $this->id = (int)$this->faculties->id;
             $this->status = (int)$this->faculties->status;
             $this->pos = (int)$this->faculties->pos;
+            $this->dekan = (int)$this->faculties->dekan;
+            $this->sub_dekan = (int)$this->faculties->sub_dekan;
+            $this->statute_file = (string)$this->faculties->statute_file;
             foreach ($this->faculties->translations as $translation) {
                 $this->translations[$translation->lang] = [
                     'title' => $translation->title,
@@ -55,11 +65,12 @@ class FacultiesForm extends Model
     {
         return [
             [['status', 'pos'], 'required'],
-            [['status', 'pos'], 'integer'],
+            [['status', 'pos','dekan','sub_dekan'], 'integer'],
             [['education_levels'], 'each', 'rule' => ['integer']],
             [['status'], 'in', 'range' => array_keys(Faculties::statusOptions())],
             [['translations'], 'safe'],
             [['translations'], 'validateTranslations'],
+            [['statuteFile'], 'file', 'skipOnEmpty' => true, 'extensions' => ['pdf', 'docx', 'doc', 'xls', 'xlsx']],
         ];
     }
 
@@ -68,7 +79,10 @@ class FacultiesForm extends Model
         return [
             'status' => 'Status',
             'pos' => 'Position',
+            'dekan' => 'Dekan',
+            'sub_dekan' => 'Sub Dekan',
             'education_levels' => 'Education levels',
+            'statuteFile' => 'File'
         ];
     }
 
@@ -88,6 +102,11 @@ class FacultiesForm extends Model
 
     public function save(): bool
     {
+
+
+        $this->statuteFile = UploadedFile::getInstance($this, 'statuteFile');
+
+
         if (!$this->validate()) {
             return false;
         }
@@ -95,6 +114,13 @@ class FacultiesForm extends Model
         $faculties = $this->faculties ?? new Faculties();
         $faculties->status = $this->status;
         $faculties->pos = $this->pos;
+        $faculties->dekan = $this->dekan;
+        $faculties->sub_dekan = $this->sub_dekan;
+
+
+        if ($this->statuteFile) {
+            $faculties->statute_file = $this->saveUpload($this->statuteFile);
+        }
 
         $transaction = Yii::$app->db->beginTransaction();
         try {
@@ -165,5 +191,14 @@ class FacultiesForm extends Model
         }
 
         return $this->_languages;
+    }
+
+    protected function saveUpload(UploadedFile $file): string
+    {
+        $basePath = dirname(__DIR__, 4) . '/frontend/web/uploads/faculty/';
+        FileHelper::createDirectory($basePath);
+        $name = Yii::$app->security->generateRandomString(16) . '.' . $file->extension;
+        $file->saveAs($basePath . '/' . $name);
+        return '/uploads/faculty/' . $name;
     }
 }

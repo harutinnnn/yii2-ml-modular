@@ -95,12 +95,18 @@ class UniversityController extends MyController
         $educationalPrograms = ChairEducationProgrammLcp::find()
             ->where(["IN", 'chair_id', $chairIds])->all();
 
+
+        $dekan = User::findOne($faculty->dekan);
+        $sub_dekan = User::findOne($faculty->sub_dekan);
+
         return $this->render('faculty-view',
             [
                 'sideMenuList' => $this->pageData['sideMenuList'],
                 'faculty' => $faculty,
                 "chairs" => $chairs,
-                'educationalPrograms' => $educationalPrograms
+                'educationalPrograms' => $educationalPrograms,
+                'dekan' => $dekan,
+                'sub_dekan' => $sub_dekan,
             ]
         );
     }

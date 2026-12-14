@@ -19,27 +19,22 @@ use common\models\TranslationModel;
                 </div>
             </div>
         </div>
-        <aside>
-            <div class="meta-label"><?= I18n::translate('quick_links') ?></div>
+        <?php
 
-            <div class="link-list">
-                <a href="education.html">
-                    <span>
-                        Կրթական ծրագրեր
-                    </span>
-                </a>
-                <a href="structure.html">
-                    <span>
-                        Ֆակուլտետներ և ամբիոններ
-                    </span>
-                </a>
-                <a href="contact.html">
-                    <span>
-                        Գրել համալսարանին
-                    </span>
-                </a>
-            </div>
-        </aside>
+        if (isset($sideMenuList) && !empty($sideMenuList)): ?>
+            <aside>
+                <div class="meta-label"><?= I18n::translate('quick_links') ?></div>
+                <div class="link-list">
+                    <?php foreach ($sideMenuList as $sideMenu): ?>
+
+                        <a href="<?= $sideMenu['url'] ?>">
+                            <span><?= $sideMenu['title'] ?></span>
+                        </a>
+
+                    <?php endforeach; ?>
+                </div>
+            </aside>
+        <?php endif; ?>
     </div>
 </section>
 

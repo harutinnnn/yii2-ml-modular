@@ -12,6 +12,10 @@ use yii\db\ActiveRecord;
  * @property int $created_at
  * @property int $updated_at
  *
+ * @property int $dekan
+ * @property int $sub_dekan
+ * @property string|null $statute_file
+ *
  * @property FacultiesMl[] $translations
  */
 class Faculties extends ActiveRecord
@@ -34,9 +38,12 @@ class Faculties extends ActiveRecord
     public function rules(): array
     {
         return [
-            [['status','pos'], 'required'],
-            [['status','pos'], 'integer'],
+            [['status', 'pos'], 'required'],
+            [['status', 'pos', 'dekan', 'sub_dekan'], 'integer'],
+            [['sub_dekan','dekan'], 'default', 'value' => 0],
             [['status'], 'in', 'range' => array_keys(self::statusOptions())],
+            [['statute_file'], 'string', 'max' => 255],
+            [['statute_file'], 'default', 'value' => null],
         ];
     }
 
@@ -48,6 +55,9 @@ class Faculties extends ActiveRecord
             'pos' => 'Position',
             'created_at' => 'Created At',
             'updated_at' => 'Updated At',
+            'dekan' => 'Dekan',
+            'sub_dekan' => 'Sub Dekan',
+            'statute_file' => 'Statute File',
         ];
     }
 

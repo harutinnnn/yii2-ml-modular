@@ -80,7 +80,7 @@ class ChairController extends Controller
         $educationalPrograms = EducationalPrograms::find()->all();
 
         $staff = User::find()
-            ->innerJoin('auth_assignment aa', 'aa.user_id = user.id')->where(['aa.item_name' => UserRoles::TEACHER])
+            ->innerJoin('auth_assignment aa', 'aa.user_id = user.id')->where(['aa.item_name' => UserRoles::TEACHER])->orWhere(['aa.item_name' => UserRoles::ADMINISTRATIVE_STAFF])
             ->joinWith('additional add')->all();
 
         return $this->render('create', [

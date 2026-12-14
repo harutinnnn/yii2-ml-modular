@@ -5,10 +5,11 @@ use common\components\UserRoles;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
+
 $email = Yii::$app->user->isGuest ? 'Guest' : Yii::$app->user->identity->email;
 $menuItems = [
 
-        ['label' => 'Dashboard', 'icon' => 'tachometer-alt', 'url' => ['/site/index'],
+        ['label' => Yii::t('app', 'dashboard'), 'icon' => 'tachometer-alt', 'url' => ['/site/index'],
                 'visible' => RbacUtilities::allowRoles(['admin', 'teacher'])
         ],
         [
@@ -189,7 +190,7 @@ $menuItems = [
         ],
 
         ['label' => 'Conversations/Groups', 'icon' => 'comments', 'url' => ['/conversations/index'],
-                'visible' => RbacUtilities::allowRoles([UserRoles::ADMIN,UserRoles::TEACHER]), 'active' => Yii::$app->controller->id == 'conversations'
+                'visible' => RbacUtilities::allowRoles([UserRoles::ADMIN, UserRoles::TEACHER]), 'active' => Yii::$app->controller->id == 'conversations'
         ],
 
         [

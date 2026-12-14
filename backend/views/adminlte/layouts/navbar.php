@@ -11,10 +11,10 @@ $email = Yii::$app->user->isGuest ? 'Guest' : Yii::$app->user->identity->email;
             <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
         </li>
         <li class="nav-item d-none d-sm-inline-block">
-            <a href="<?= Url::to(['/site/index']) ?>" class="nav-link">Dashboard</a>
+            <a href="<?= Url::to(['/site/index']) ?>" class="nav-link"><?= Yii::t('app', 'dashboard') ?></a>
         </li>
         <li class="nav-item d-none d-sm-inline-block">
-            <a href="<?= Yii::$app->urlManagerFrontend->createUrl(['/']) ?>" class="nav-link" target="_blank" rel="noopener">View Site</a>
+            <a href="<?= Yii::$app->urlManagerFrontend->createUrl(['/']) ?>" class="nav-link" target="_blank" rel="noopener"><?= Yii::t('app', 'view_site') ?></a>
         </li>
     </ul>
 

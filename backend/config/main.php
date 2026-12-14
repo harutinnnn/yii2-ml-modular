@@ -9,6 +9,9 @@ $params = array_merge(
 
 return [
     'id' => 'app-backend',
+    'language' => 'hy',
+    'sourceLanguage' => 'en-US',
+
     'basePath' => dirname(__DIR__),
     'controllerNamespace' => 'backend\controllers',
     'bootstrap' => ['log'],
@@ -119,6 +122,14 @@ return [
         ],
     ],
     'components' => [
+        'i18n' => [
+            'translations' => [
+                'app*' => [
+                    'class' => \yii\i18n\PhpMessageSource::class,
+                    'basePath' => '@backend/messages',
+                ],
+            ],
+        ],
         'frontendUrlManager' => [
             'class' => 'yii\web\UrlManager',
             'baseUrl' => '',

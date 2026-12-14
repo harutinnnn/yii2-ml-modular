@@ -5,6 +5,7 @@
 /** @var backend\modules\faculties\models\FacultiesForm $model */
 
 use common\models\Faculties;
+use common\models\TranslationModel;
 use common\widgets\ckeditor\CkEditor;
 use kartik\select2\Select2;
 use yii\bootstrap4\ActiveForm;
@@ -41,6 +42,51 @@ $languages = $model->getLanguages();
                     ]);
                     ?>
 
+                </div>
+
+                <div class="col-md-6">
+                    <?php
+                    echo $form->field($model, 'dekan')->widget(Select2::class, [
+                            'data' => $staff ?? [],
+                            'options' => [
+                                    'placeholder' => 'Select Head of department',
+                                    'multiple' => false,
+                                    'enctype' => 'multipart/form-data'
+                            ],
+
+                            'pluginOptions' => [
+                                    'allowClear' => true,
+                            ],
+                    ]);
+                    ?>
+                </div>
+                <div class="col-md-6">
+                    <?php
+                    echo $form->field($model, 'sub_dekan')->widget(Select2::class, [
+
+                            'data' => $staff ?? [],
+                            'options' => [
+                                    'placeholder' => 'Select Head of department',
+                                    'multiple' => false,
+                            ],
+
+                            'pluginOptions' => [
+                                    'allowClear' => true,
+                            ],
+                    ]);
+                    ?>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12" id="file-box">
+                    <?= $form->field($model, 'statuteFile')->fileInput() ?>
+                    <?php if (strlen(trim($model->statute_file))): ?>
+                        <p class="mb-0">
+                            <a href="<?= $model->statute_file ?>" target="_blank">
+                                <?= TranslationModel::getTranslation($model, 'en') ?>
+                            </a>
+                        </p>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>

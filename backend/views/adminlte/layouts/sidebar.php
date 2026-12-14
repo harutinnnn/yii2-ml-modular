@@ -13,23 +13,23 @@ $menuItems = [
                 'visible' => RbacUtilities::allowRoles(['admin', 'teacher'])
         ],
         [
-                'label' => 'University',
+                'label' => Yii::t('app', 'university'),
                 'icon' => 'university',
                 'visible' => RbacUtilities::allowRoles(['admin']),
                 'items' => [
-                        ['label' => 'Structure', 'icon' => 'th', 'url' => ['/university/university-structure/index'],
+                        ['label' => Yii::t('app', 'structure'), 'icon' => 'th', 'url' => ['/university/university-structure/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'university-structure'
                         ],
-                        ['label' => 'Centers and laboratories', 'icon' => 'flask', 'url' => ['/university/centers-and-laboratories/index'],
+                        ['label' => Yii::t('app', 'centers_and_laboratories'), 'icon' => 'flask', 'url' => ['/university/centers-and-laboratories/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'centers-and-laboratories'
                         ],
-                        ['label' => 'Documents', 'icon' => 'file-alt', 'url' => ['/university/statute/index'],
+                        ['label' => Yii::t('app', 'documents'), 'icon' => 'file-alt', 'url' => ['/university/statute/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'statute'
                         ],
-                        ['label' => 'Subdivisions', 'icon' => 'building', 'url' => ['/university/subdivisions/index'],
+                        ['label' => Yii::t('app', 'subdivisions'), 'icon' => 'building', 'url' => ['/university/subdivisions/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'subdivisions'
                         ],
@@ -38,27 +38,23 @@ $menuItems = [
         ],
 
         [
-                'label' => 'Users',
+                'label' => Yii::t('app', 'users'),
                 'icon' => 'users',
                 'visible' => RbacUtilities::allowRoles(['admin']),
                 'items' => [
-                        ['label' => 'Applicant', 'icon' => 'users', 'url' => ['/user/applicant/index'],
+                        ['label' => Yii::t('app', 'applicant'), 'icon' => 'users', 'url' => ['/user/applicant/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'applicant'
                         ],
-                        ['label' => 'Students', 'icon' => 'users', 'url' => ['/user/student/index'],
+                        ['label' => Yii::t('app', 'students'), 'icon' => 'users', 'url' => ['/user/student/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'student'
                         ],
-                        ['label' => 'Staff', 'icon' => 'chalkboard-teacher', 'url' => ['/user/teacher/index'],
+                        ['label' => Yii::t('app','staff'), 'icon' => 'chalkboard-teacher', 'url' => ['/user/teacher/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'teacher'
                         ],
-//                        ['label' => 'Teachers', 'icon' => 'chalkboard-teacher', 'url' => ['/user/teacher/index'],
-//                                'visible' => RbacUtilities::allowRoles(['admin']),
-//                                'active' => Yii::$app->controller->id == 'teacher'
-//                        ],
-                        ['label' => 'Admins', 'icon' => 'users-cog', 'url' => ['/user/admin/index'],
+                        ['label' => Yii::t('app','admins'), 'icon' => 'users-cog', 'url' => ['/user/admin/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'admin'
                         ],

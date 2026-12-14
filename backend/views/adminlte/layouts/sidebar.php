@@ -62,7 +62,7 @@ $menuItems = [
         ],
 
         [
-                'label' => 'Menus/Contents',
+                'label' => Yii::t('app','menus_contents'),
                 'icon' => 'list',
                 'visible' => RbacUtilities::allowRoles(['admin']),
 

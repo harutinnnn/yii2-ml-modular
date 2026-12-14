@@ -352,3 +352,7 @@ ul.pagination li.next {
 .artivle-view img{
     max-width:100%
 }
+
+.submenu-col a.active {
+    color: #e6b8bd;
+}

@@ -150,10 +150,9 @@ class StudentController extends MyController
             ],
         );
     }
-
-
     public function actionCommunications()
     {
+
 
         if (Yii::$app->user->isGuest) {
             return $this->redirect(['/site/login']);
@@ -196,7 +195,6 @@ class StudentController extends MyController
             ]
         );
     }
-
     public function actionNotifications()
     {
         $this->layout = 'student';
@@ -204,8 +202,4 @@ class StudentController extends MyController
             []
         );
     }
-
-
-
-
 }

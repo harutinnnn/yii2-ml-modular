@@ -5,6 +5,22 @@ use yii\helpers\Html;
 
 $parentCounter = 0;
 $childCounter = 0;
+
+$menuObj = $this->context->pageData['menuObj'] ?? null;
+$menuObjUrl = $menuObj->url ?? '';
+
+$parentMenuObj = $this->context->pageData['parentMenuObj'] ?? null;
+$parentMenuObjUrl = $parentMenuObj->url ?? '';
+
+$preParentMenuObj = $this->context->pageData['preParentMenuObj'] ?? null;
+$preParentMenuObjUrl = $preParentMenuObj->url ?? '';
+
+$mainMenuItems = $this->context->pageData['mainMenuItems'];
+//dd($mainMenuItems);
+//dump($menuObj->url);
+//dump($parentMenuObj->url);
+//dd($preParentMenuObj->url);
+
 ?>
 <div aria-hidden="true" class="menu-panel">
     <button aria-label="Փակել մենյուն" class="menu-close" data-menu-close="">×</button>
@@ -14,7 +30,9 @@ $childCounter = 0;
             <div class="two-step-kicker">Բաժիններ</div>
             <?php if (isset($this->context->pageData['mainMenuItems']) && !empty($this->context->pageData['mainMenuItems'])): ?>
                 <?php foreach ($this->context->pageData['mainMenuItems'] as $mainMenuItem): ?>
-                    <button class="menu-main-item <?= $parentCounter == 0 ? 'active' : '' ?>"
+                    <?php ?>
+                    <!--                    <button class="menu-main-item --><?php //= $parentCounter == 0 || $preParentMenuObjUrl == $mainMenuItem['menu']->url ? 'active' : '' ?><!--"-->
+                    <button class="menu-main-item <?= $preParentMenuObjUrl == $mainMenuItem['menu']->url || $parentMenuObjUrl == $mainMenuItem['menu']->url ? 'active' : '' ?>"
                             data-menu-index="<?= $mainMenuItem['menu']->id ?>"
                             type="button">
                         <span><?= $mainMenuItem['menu']->getTranslation(Yii::$app->globalData->lang)->title ?></span><b>→</b>
@@ -58,13 +76,25 @@ $childCounter = 0;
 
                         <?php if (isset($mainMenuItem['is_flat_menu']) && $mainMenuItem['is_flat_menu']): ?>
 
+                            <?php
+                            /*
+                             * Check active menu block
+                             */
+                            $active = null;
+
+                            foreach ($mainMenuItem['nodes'] as $node) {
+                                if ($node['menu']->url == $menuObjUrl) {
+                                    $active = 'active';
+                                }
+                            }
+                            ?>
                             <div class="two-step-panel flat-menu <?= $childCounter == 0 ? 'active' : '' ?>"
                                  data-menu-panel="<?= $mainMenuItem['menu']->id ?>">
                                 <div class="submenu-col">
                                     <?php foreach ($mainMenuItem['nodes'] as $node): ?>
 
-
-                                        <a href="/<?= Yii::$app->globalData->lang ?>/<?= $node['menu']->url ?>">
+                                        <a href="/<?= Yii::$app->globalData->lang ?>/<?= $node['menu']->url ?>"
+                                           class="<?= $node['menu']->url == $menuObjUrl ? 'active' : '' ?>">
                                             <?= $node['menu']->getTranslation(Yii::$app->globalData->lang)->title ?>
                                         </a>
 

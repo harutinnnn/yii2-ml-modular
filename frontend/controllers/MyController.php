@@ -162,6 +162,7 @@ class MyController extends Controller
             $currentUrl .= '?contact=' . Yii::$app->request->get('contact') . '#' . Yii::$app->request->get('contact');
         }
 
+
         $menuObj = Menu::find()->where(['url' => $currentUrl])->one();
 
         $content = null;

@@ -46,15 +46,12 @@ class ConversationController extends MyController
 
             if (!empty($checkConversation)) {
 
-
                 $conversationForm->files = UploadedFile::getInstances(
                     $conversationForm,
                     'files'
                 );
 
-
                 if ($conversationForm->validate()) {
-
 
                     $uploadedFiles = [];
 
@@ -62,13 +59,11 @@ class ConversationController extends MyController
                         $fileName = Yii::$app->security->generateRandomString(32)
                             . '.' . strtolower($file->extension);
 
-
                         $datePath = date('Y_m_d');
                         $path = Yii::getAlias('@frontend/web/uploads/messages/' . $datePath . '/');
                         if (!is_dir($path)) {
                             mkdir($path, 0777, true);
                         }
-
 
                         if ($file->saveAs($path . $fileName)) {
 
@@ -83,8 +78,6 @@ class ConversationController extends MyController
                     if ($message = $conversationForm->save($uploadedFiles)) {
 
                         $obj->messageObj = $message;
-
-
                     } else {
 
                         $obj->success = false;

@@ -4,8 +4,13 @@
 
 /** @var string $content */
 
+use common\models\TranslationModel;
 use frontend\assets\AppAsset;
 use yii\bootstrap5\Html;
+
+$menuObj = $this->context->pageData['menuObj'] ?? null;
+$this->title = TranslationModel::getTranslation($menuObj,Yii::$app->globalData->lang);
+
 
 AppAsset::register($this);
 ?>

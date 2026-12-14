@@ -4,6 +4,7 @@ namespace frontend\controllers;
 
 use common\helpers\I18n;
 use common\models\Announcements;
+use common\models\Menu;
 use common\models\News;
 use common\models\NewsCategories;
 use common\models\NewsMl;
@@ -143,7 +144,8 @@ class NewsController extends MyController
                 'newsItem' => $newsItem,
                 'newsItemCheckOtherLang' => $newsItemCheckOtherLang,
                 'navLangList' => $navLangList,
-                'otherNews' => $otherNews
+                'otherNews' => $otherNews,
+                'sideMenuList' => $this->getSubMenuList(Menu::find()->where(['url' => 'news'])->one()),
             ]
         );
     }

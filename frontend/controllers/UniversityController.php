@@ -11,6 +11,7 @@ use common\models\ChairEducationProgrammLcp;
 use common\models\Chairs;
 use common\models\EducationLevels;
 use common\models\Faculties;
+use common\models\Menu;
 use common\models\PageBlockItem;
 use common\models\Statute;
 use common\models\TranslationModel;
@@ -63,7 +64,8 @@ class UniversityController extends MyController
             [
                 'faculties' => $faculties,
                 'educationLevels' => $educationLevels,
-                'educationLevelId' => $educationLevelId
+                'educationLevelId' => $educationLevelId,
+                'sideMenuList' => $this->pageData['sideMenuList'],
             ]
         );
     }
@@ -143,7 +145,7 @@ class UniversityController extends MyController
 
         return $this->render('chair',
             [
-                'sideMenuList' => $this->pageData['sideMenuList'],
+                'sideMenuList' => $this->getSubMenuList(Menu::find()->where(['url' => 'chairs'])->one()),
                 "chair" => $chair,
                 "staff" => $chair->chairStaff,
                 'educationalPrograms' => $educationalPrograms

@@ -56,9 +56,20 @@ $languages = ArrayHelper::map(Language::find()->all(), 'code', 'name');
         </article>
 
         <aside>
-            <div class="meta-label">Կիսվել / թեմաներ</div>
-            <div class="link-list"><a href="international.html">Միջազգային համագործակցություն</a><a
-                        href="education.html">Կրթություն</a><a href="news.html">Բոլոր նորությունները</a></div>
+            <?php if (isset($sideMenuList) && !empty($sideMenuList)): ?>
+                <div class="meta-label"><?= I18n::translate('quick_links') ?></div>
+                <div class="link-list">
+                    <?php foreach ($sideMenuList as $sideMenu): ?>
+
+                        <a href="<?= $sideMenu['url'] ?>">
+                            <span><?= $sideMenu['title'] ?></span>
+                        </a>
+
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+
+
         </aside>
     </div>
 </section>
@@ -78,7 +89,7 @@ $languages = ArrayHelper::map(Language::find()->all(), 'code', 'name');
                         </div>
                         <div class="story-copy">
                             <small class="meta-label">
-                                <?= TranslationModel::getTranslation($newsItem->category,Yii::$app->globalData->lang) ?>
+                                <?= TranslationModel::getTranslation($newsItem->category, Yii::$app->globalData->lang) ?>
                                 Ուսանողներ
                             </small>
                             <h3>

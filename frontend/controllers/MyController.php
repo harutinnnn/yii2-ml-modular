@@ -206,6 +206,7 @@ class MyController extends Controller
 
                 $url .= $sideMenu->url;
 
+
                 $sideMenuList[] = [
                     'title' => $sideMenu?->getTranslation(Yii::$app->globalData->lang)->title,
                     'url' => $url,
@@ -223,6 +224,45 @@ class MyController extends Controller
         $this->pageData['content'] = $content;
 
 
+    }
+
+
+    protected function getSubMenuList($menu){
+        $sideMenuList = [];
+        if (isset($menu->sideMenu) && !empty($menu->sideMenu)) {
+            foreach ($menu->sideMenu as $sideMenuObj) {
+
+                $sideMenu = $sideMenuObj?->sideMenu;
+                $parentSideMenu = null;
+                $preParentSideMenu = null;
+
+                if (isset($sideMenu->parent_id) && $sideMenu->parent_id) {
+
+                    $parentSideMenu = $sideMenu->parent;
+                    if (isset($parentSideMenu->parent_id) && $parentSideMenu->parent_id) {
+                        $preParentSideMenu = $parentSideMenu->parent;
+                    }
+
+                }
+
+                $url = '/' . Yii::$app->globalData->lang . '/';
+
+                if (isset($preParentSideMenu->url) && strlen(trim($preParentSideMenu->url))) {
+                    $url .= $preParentSideMenu->url . '/';
+                } else if (isset($parentSideMenu->url) && strlen(trim($parentSideMenu->url))) {
+                    $url .= $parentSideMenu->url . '/';
+                }
+
+                $url .= $sideMenu->url;
+
+
+                $sideMenuList[] = [
+                    'title' => $sideMenu?->getTranslation(Yii::$app->globalData->lang)->title,
+                    'url' => $url,
+                ];
+            }
+        }
+        return $sideMenuList;
     }
 
 }

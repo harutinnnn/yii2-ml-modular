@@ -3,8 +3,8 @@
 /** @var yii\web\View $this */
 /** @var backend\modules\content\models\ContentForm $model */
 
-$this->title = 'Update Content #' . $model->content?->id;
-$this->params['breadcrumbs'][] = ['label' => 'Content', 'url' => ['index']];
+$this->title = \Yii::t('app', 'Update Content #') . $model->content?->id;
+$this->params['breadcrumbs'][] = ['label' => \Yii::t('app', 'Content'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 

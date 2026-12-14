@@ -7,7 +7,7 @@ use yii\helpers\Html;
 ?>
 <div class="card">
     <div class="card-body login-card-body">
-        <p class="login-box-msg">Sign in to start your session</p>
+        <p class="login-box-msg"><?= \Yii::t('app', 'Sign in to start your session') ?></p>
 
         <?php $form = ActiveForm::begin(['id' => 'login-form']) ?>
 
@@ -34,7 +34,7 @@ use yii\helpers\Html;
                 ]) ?>
             </div>
             <div class="col-4">
-                <?= Html::submitButton('Sign In', ['class' => 'btn btn-primary btn-block']) ?>
+                <?= Html::submitButton(\Yii::t('app', 'Sign In'), ['class' => 'btn btn-primary btn-block']) ?>
             </div>
         </div>
 

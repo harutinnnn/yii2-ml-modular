@@ -50,12 +50,12 @@ class Messages extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'conversation_id' => 'Conversation ID',
-            'sender_id' => 'Sender ID',
-            'message' => 'Message',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => \Yii::t('app', 'ID'),
+            'conversation_id' => \Yii::t('app', 'Conversation ID'),
+            'sender_id' => \Yii::t('app', 'Sender ID'),
+            'message' => \Yii::t('app', 'Message'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
         ];
     }
 

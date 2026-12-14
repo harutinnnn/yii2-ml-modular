@@ -50,22 +50,22 @@ class Faculties extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'status' => 'Status',
-            'pos' => 'Position',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
-            'dekan' => 'Dekan',
-            'sub_dekan' => 'Sub Dekan',
-            'statute_file' => 'Statute File',
+            'id' => \Yii::t('app', 'ID'),
+            'status' => \Yii::t('app', 'Status'),
+            'pos' => \Yii::t('app', 'Position'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
+            'dekan' => \Yii::t('app', 'Dekan'),
+            'sub_dekan' => \Yii::t('app', 'Sub Dekan'),
+            'statute_file' => \Yii::t('app', 'Statute File'),
         ];
     }
 
     public static function statusOptions(): array
     {
         return [
-            self::STATUS_PENDING => 'Pending',
-            self::STATUS_PUBLISHED => 'Published',
+            self::STATUS_PENDING => \Yii::t('app', 'Pending'),
+            self::STATUS_PUBLISHED => \Yii::t('app', 'Published'),
         ];
     }
 
@@ -102,12 +102,12 @@ class Faculties extends ActiveRecord
             }
         }
 
-        return 'Untitled';
+        return \Yii::t('app', 'Untitled');
     }
 
     public function getStatusLabel(): string
     {
-        return self::statusOptions()[$this->status] ?? 'Unknown';
+        return self::statusOptions()[$this->status] ?? \Yii::t('app', 'Unknown');
     }
 
     public static function getFalcultiesKeyVal()

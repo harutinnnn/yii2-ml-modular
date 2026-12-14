@@ -92,16 +92,17 @@ class EducationalProgramsForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'status' => 'Status',
-            'duration_by_year' => 'Duration by year',
-            'education_level' => 'Education level',
-            'is_remote' => 'Is remote',
-            'continuing_education' => 'Continuing',
-            'langs' => 'Languages',
-            'doc_about_program' => 'Document about program',
-            'doc_educational_program_guide' => 'Document educational program guide',
-            'doc_subject_list' => 'Document subject list',
-            'doc_subject_list_remote' => 'Document subject list remote',
+            'status' => \Yii::t('app', 'Status'),
+            'duration_by_year' => \Yii::t('app', 'Duration by year'),
+            'education_level' => \Yii::t('app', 'Education level'),
+            'is_remote' => \Yii::t('app', 'Is remote'),
+            'continuing_education' => \Yii::t('app', 'Continuing'),
+            'langs' => \Yii::t('app', 'Languages'),
+            'doc_about_program' => \Yii::t('app', 'Document about program'),
+            'doc_educational_program_guide' => \Yii::t('app', 'Document educational program guide'),
+            'doc_subject_list' => \Yii::t('app', 'Document subject list'),
+            'doc_subject_list_remote' => \Yii::t('app', 'Document subject list remote'),
+            'id' => \Yii::t('app', 'ID'),
         ];
     }
 
@@ -113,11 +114,11 @@ class EducationalProgramsForm extends Model
             $desc = trim((string)($data['desc'] ?? ''));
 
             if ($title === '') {
-                $this->addError("translations[{$language->code}][title]", "Title is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][title]", \Yii::t('app', 'Title is required for {value1}.', ['value1' => $language->name]));
             }
 
             if ($desc === '') {
-                $this->addError("translations[{$language->code}][desc]", "Description is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][desc]", \Yii::t('app', 'Description is required for {value1}.', ['value1' => $language->name]));
             }
 
             $image = $data['imgFile'] ?? null;
@@ -291,7 +292,7 @@ class EducationalProgramsForm extends Model
         $name = Yii::$app->security->generateRandomString(16) . '.' . $file->extension;
 
         if (!$file->saveAs($basePath . '/' . $name)) {
-            throw new \RuntimeException('Unable to save the uploaded image.');
+            throw new \RuntimeException(\Yii::t('app', 'Unable to save the uploaded image.'));
         }
 
         return '/uploads/educational-programs/' . $name;
@@ -304,7 +305,7 @@ class EducationalProgramsForm extends Model
         $name = Yii::$app->security->generateRandomString(16) . '.pdf';
 
         if (!$file->saveAs($basePath . '/' . $name)) {
-            throw new \RuntimeException('Unable to save the uploaded PDF.');
+            throw new \RuntimeException(\Yii::t('app', 'Unable to save the uploaded PDF.'));
         }
 
         return '/uploads/educational-programs/' . $name;

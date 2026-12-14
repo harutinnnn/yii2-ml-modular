@@ -41,12 +41,12 @@ class ActionLogs extends \yii\db\ActiveRecord
     public static function getActions(): array
     {
         return [
-            self::ACTION_CREATE => self::ACTION_CREATE,
-            self::ACTION_UPDATE => self::ACTION_UPDATE,
-            self::ACTION_DELETE => self::ACTION_DELETE,
-            self::ACTION_LOGIN => self::ACTION_LOGIN,
-            self::ACTION_LOGOUT => self::ACTION_LOGOUT,
-            self::ACTION_STATUS_CHANGE => self::ACTION_STATUS_CHANGE,
+            self::ACTION_CREATE => Yii::t('app', 'Create'),
+            self::ACTION_UPDATE => Yii::t('app', 'Update'),
+            self::ACTION_DELETE => Yii::t('app', 'Delete'),
+            self::ACTION_LOGIN => Yii::t('app', 'Login'),
+            self::ACTION_LOGOUT => Yii::t('app', 'Logout'),
+            self::ACTION_STATUS_CHANGE => Yii::t('app', 'Status change'),
         ];
     }
 
@@ -83,20 +83,20 @@ class ActionLogs extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'user_id' => 'User ID',
-            'action' => 'Action',
-            'entity_type' => 'Entity Type',
-            'user_type' => 'User Type',
-            'entity_id' => 'Entity ID',
-            'description' => 'Description',
-            'old_values' => 'Old Values',
-            'new_values' => 'New Values',
-            'ip_address' => 'Ip Address',
-            'user_agent' => 'User Agent',
-            'request_method' => 'Request Method',
-            'request_url' => 'Request Url',
-            'created_at' => 'Created At',
+            'id' => \Yii::t('app', 'ID'),
+            'user_id' => \Yii::t('app', 'User ID'),
+            'action' => \Yii::t('app', 'Action'),
+            'entity_type' => \Yii::t('app', 'Entity Type'),
+            'user_type' => \Yii::t('app', 'User Type'),
+            'entity_id' => \Yii::t('app', 'Entity ID'),
+            'description' => \Yii::t('app', 'Description'),
+            'old_values' => \Yii::t('app', 'Old Values'),
+            'new_values' => \Yii::t('app', 'New Values'),
+            'ip_address' => \Yii::t('app', 'Ip Address'),
+            'user_agent' => \Yii::t('app', 'User Agent'),
+            'request_method' => \Yii::t('app', 'Request Method'),
+            'request_url' => \Yii::t('app', 'Request Url'),
+            'created_at' => \Yii::t('app', 'Created At'),
         ];
     }
 

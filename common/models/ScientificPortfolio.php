@@ -2,7 +2,6 @@
 
 namespace common\models;
 
-use common\components\I18n;
 use Yii;
 
 /**
@@ -61,14 +60,14 @@ class ScientificPortfolio extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'user_id' => 'User ID',
-            'job_title' => 'Job Title',
-            'type' => 'Type',
-            'content_type' => 'Content Type',
-            'file_or_url' => 'File Or Url',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => \Yii::t('app', 'ID'),
+            'user_id' => \Yii::t('app', 'User ID'),
+            'job_title' => \Yii::t('app', 'Job Title'),
+            'type' => \Yii::t('app', 'Type'),
+            'content_type' => \Yii::t('app', 'Content Type'),
+            'file_or_url' => \Yii::t('app', 'File Or Url'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
         ];
     }
 
@@ -79,8 +78,8 @@ class ScientificPortfolio extends \yii\db\ActiveRecord
     public static function optsContentType()
     {
         return [
-            self::CONTENT_TYPE_URL => I18n::translate(self::CONTENT_TYPE_URL),
-            self::CONTENT_TYPE_FILE => I18n::translate(self::CONTENT_TYPE_FILE),
+            self::CONTENT_TYPE_URL => \Yii::t('app', 'URL'),
+            self::CONTENT_TYPE_FILE => \Yii::t('app', 'File'),
         ];
     }
 
@@ -102,9 +101,9 @@ class ScientificPortfolio extends \yii\db\ActiveRecord
     public static function optsType()
     {
         return [
-            self::TYPE_ARTICLE => I18n::translate(self::TYPE_ARTICLE),
-            self::TYPE_REPORT => I18n::translate(self::TYPE_REPORT),
-            self::TYPE_RESEARCH => I18n::translate(self::TYPE_RESEARCH),
+            self::TYPE_ARTICLE => \Yii::t('app', 'Article'),
+            self::TYPE_REPORT => \Yii::t('app', 'Report'),
+            self::TYPE_RESEARCH => \Yii::t('app', 'Research'),
         ];
     }
 

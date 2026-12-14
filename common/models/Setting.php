@@ -24,10 +24,10 @@ class Setting extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'key' => 'Key',
-            'value' => 'Value',
-            'title' => 'Title',
+            'id' => \Yii::t('app', 'ID'),
+            'key' => \Yii::t('app', 'Key'),
+            'value' => \Yii::t('app', 'Value'),
+            'title' => \Yii::t('app', 'Title'),
         ];
     }
 

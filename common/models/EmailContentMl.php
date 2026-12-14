@@ -36,11 +36,11 @@ class EmailContentMl extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'email_content_id' => 'Email Content',
-            'lang' => 'Language',
-            'title' => 'Title',
-            'text' => 'Text',
+            'id' => \Yii::t('app', 'ID'),
+            'email_content_id' => \Yii::t('app', 'Email Content'),
+            'lang' => \Yii::t('app', 'Language'),
+            'title' => \Yii::t('app', 'Title'),
+            'text' => \Yii::t('app', 'Text'),
         ];
     }
 

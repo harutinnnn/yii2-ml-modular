@@ -17,13 +17,13 @@ class EntityTypes
     {
 
         return [
-            self::APPLICANT => self::APPLICANT,
-            self::STUDENT => self::STUDENT,
-            self::TEACHER => self::TEACHER,
-            self::USER => self::USER,
-            self::ADMIN => self::ADMIN,
-            self::JOURNAL => self::JOURNAL,
-            self::NEWS => self::NEWS,
+            self::APPLICANT => \Yii::t('app', 'Applicants'),
+            self::STUDENT => \Yii::t('app', 'Students'),
+            self::TEACHER => \Yii::t('app', 'Teachers'),
+            self::USER => \Yii::t('app', 'User'),
+            self::ADMIN => \Yii::t('app', 'Admins'),
+            self::JOURNAL => \Yii::t('app', 'Journal'),
+            self::NEWS => \Yii::t('app', 'News'),
         ];
     }
 }

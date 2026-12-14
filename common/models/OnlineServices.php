@@ -47,12 +47,12 @@ class OnlineServices extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'status' => 'Status',
-            'pos' => 'Pos',
-            'url' => 'Url',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => \Yii::t('app', 'ID'),
+            'status' => \Yii::t('app', 'Status'),
+            'pos' => \Yii::t('app', 'Pos'),
+            'url' => \Yii::t('app', 'Url'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
         ];
     }
 

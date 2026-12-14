@@ -50,12 +50,12 @@ class LibraryModule extends TranslationModel
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'status' => 'Status',
-            'pos' => 'Pos',
-            'slug' => 'Slug',
-            'created_at' => 'Created At',
-            'img' => 'Image',
+            'id' => \Yii::t('app', 'ID'),
+            'status' => \Yii::t('app', 'Status'),
+            'pos' => \Yii::t('app', 'Pos'),
+            'slug' => \Yii::t('app', 'Slug'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'img' => \Yii::t('app', 'Image'),
         ];
     }
 
@@ -68,8 +68,8 @@ class LibraryModule extends TranslationModel
     public static function statusOptions(): array
     {
         return [
-            StatusList::STATUS_PENDING => 'Pending',
-            StatusList::STATUS_ACTIVE => 'Published'
+            StatusList::STATUS_PENDING => \Yii::t('app', 'Pending'),
+            StatusList::STATUS_ACTIVE => \Yii::t('app', 'Published')
         ];
     }
 

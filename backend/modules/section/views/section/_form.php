@@ -11,8 +11,8 @@ use yii\helpers\Html;
         <?= $form->field($model, 'key')->textInput(['maxlength' => true]) ?>
         <?= $form->field($model, 'position')->textInput(['type' => 'number']) ?>
         <div class="form-group mb-0">
-            <?= Html::submitButton($model->isNewRecord ? 'Create' : 'Update', ['class' => 'btn btn-primary']) ?>
-            <?= Html::a('Cancel', ['index'], ['class' => 'btn btn-default']) ?>
+            <?= Html::submitButton($model->isNewRecord ? \Yii::t('app', 'Create') : \Yii::t('app', 'Update'), ['class' => 'btn btn-primary']) ?>
+            <?= Html::a(\Yii::t('app', 'Cancel'), ['index'], ['class' => 'btn btn-default']) ?>
         </div>
         <?php ActiveForm::end(); ?>
     </div>

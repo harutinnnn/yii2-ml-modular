@@ -62,8 +62,8 @@ class LibraryItem extends \yii\db\ActiveRecord
     public static function optsType()
     {
         return [
-            self::TYPE_FILE => 'file',
-            self::TYPE_URL => 'url',
+            self::TYPE_FILE => \Yii::t('app', 'file'),
+            self::TYPE_URL => \Yii::t('app', 'url'),
         ];
     }
 
@@ -73,14 +73,14 @@ class LibraryItem extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'library_module_id' => 'Library Module ID',
-            'status' => 'Status',
-            'url' => 'Url',
-            'file' => 'File',
-            'created_at' => 'Created At',
-            'type' => 'Type',
-            'year' => 'Year',
+            'id' => \Yii::t('app', 'ID'),
+            'library_module_id' => \Yii::t('app', 'Library Module ID'),
+            'status' => \Yii::t('app', 'Status'),
+            'url' => \Yii::t('app', 'Url'),
+            'file' => \Yii::t('app', 'File'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'type' => \Yii::t('app', 'Type'),
+            'year' => \Yii::t('app', 'Year'),
         ];
     }
 
@@ -92,8 +92,8 @@ class LibraryItem extends \yii\db\ActiveRecord
     public static function statusOptions(): array
     {
         return [
-            StatusList::STATUS_PENDING => 'Pending',
-            StatusList::STATUS_ACTIVE => 'Published'
+            StatusList::STATUS_PENDING => \Yii::t('app', 'Pending'),
+            StatusList::STATUS_ACTIVE => \Yii::t('app', 'Published')
         ];
     }
 

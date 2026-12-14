@@ -6,10 +6,10 @@ use yii\helpers\Html;
 /** @var backend\modules\journal\models\JournalArticleForm $model */
 
 
-$this->title = 'Update Content #' . $model->journalArticle?->id;
-$this->params['breadcrumbs'][] = ['label' => 'Journals', 'url' => ['index']];
-$this->params['breadcrumbs'][] = ['label' => 'Numbers', 'url' => ['numbers', 'id' => $journalId ?? 0, 'number_id' => $number_id ?? 0]];
-$this->params['breadcrumbs'][] = ['label' => 'Articles', 'url' => ['articles', 'id' => $journalId ?? 0, 'number_id' => $number_id ?? 0]];
+$this->title = \Yii::t('app', 'Update Content #') . $model->journalArticle?->id;
+$this->params['breadcrumbs'][] = ['label' => \Yii::t('app', 'Journals'), 'url' => ['index']];
+$this->params['breadcrumbs'][] = ['label' => \Yii::t('app', 'Numbers'), 'url' => ['numbers', 'id' => $journalId ?? 0, 'number_id' => $number_id ?? 0]];
+$this->params['breadcrumbs'][] = ['label' => \Yii::t('app', 'Articles'), 'url' => ['articles', 'id' => $journalId ?? 0, 'number_id' => $number_id ?? 0]];
 $this->params['breadcrumbs'][] = $this->title;
 
 

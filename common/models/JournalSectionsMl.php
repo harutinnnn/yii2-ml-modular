@@ -49,11 +49,11 @@ class JournalSectionsMl extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'journal_section_id' => 'Journal Section ID',
-            'lang' => 'Lang',
-            'title' => 'Title',
-            'content' => 'Content',
+            'id' => \Yii::t('app', 'ID'),
+            'journal_section_id' => \Yii::t('app', 'Journal Section ID'),
+            'lang' => \Yii::t('app', 'Lang'),
+            'title' => \Yii::t('app', 'Title'),
+            'content' => \Yii::t('app', 'Content'),
         ];
     }
 

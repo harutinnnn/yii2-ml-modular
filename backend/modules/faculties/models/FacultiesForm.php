@@ -77,12 +77,14 @@ class FacultiesForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'status' => 'Status',
-            'pos' => 'Position',
-            'dekan' => 'Dekan',
-            'sub_dekan' => 'Sub Dekan',
-            'education_levels' => 'Education levels',
-            'statuteFile' => 'File'
+            'status' => \Yii::t('app', 'Status'),
+            'pos' => \Yii::t('app', 'Position'),
+            'dekan' => \Yii::t('app', 'Dekan'),
+            'sub_dekan' => \Yii::t('app', 'Sub Dekan'),
+            'education_levels' => \Yii::t('app', 'Education levels'),
+            'statuteFile' => \Yii::t('app', 'File'),
+            'id' => \Yii::t('app', 'ID'),
+            'statute_file' => \Yii::t('app', 'Statute File'),
         ];
     }
 
@@ -94,7 +96,7 @@ class FacultiesForm extends Model
 //            $text = trim((string) ($data['text'] ?? ''));
 
             if ($title === '') {
-                $this->addError("translations[{$language->code}][title]", "Title is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][title]", \Yii::t('app', 'Title is required for {value1}.', ['value1' => $language->name]));
             }
 
         }

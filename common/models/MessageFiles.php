@@ -48,12 +48,12 @@ class MessageFiles extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'message_id' => 'Message ID',
-            'name' => 'Name',
-            'type' => 'Type',
-            'file' => 'File',
-            'created_at' => 'Created At',
+            'id' => \Yii::t('app', 'ID'),
+            'message_id' => \Yii::t('app', 'Message ID'),
+            'name' => \Yii::t('app', 'Name'),
+            'type' => \Yii::t('app', 'Type'),
+            'file' => \Yii::t('app', 'File'),
+            'created_at' => \Yii::t('app', 'Created At'),
         ];
     }
 

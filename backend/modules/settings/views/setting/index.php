@@ -9,13 +9,13 @@ use yii\grid\ActionColumn;
 use yii\grid\GridView;
 use yii\helpers\Html;
 
-$this->title = 'Settings';
+$this->title = \Yii::t('app', 'Settings');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 
 <div class="setting-index">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <?= Html::a('Create Setting', ['create'], ['class' => 'btn btn-primary']) ?>
+        <?= Html::a(\Yii::t('app', 'Create Setting'), ['create'], ['class' => 'btn btn-primary']) ?>
     </div>
 
     <div class="card">
@@ -35,11 +35,11 @@ $this->params['breadcrumbs'][] = $this->title;
                             ],
                             [
                                     'class' => ActionColumn::class,
-                                    'header' => 'Actions',
+                                    'header' => \Yii::t('app', 'Actions'),
                                     'template' => '{update}',
                                     'contentOptions' => ['class' => 'text-nowrap'],
                                     'buttons' => [
-                                            'update' => static fn($url, $model) => Html::a('Edit', ['update', 'id' => $model->id], ['class' => 'btn btn-success btn-sm mr-1'])
+                                            'update' => static fn($url, $model) => Html::a(\Yii::t('app', 'Edit'), ['update', 'id' => $model->id], ['class' => 'btn btn-success btn-sm mr-1'])
                                         ,
                                     ],
                             ],

@@ -178,7 +178,7 @@ class TeacherForm extends \yii\base\Model
                 'unique',
                 'targetClass' => Teacher::class,
                 'targetAttribute' => 'email',
-                'message' => 'This email has already been taken.',
+                'message' => \Yii::t('app', 'This email has already been taken.'),
                 'on' => self::SCENARIO_CREATE
             ],
             [
@@ -191,7 +191,7 @@ class TeacherForm extends \yii\base\Model
                         $query->andWhere(['<>', 'id', $this->id]);
                     }
                 },
-                'message' => 'This email has already been taken.',
+                'message' => \Yii::t('app', 'This email has already been taken.'),
             ],
         ];
     }
@@ -202,29 +202,33 @@ class TeacherForm extends \yii\base\Model
     public function attributeLabels(): array
     {
         return [
-            'first_name' => 'First name',
-            'middle_name' => 'Middle name',
-            'last_name' => 'Last name',
-            'phone' => 'Phone',
-            'email' => 'Email',
-            'is_teacher' => 'Is teacher',
-            'contact_email' => 'Contact email',
-            'teacher_academic_degree' => 'Academic degree',
-            'teacher_position' => 'Teacher position',
-            'profession' => 'Profession',
-            'faculty' => 'Faculty',
-            'chair' => 'Chair',
-            'status' => 'Status',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'first_name' => \Yii::t('app', 'First name'),
+            'middle_name' => \Yii::t('app', 'Middle name'),
+            'last_name' => \Yii::t('app', 'Last name'),
+            'phone' => \Yii::t('app', 'Phone'),
+            'email' => \Yii::t('app', 'Email'),
+            'is_teacher' => \Yii::t('app', 'Is teacher'),
+            'contact_email' => \Yii::t('app', 'Contact email'),
+            'teacher_academic_degree' => \Yii::t('app', 'Academic degree'),
+            'teacher_position' => \Yii::t('app', 'Teacher position'),
+            'profession' => \Yii::t('app', 'Profession'),
+            'faculty' => \Yii::t('app', 'Faculty'),
+            'chair' => \Yii::t('app', 'Chair'),
+            'status' => \Yii::t('app', 'Status'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
+            'id' => \Yii::t('app', 'ID'),
+            'verification_token' => \Yii::t('app', 'Verification Token'),
+            'faculty_title' => \Yii::t('app', 'Faculty'),
+            'chair_title' => \Yii::t('app', 'Chair'),
         ];
     }
 
     public static function statusOptions(): array
     {
         return [
-            self::STATUS_INACTIVE => 'Pending',
-            self::STATUS_ACTIVE => 'Published',
+            self::STATUS_INACTIVE => \Yii::t('app', 'Pending'),
+            self::STATUS_ACTIVE => \Yii::t('app', 'Published'),
         ];
     }
 

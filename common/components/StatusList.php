@@ -16,33 +16,33 @@ class StatusList
     public static function getStatusLabel($status = null): string
     {
         $statuses = [
-            self::STATUS_DELETED => 'Deleted',
-            self::STATUS_INACTIVE => 'Inactive',
-            self::STATUS_ACTIVE => 'Active',
-            self::STATUS_PENDING => 'Pending',
-            self::STATUS_REJECTED => 'Rejected',
-            self::STATUS_PUBLISHED => 'Published',
+            self::STATUS_DELETED => \Yii::t('app', 'Deleted'),
+            self::STATUS_INACTIVE => \Yii::t('app', 'Inactive'),
+            self::STATUS_ACTIVE => \Yii::t('app', 'Active'),
+            self::STATUS_PENDING => \Yii::t('app', 'Pending'),
+            self::STATUS_REJECTED => \Yii::t('app', 'Rejected'),
+            self::STATUS_PUBLISHED => \Yii::t('app', 'Published'),
         ];
 
 //        if ($status === null) {
 //            return $statuses;
 //        }
 
-        return $statuses[$status] ?? 'Unknown';
+        return $statuses[$status] ?? \Yii::t('app', 'Unknown');
     }
 
     public static function statusOptionsShort(): array{
         return [
-            self::STATUS_PENDING => 'Pending',
-            self::STATUS_PUBLISHED => 'Published',
+            self::STATUS_PENDING => \Yii::t('app', 'Pending'),
+            self::STATUS_PUBLISHED => \Yii::t('app', 'Published'),
         ];
     }
 
     public static function statusOptionsRejectShort(): array{
         return [
-            self::STATUS_PENDING => 'Pending',
-            self::STATUS_PUBLISHED => 'Published',
-            self::STATUS_REJECTED => 'Rejected',
+            self::STATUS_PENDING => \Yii::t('app', 'Pending'),
+            self::STATUS_PUBLISHED => \Yii::t('app', 'Published'),
+            self::STATUS_REJECTED => \Yii::t('app', 'Rejected'),
         ];
     }
 

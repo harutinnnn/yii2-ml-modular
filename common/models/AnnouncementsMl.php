@@ -38,12 +38,12 @@ class AnnouncementsMl extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'announcements_id' => 'Announcements',
-            'lang' => 'Language',
-            'title' => 'Title',
-            'text' => 'Text',
-            'slug' => 'Slug',
+            'id' => \Yii::t('app', 'ID'),
+            'announcements_id' => \Yii::t('app', 'Announcements'),
+            'lang' => \Yii::t('app', 'Language'),
+            'title' => \Yii::t('app', 'Title'),
+            'text' => \Yii::t('app', 'Text'),
+            'slug' => \Yii::t('app', 'Slug'),
         ];
     }
 

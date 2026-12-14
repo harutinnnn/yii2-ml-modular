@@ -50,28 +50,28 @@ class FrontendLanguage extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'key' => 'Key',
-            'status' => 'Status',
-            'type' => 'Type',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => \Yii::t('app', 'ID'),
+            'key' => \Yii::t('app', 'Key'),
+            'status' => \Yii::t('app', 'Status'),
+            'type' => \Yii::t('app', 'Type'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
         ];
     }
 
     public static function statusOptions(): array
     {
         return [
-            self::STATUS_PENDING => 'Pending',
-            self::STATUS_PUBLISHED => 'Published',
+            self::STATUS_PENDING => \Yii::t('app', 'Pending'),
+            self::STATUS_PUBLISHED => \Yii::t('app', 'Published'),
         ];
     }
 
     public static function typeOptions(): array
     {
         return [
-            self::TYPE_CONTENT => 'Content',
-            self::TYPE_LABEL => 'Label',
+            self::TYPE_CONTENT => \Yii::t('app', 'Content'),
+            self::TYPE_LABEL => \Yii::t('app', 'Label'),
         ];
     }
 
@@ -94,12 +94,12 @@ class FrontendLanguage extends ActiveRecord
 
     public function getStatusLabel(): string
     {
-        return self::statusOptions()[$this->status] ?? 'Unknown';
+        return self::statusOptions()[$this->status] ?? \Yii::t('app', 'Unknown');
     }
 
     public function getTypeLabel(): string
     {
-        return self::typeOptions()[$this->type] ?? 'Unknown';
+        return self::typeOptions()[$this->type] ?? \Yii::t('app', 'Unknown');
     }
 
     public function getDisplayTitle(): string
@@ -118,6 +118,6 @@ class FrontendLanguage extends ActiveRecord
             }
         }
 
-        return 'Untitled';
+        return \Yii::t('app', 'Untitled');
     }
 }

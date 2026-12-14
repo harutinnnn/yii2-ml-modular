@@ -49,23 +49,23 @@ class EducationalPrograms extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'status' => 'Status',
-            'duration_by_year' => 'Duration by year',
-            'education_level' => 'Education level',
-            'is_remote' => 'Is remote',
-            'continuing_education' => 'Continuing',
-            'languages' => 'Languages',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => \Yii::t('app', 'ID'),
+            'status' => \Yii::t('app', 'Status'),
+            'duration_by_year' => \Yii::t('app', 'Duration by year'),
+            'education_level' => \Yii::t('app', 'Education level'),
+            'is_remote' => \Yii::t('app', 'Is remote'),
+            'continuing_education' => \Yii::t('app', 'Continuing'),
+            'languages' => \Yii::t('app', 'Languages'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
         ];
     }
 
     public static function statusOptions(): array
     {
         return [
-            self::STATUS_PENDING => 'Pending',
-            self::STATUS_PUBLISHED => 'Published',
+            self::STATUS_PENDING => \Yii::t('app', 'Pending'),
+            self::STATUS_PUBLISHED => \Yii::t('app', 'Published'),
         ];
     }
 
@@ -97,12 +97,12 @@ class EducationalPrograms extends ActiveRecord
             }
         }
 
-        return 'Untitled';
+        return \Yii::t('app', 'Untitled');
     }
 
     public function getStatusLabel(): string
     {
-        return self::statusOptions()[$this->status] ?? 'Unknown';
+        return self::statusOptions()[$this->status] ?? \Yii::t('app', 'Unknown');
     }
 
     public function getEducationalLevel()

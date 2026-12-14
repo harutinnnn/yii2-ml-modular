@@ -57,4 +57,11 @@ class FrontendLanguageSearch extends FrontendLanguage
 
         return $dataProvider;
     }
+
+    public function attributeLabels(): array
+    {
+        return array_merge(parent::attributeLabels(), [
+            'text' => \Yii::t('app', 'Text'),
+        ]);
+    }
 }

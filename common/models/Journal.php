@@ -71,18 +71,18 @@ class Journal extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'year' => 'Year',
-            'number' => 'Number',
-            'doi_prefix' => 'Doi Prefix',
-            'issn_print' => 'Issn Print',
-            'issn_online' => 'Issn Online',
-            'logo' => 'Logo',
-            'cover_image' => 'Cover Image',
-            'status' => 'Status',
-            'doi_suffix' => 'Doi suffix',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => \Yii::t('app', 'ID'),
+            'year' => \Yii::t('app', 'Year'),
+            'number' => \Yii::t('app', 'Number'),
+            'doi_prefix' => \Yii::t('app', 'Doi Prefix'),
+            'issn_print' => \Yii::t('app', 'Issn Print'),
+            'issn_online' => \Yii::t('app', 'Issn Online'),
+            'logo' => \Yii::t('app', 'Logo'),
+            'cover_image' => \Yii::t('app', 'Cover Image'),
+            'status' => \Yii::t('app', 'Status'),
+            'doi_suffix' => \Yii::t('app', 'Doi suffix'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
         ];
     }
 
@@ -134,7 +134,7 @@ class Journal extends \yii\db\ActiveRecord
             }
         }
 
-        return 'Untitled';
+        return \Yii::t('app', 'Untitled');
     }
 
 
@@ -145,14 +145,14 @@ class Journal extends \yii\db\ActiveRecord
     public static function statusOptions()
     {
         return [
-            self::STATUS_ACTIVE => 'active',
-            self::STATUS_INACTIVE => 'inactive',
+            self::STATUS_ACTIVE => \Yii::t('app', 'active'),
+            self::STATUS_INACTIVE => \Yii::t('app', 'inactive'),
         ];
     }
 
     public function getStatusLabel(): string
     {
-        return self::statusOptions()[$this->status] ?? 'Unknown';
+        return self::statusOptions()[$this->status] ?? \Yii::t('app', 'Unknown');
     }
 
     public function afterSave($insert, $changedAttributes): void

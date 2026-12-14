@@ -55,4 +55,11 @@ class ScheduleSearch extends Schedule
 
         return $dataProvider;
     }
+
+    public function attributeLabels(): array
+    {
+        return array_merge(parent::attributeLabels(), [
+            'title' => \Yii::t('app', 'Title'),
+        ]);
+    }
 }

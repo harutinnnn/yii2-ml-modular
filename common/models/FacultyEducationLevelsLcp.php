@@ -45,8 +45,8 @@ class FacultyEducationLevelsLcp extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'faculty_id' => 'Faculty ID',
-            'education_level_id' => 'Education Level ID',
+            'faculty_id' => \Yii::t('app', 'Faculty ID'),
+            'education_level_id' => \Yii::t('app', 'Education Level ID'),
         ];
     }
 

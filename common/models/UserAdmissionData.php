@@ -46,12 +46,12 @@ class UserAdmissionData extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'user_id' => 'User ID',
-            'education_level' => 'Education Level',
-            'educational_programs' => 'Educational Programs',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => \Yii::t('app', 'ID'),
+            'user_id' => \Yii::t('app', 'User ID'),
+            'education_level' => \Yii::t('app', 'Education Level'),
+            'educational_programs' => \Yii::t('app', 'Educational Programs'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
         ];
     }
 

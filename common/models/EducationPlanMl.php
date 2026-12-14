@@ -36,11 +36,11 @@ class EducationPlanMl extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'educational_plan_id' => 'Educational plan',
-            'lang' => 'Language',
-            'title' => 'Title',
-            'text' => 'Text',
+            'id' => \Yii::t('app', 'ID'),
+            'educational_plan_id' => \Yii::t('app', 'Educational plan'),
+            'lang' => \Yii::t('app', 'Language'),
+            'title' => \Yii::t('app', 'Title'),
+            'text' => \Yii::t('app', 'Text'),
         ];
     }
 

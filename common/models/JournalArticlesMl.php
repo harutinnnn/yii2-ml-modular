@@ -52,13 +52,13 @@ class JournalArticlesMl extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'article_id' => 'Article ID',
-            'lang' => 'Lang',
-            'title' => 'Title',
-            'abstract' => 'Abstract',
-            'keywords' => 'Keywords',
-            'description' => 'Description',
+            'id' => \Yii::t('app', 'ID'),
+            'article_id' => \Yii::t('app', 'Article ID'),
+            'lang' => \Yii::t('app', 'Lang'),
+            'title' => \Yii::t('app', 'Title'),
+            'abstract' => \Yii::t('app', 'Abstract'),
+            'keywords' => \Yii::t('app', 'Keywords'),
+            'description' => \Yii::t('app', 'Description'),
         ];
     }
 

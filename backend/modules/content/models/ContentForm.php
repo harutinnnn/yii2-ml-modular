@@ -63,15 +63,17 @@ class ContentForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'status' => 'Status',
-            'imageFile' => 'Image',
+            'status' => \Yii::t('app', 'Status'),
+            'imageFile' => \Yii::t('app', 'Image'),
+            'id' => \Yii::t('app', 'ID'),
+            'image' => \Yii::t('app', 'Image'),
         ];
     }
 
     public function validateTranslations(string $attribute): void
     {
         if ($this->getCompleteTranslations() === []) {
-            $this->addError($attribute, 'Fill in the title and text in at least one language.');
+            $this->addError($attribute, \Yii::t('app', 'Fill in the title and text in at least one language.'));
         }
     }
 

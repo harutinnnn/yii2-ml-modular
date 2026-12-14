@@ -231,8 +231,8 @@ class User extends ActiveRecord implements IdentityInterface
     public static function statusOptions(): array
     {
         return [
-            self::STATUS_INACTIVE => 'Pending',
-            self::STATUS_ACTIVE => 'Published',
+            self::STATUS_INACTIVE => \Yii::t('app', 'Pending'),
+            self::STATUS_ACTIVE => \Yii::t('app', 'Published'),
         ];
     }
 

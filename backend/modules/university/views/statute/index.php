@@ -12,13 +12,13 @@ use yii\grid\ActionColumn;
 use yii\grid\GridView;
 use yii\helpers\Html;
 
-$this->title = 'Statute';
+$this->title = \Yii::t('app', 'Statute');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 
 <div class="post-index">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <?= Html::a('Create Statute item', ['create'], ['class' => 'btn btn-primary']) ?>
+        <?= Html::a(\Yii::t('app', 'Create Statute item'), ['create'], ['class' => 'btn btn-primary']) ?>
     </div>
 
     <div class="card">
@@ -47,15 +47,15 @@ $this->params['breadcrumbs'][] = $this->title;
 
                             [
                                     'class' => ActionColumn::class,
-                                    'header' => 'Actions',
+                                    'header' => \Yii::t('app', 'Actions'),
                                     'template' => '{update} {delete}',
                                     'contentOptions' => ['class' => 'text-nowrap'],
                                     'buttons' => [
-                                            'update' => static fn($url, $model) => Html::a('Edit', ['update', 'id' => $model->id], ['class' => 'btn btn-success btn-sm mr-1']),
-                                            'delete' => static fn($url, $model) => Html::a('Remove', ['delete', 'id' => $model->id], [
+                                            'update' => static fn($url, $model) => Html::a(\Yii::t('app', 'Edit'), ['update', 'id' => $model->id], ['class' => 'btn btn-success btn-sm mr-1']),
+                                            'delete' => static fn($url, $model) => Html::a(\Yii::t('app', 'Remove'), ['delete', 'id' => $model->id], [
                                                     'class' => 'btn btn-danger btn-sm',
                                                     'data-method' => 'post',
-                                                    'data-confirm' => 'Are you sure you want to delete this item?',
+                                                    'data-confirm' => \Yii::t('app', 'Are you sure you want to delete this item?'),
                                             ]),
                                     ],
                             ],

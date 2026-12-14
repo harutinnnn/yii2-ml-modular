@@ -48,13 +48,13 @@ class Admissions extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'name' => 'Name',
-            'surname' => 'Surname',
-            'email' => 'Email',
-            'phone' => 'Phone',
-            'education_level' => 'Education Level',
-            'educational_programs' => 'Educational Programs',
+            'id' => \Yii::t('app', 'ID'),
+            'name' => \Yii::t('app', 'Name'),
+            'surname' => \Yii::t('app', 'Surname'),
+            'email' => \Yii::t('app', 'Email'),
+            'phone' => \Yii::t('app', 'Phone'),
+            'education_level' => \Yii::t('app', 'Education Level'),
+            'educational_programs' => \Yii::t('app', 'Educational Programs'),
         ];
     }
 

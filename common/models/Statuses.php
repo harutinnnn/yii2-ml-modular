@@ -46,16 +46,16 @@ class Statuses extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'status' => 'Status',
+            'id' => \Yii::t('app', 'ID'),
+            'status' => \Yii::t('app', 'Status'),
         ];
     }
 
     public static function statusOptions(): array
     {
         return [
-            self::STATUS_PENDING => 'Pending',
-            self::STATUS_PUBLISHED => 'Published',
+            self::STATUS_PENDING => \Yii::t('app', 'Pending'),
+            self::STATUS_PUBLISHED => \Yii::t('app', 'Published'),
         ];
     }
 
@@ -78,7 +78,7 @@ class Statuses extends \yii\db\ActiveRecord
 
     public function getStatusLabel(): string
     {
-        return self::statusOptions()[$this->status] ?? 'Unknown';
+        return self::statusOptions()[$this->status] ?? \Yii::t('app', 'Unknown');
     }
 
     public function getDisplayTitle(): string
@@ -97,7 +97,7 @@ class Statuses extends \yii\db\ActiveRecord
             }
         }
 
-        return 'Untitled';
+        return \Yii::t('app', 'Untitled');
     }
 
 }

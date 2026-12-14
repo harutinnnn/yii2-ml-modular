@@ -49,11 +49,11 @@ class LibraryItemMl extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'library_item_id' => 'Library Item ID',
-            'lang' => 'Lang',
-            'title' => 'Title',
-            'text' => 'Text',
+            'id' => \Yii::t('app', 'ID'),
+            'library_item_id' => \Yii::t('app', 'Library Item ID'),
+            'lang' => \Yii::t('app', 'Lang'),
+            'title' => \Yii::t('app', 'Title'),
+            'text' => \Yii::t('app', 'Text'),
         ];
     }
 

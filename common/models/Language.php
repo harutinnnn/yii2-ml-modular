@@ -45,14 +45,14 @@ class Language extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'code' => 'Code',
-            'name' => 'Name',
-            'is_default' => 'Default',
-            'is_active' => 'Active',
-            'sort_order' => 'Sort Order',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => \Yii::t('app', 'ID'),
+            'code' => \Yii::t('app', 'Code'),
+            'name' => \Yii::t('app', 'Name'),
+            'is_default' => \Yii::t('app', 'Default'),
+            'is_active' => \Yii::t('app', 'Active'),
+            'sort_order' => \Yii::t('app', 'Sort Order'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
         ];
     }
 

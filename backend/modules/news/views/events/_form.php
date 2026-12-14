@@ -36,7 +36,7 @@ $csrfToken = Yii::$app->request->csrfToken;
                             'options' => [
                                     'class' => 'form-control',
                                     'autocomplete' => 'off',
-                                    'placeholder' => 'Select date',
+                                    'placeholder' => \Yii::t('app', 'Select date'),
                             ],
                             'pluginOptions' => [
                                     'format' => 'yyyy-mm-dd',
@@ -64,7 +64,7 @@ $csrfToken = Yii::$app->request->csrfToken;
                             'options' => [
                                     'class' => 'form-control',
                                     'autocomplete' => 'off',
-                                    'placeholder' => 'Select date and time',
+                                    'placeholder' => \Yii::t('app', 'Select date and time'),
                             ],
                             'pluginOptions' => [
                                     'format' => 'yyyy-mm-dd hh:ii:ss',
@@ -122,50 +122,50 @@ $csrfToken = Yii::$app->request->csrfToken;
                             aria-labelledby="lang-tab-<?= Html::encode($language->code) ?>"
                     >
                         <?= $form->field($model, "translations[{$language->code}][title]")
-                                ->label("Title ({$language->name})")
+                                ->label(\Yii::t('app', 'Title ({value1})', ['value1' => $language->name]))
                                 ->textInput([
                                         'maxlength' => true,
-                                        'placeholder' => "Title in {$language->name}",
+                                        'placeholder' => \Yii::t('app', 'Title in {value1}', ['value1' => $language->name]),
                                 ]) ?>
 
                         <?= $form->field($model, "translations[{$language->code}][place]")
-                                ->label("Place ({$language->name})")
+                                ->label(\Yii::t('app', 'Place ({value1})', ['value1' => $language->name]))
                                 ->textInput([
                                         'maxlength' => true,
-                                        'placeholder' => "Place in {$language->name}",
+                                        'placeholder' => \Yii::t('app', 'Place in {value1}', ['value1' => $language->name]),
                                 ]) ?>
 
                         <div class="row">
                             <div class="col-md-6">
                                 <?= $form->field($model, "translations[{$language->code}][organiser]")
-                                        ->label("Organiser ({$language->name})")
+                                        ->label(\Yii::t('app', 'Organiser ({value1})', ['value1' => $language->name]))
                                         ->textInput([
                                                 'maxlength' => true,
-                                                'placeholder' => "Organiser in {$language->name}",
+                                                'placeholder' => \Yii::t('app', 'Organiser in {value1}', ['value1' => $language->name]),
                                         ]) ?>
                             </div>
                             <div class="col-md-6">
                                 <?= $form->field($model, "translations[{$language->code}][contact]")
-                                        ->label("Contact ({$language->name})")
+                                        ->label(\Yii::t('app', 'Contact ({value1})', ['value1' => $language->name]))
                                         ->textInput([
                                                 'maxlength' => true,
-                                                'placeholder' => "Contact in {$language->name}",
+                                                'placeholder' => \Yii::t('app', 'Contact in {value1}', ['value1' => $language->name]),
                                         ]) ?>
                             </div>
 
                             <div class="col-md-6">
                                 <?= $form->field($model, "translations[{$language->code}][topic]")
-                                        ->label("Topic ({$language->name})")
+                                        ->label(\Yii::t('app', 'Topic ({value1})', ['value1' => $language->name]))
                                         ->textInput([
                                                 'maxlength' => true,
-                                                'placeholder' => "Topic in {$language->name}",
+                                                'placeholder' => \Yii::t('app', 'Topic in {value1}', ['value1' => $language->name]),
                                         ]) ?>
                             </div>
                         </div>
                         <?= $form->field($model, "translations[{$language->code}][text]")
-                                ->label("Text ({$language->name})")
+                                ->label(\Yii::t('app', 'Text ({value1})', ['value1' => $language->name]))
                                 ->hiddenInput(['id' => "post-text-{$language->code}"])
-                                ->label("Text ({$language->name})") ?>
+                                ->label(\Yii::t('app', 'Text ({value1})', ['value1' => $language->name])) ?>
                         <div
                                 class="border rounded p-3 bg-white js-editorjs-holder"
                                 id="editorjs-<?= Html::encode($language->code) ?>"
@@ -183,8 +183,8 @@ $csrfToken = Yii::$app->request->csrfToken;
             </div>
         </div>
         <div class="card-footer">
-            <?= Html::submitButton($model->events === null ? 'Create' : 'Update', ['class' => 'btn btn-primary']) ?>
-            <?= Html::a('Cancel', ['index'], ['class' => 'btn btn-default']) ?>
+            <?= Html::submitButton($model->events === null ? \Yii::t('app', 'Create') : \Yii::t('app', 'Update'), ['class' => 'btn btn-primary']) ?>
+            <?= Html::a(\Yii::t('app', 'Cancel'), ['index'], ['class' => 'btn btn-default']) ?>
         </div>
     </div>
 

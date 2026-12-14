@@ -66,10 +66,11 @@ class StatuteForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'status' => 'Status',
-            'type' => 'Type',
-            'file' => 'File',
-            'statuteFile' => 'File'
+            'status' => \Yii::t('app', 'Status'),
+            'type' => \Yii::t('app', 'Type'),
+            'file' => \Yii::t('app', 'File'),
+            'statuteFile' => \Yii::t('app', 'File'),
+            'id' => \Yii::t('app', 'ID'),
         ];
     }
 
@@ -80,7 +81,7 @@ class StatuteForm extends Model
             $title = trim((string)($data['title'] ?? ''));
 
             if ($title === '') {
-                $this->addError("translations[{$language->code}][title]", "Title is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][title]", \Yii::t('app', 'Title is required for {value1}.', ['value1' => $language->name]));
             }
         }
     }

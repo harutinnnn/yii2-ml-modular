@@ -85,12 +85,12 @@ class EventMediaFiles extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'event_id' => 'Event ID',
-            'status' => 'Status',
-            'file' => 'File',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => \Yii::t('app', 'ID'),
+            'event_id' => \Yii::t('app', 'Event ID'),
+            'status' => \Yii::t('app', 'Status'),
+            'file' => \Yii::t('app', 'File'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
         ];
     }
 

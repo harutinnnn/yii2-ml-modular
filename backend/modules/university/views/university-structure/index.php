@@ -12,13 +12,13 @@ use yii\grid\ActionColumn;
 use yii\grid\GridView;
 use yii\helpers\Html;
 
-$this->title = 'Համալսարանի կառուցվածքը';
+$this->title = \Yii::t('app', 'Համալսարանի կառուցվածքը');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 
 <div class="post-index">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <?= Html::a('Ստեղծել համալսարանի կառուցվածք', ['create'], ['class' => 'btn btn-primary']) ?>
+        <?= Html::a(\Yii::t('app', 'Ստեղծել համալսարանի կառուցվածք'), ['create'], ['class' => 'btn btn-primary']) ?>
     </div>
 
     <div class="card">
@@ -53,7 +53,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                             'delete' => static fn($url, $model) => Html::a(Yii::t('app','remove'), ['delete', 'id' => $model->id], [
                                                     'class' => 'btn btn-danger btn-sm',
                                                     'data-method' => 'post',
-                                                    'data-confirm' => 'Are you sure you want to delete this item?',
+                                                    'data-confirm' => \Yii::t('app', 'Are you sure you want to delete this item?'),
                                             ]),
                                     ],
                             ],

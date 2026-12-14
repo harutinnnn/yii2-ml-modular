@@ -48,10 +48,10 @@ class StatusesMl extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'status_id' => 'Status ID',
-            'lang' => 'Lang',
-            'title' => 'Title',
+            'id' => \Yii::t('app', 'ID'),
+            'status_id' => \Yii::t('app', 'Status ID'),
+            'lang' => \Yii::t('app', 'Lang'),
+            'title' => \Yii::t('app', 'Title'),
         ];
     }
 

@@ -52,16 +52,16 @@ class JournalContactSubmitions extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'full_name' => 'Full Name',
-            'email' => 'Email',
-            'orcid' => 'Orcid',
-            'article_title' => 'Article Title',
-            'language' => 'Language',
-            'file' => 'File',
-            'status' => 'Status',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => \Yii::t('app', 'ID'),
+            'full_name' => \Yii::t('app', 'Full Name'),
+            'email' => \Yii::t('app', 'Email'),
+            'orcid' => \Yii::t('app', 'Orcid'),
+            'article_title' => \Yii::t('app', 'Article Title'),
+            'language' => \Yii::t('app', 'Language'),
+            'file' => \Yii::t('app', 'File'),
+            'status' => \Yii::t('app', 'Status'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
         ];
     }
 

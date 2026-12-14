@@ -37,12 +37,12 @@ class FacultiesMl extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'faculty_id' => 'Faculty',
-            'lang' => 'Language',
-            'title' => 'Title',
-            'text' => 'Text',
-            'about_faculty' => 'About faculty',
+            'id' => \Yii::t('app', 'ID'),
+            'faculty_id' => \Yii::t('app', 'Faculty'),
+            'lang' => \Yii::t('app', 'Language'),
+            'title' => \Yii::t('app', 'Title'),
+            'text' => \Yii::t('app', 'Text'),
+            'about_faculty' => \Yii::t('app', 'About faculty'),
         ];
     }
 

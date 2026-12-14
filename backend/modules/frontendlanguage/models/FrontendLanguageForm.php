@@ -60,9 +60,10 @@ class FrontendLanguageForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'key' => 'Key',
-            'status' => 'Status',
-            'type' => 'Type',
+            'key' => \Yii::t('app', 'Key'),
+            'status' => \Yii::t('app', 'Status'),
+            'type' => \Yii::t('app', 'Type'),
+            'id' => \Yii::t('app', 'ID'),
         ];
     }
 
@@ -73,7 +74,7 @@ class FrontendLanguageForm extends Model
             $text = trim((string) ($data['text'] ?? ''));
 
             if ($text === '') {
-                $this->addError("translations[{$language->code}][text]", "Text is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][text]", \Yii::t('app', 'Text is required for {value1}.', ['value1' => $language->name]));
             }
         }
     }

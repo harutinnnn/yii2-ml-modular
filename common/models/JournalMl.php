@@ -56,17 +56,17 @@ class JournalMl extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'journal_id' => 'Journal ID',
-            'lang' => 'Lang',
-            'title' => 'Title',
-            'description' => 'Description',
-            'aims_scope' => 'Aims Scope',
-            'ethical_policy' => 'Ethical Policy',
-            'publication_policy' => 'Publication Policy',
-            'review_policy' => 'Review Policy',
-            'open_access_policy' => 'Open Access Policy',
-            'indexing_info' => 'Indexing Info',
+            'id' => \Yii::t('app', 'ID'),
+            'journal_id' => \Yii::t('app', 'Journal ID'),
+            'lang' => \Yii::t('app', 'Lang'),
+            'title' => \Yii::t('app', 'Title'),
+            'description' => \Yii::t('app', 'Description'),
+            'aims_scope' => \Yii::t('app', 'Aims Scope'),
+            'ethical_policy' => \Yii::t('app', 'Ethical Policy'),
+            'publication_policy' => \Yii::t('app', 'Publication Policy'),
+            'review_policy' => \Yii::t('app', 'Review Policy'),
+            'open_access_policy' => \Yii::t('app', 'Open Access Policy'),
+            'indexing_info' => \Yii::t('app', 'Indexing Info'),
         ];
     }
 

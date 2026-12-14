@@ -40,8 +40,8 @@ class AnnouncementTagsLcp extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'news_id' => 'News ID',
-            'tag_id' => 'Tag ID',
+            'news_id' => \Yii::t('app', 'News ID'),
+            'tag_id' => \Yii::t('app', 'Tag ID'),
         ];
     }
 

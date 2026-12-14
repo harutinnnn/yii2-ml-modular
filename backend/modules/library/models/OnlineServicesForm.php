@@ -64,9 +64,10 @@ class OnlineServicesForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'status' => 'Status',
-            'url' => 'Url',
-            'pos' => 'Position',
+            'status' => \Yii::t('app', 'Status'),
+            'url' => \Yii::t('app', 'Url'),
+            'pos' => \Yii::t('app', 'Position'),
+            'id' => \Yii::t('app', 'ID'),
         ];
     }
 
@@ -78,10 +79,10 @@ class OnlineServicesForm extends Model
             $text = trim((string)($data['text'] ?? ''));
 
             if ($title === '') {
-                $this->addError("translations[{$language->code}][title]", "Title is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][title]", \Yii::t('app', 'Title is required for {value1}.', ['value1' => $language->name]));
             }
             if ($text === '') {
-                $this->addError("translations[{$language->code}][text]", "Text is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][text]", \Yii::t('app', 'Text is required for {value1}.', ['value1' => $language->name]));
             }
         }
     }

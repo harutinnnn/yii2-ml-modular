@@ -47,10 +47,10 @@ class SubdivisionsMl extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'parent_id' => 'Parent ID',
-            'lang' => 'Lang',
-            'title' => 'Title',
+            'id' => \Yii::t('app', 'ID'),
+            'parent_id' => \Yii::t('app', 'Parent ID'),
+            'lang' => \Yii::t('app', 'Lang'),
+            'title' => \Yii::t('app', 'Title'),
         ];
     }
 

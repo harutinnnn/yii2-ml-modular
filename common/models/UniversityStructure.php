@@ -47,7 +47,7 @@ class UniversityStructure extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
+            'id' => \Yii::t('app', 'ID'),
             'status' => Yii::t('app', 'status'),
             'pos' => Yii::t('app','position'),
             'url' => Yii::t('app','url'),

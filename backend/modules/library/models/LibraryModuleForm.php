@@ -67,10 +67,12 @@ class LibraryModuleForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'status' => 'Status',
-            'pos' => 'Position',
-            'slug' => 'Slug',
-            'imageFile' => 'Image',
+            'status' => \Yii::t('app', 'Status'),
+            'pos' => \Yii::t('app', 'Position'),
+            'slug' => \Yii::t('app', 'Slug'),
+            'imageFile' => \Yii::t('app', 'Image'),
+            'id' => \Yii::t('app', 'ID'),
+            'img' => \Yii::t('app', 'Image'),
         ];
     }
 
@@ -82,7 +84,7 @@ class LibraryModuleForm extends Model
             $text = trim((string)($data['text'] ?? ''));
 
             if ($title === '') {
-                $this->addError("translations[{$language->code}][title]", "Title is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][title]", \Yii::t('app', 'Title is required for {value1}.', ['value1' => $language->name]));
             }
         }
     }

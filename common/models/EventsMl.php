@@ -40,15 +40,15 @@ class EventsMl extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'events_id' => 'Events',
-            'lang' => 'Language',
-            'title' => 'Title',
-            'organiser' => 'Organiser',
-            'place' => 'Place',
-            'contact' => 'Contact',
-            'topic' => 'Topic',
-            'text' => 'Text',
+            'id' => \Yii::t('app', 'ID'),
+            'events_id' => \Yii::t('app', 'Events'),
+            'lang' => \Yii::t('app', 'Language'),
+            'title' => \Yii::t('app', 'Title'),
+            'organiser' => \Yii::t('app', 'Organiser'),
+            'place' => \Yii::t('app', 'Place'),
+            'contact' => \Yii::t('app', 'Contact'),
+            'topic' => \Yii::t('app', 'Topic'),
+            'text' => \Yii::t('app', 'Text'),
         ];
     }
 

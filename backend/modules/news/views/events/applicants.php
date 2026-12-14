@@ -12,13 +12,13 @@ use yii\grid\ActionColumn;
 use yii\grid\GridView;
 use yii\helpers\Html;
 
-$this->title = 'Event applicants';
+$this->title = \Yii::t('app', 'Event applicants');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 
 <div class="post-index">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <?= Html::a('Back', ['/news/events'], ['class' => 'btn btn-primary']) ?>
+        <?= Html::a(\Yii::t('app', 'Back'), ['/news/events'], ['class' => 'btn btn-primary']) ?>
         <?= ExportTools::exportEventApplicants($dataProvider) ?>
     </div>
 
@@ -46,15 +46,15 @@ $this->params['breadcrumbs'][] = $this->title;
                             ],
                             [
                                     'class' => ActionColumn::class,
-                                    'header' => 'Actions',
+                                    'header' => \Yii::t('app', 'Actions'),
                                     'template' => '{update} {delete}',
                                     'contentOptions' => ['class' => 'text-nowrap'],
                                     'buttons' => [
-                                            'update' => static fn($url, $model) => Html::a('Edit', ['update_applicant', 'id' => $model->id, 'event_id' => $model->event_id], ['class' => 'btn btn-success btn-sm mr-1']),
-                                            'delete' => static fn($url, $model) => Html::a('Remove', ['delete_applicant', 'id' => $model->id, 'event_id' => $model->event_id], [
+                                            'update' => static fn($url, $model) => Html::a(\Yii::t('app', 'Edit'), ['update_applicant', 'id' => $model->id, 'event_id' => $model->event_id], ['class' => 'btn btn-success btn-sm mr-1']),
+                                            'delete' => static fn($url, $model) => Html::a(\Yii::t('app', 'Remove'), ['delete_applicant', 'id' => $model->id, 'event_id' => $model->event_id], [
                                                     'class' => 'btn btn-danger btn-sm',
                                                     'data-method' => 'post',
-                                                    'data-confirm' => 'Are you sure you want to delete this item?',
+                                                    'data-confirm' => \Yii::t('app', 'Are you sure you want to delete this item?'),
                                             ])
                                     ],
                             ],

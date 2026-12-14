@@ -3,8 +3,8 @@
 /** @var yii\web\View $this */
 /** @var backend\modules\library\models\LibraryModuleForm $model */
 
-$this->title = 'Create Library Module';
-$this->params['breadcrumbs'][] = ['label' => 'Library Modules', 'url' => ['index']];
+$this->title = \Yii::t('app', 'Create Library Module');
+$this->params['breadcrumbs'][] = ['label' => \Yii::t('app', 'Library Modules'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 

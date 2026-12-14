@@ -68,7 +68,7 @@ class ScheduleForm extends Model
                 'file',
                 'skipOnEmpty' => !empty($this->file),
                 'extensions' => ['pdf', 'docx', 'doc'],
-                'uploadRequired' => 'Please upload a file.',
+                'uploadRequired' => \Yii::t('app', 'Please upload a file.'),
             ],
         ];
     }
@@ -76,12 +76,14 @@ class ScheduleForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'status' => 'Status',
-            'year' => 'Year',
-            'course' => 'Course',
-            'faculty_id' => 'Faculty',
-            'chair_id' => 'Chair',
-            'scheduleFile' => 'File'
+            'status' => \Yii::t('app', 'Status'),
+            'year' => \Yii::t('app', 'Year'),
+            'course' => \Yii::t('app', 'Course'),
+            'faculty_id' => \Yii::t('app', 'Faculty'),
+            'chair_id' => \Yii::t('app', 'Chair'),
+            'scheduleFile' => \Yii::t('app', 'File'),
+            'id' => \Yii::t('app', 'ID'),
+            'file' => \Yii::t('app', 'File'),
         ];
     }
 
@@ -92,7 +94,7 @@ class ScheduleForm extends Model
             $title = trim((string)($data['title'] ?? ''));
 
             if ($title === '') {
-                $this->addError("translations[{$language->code}][title]", "Title is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][title]", \Yii::t('app', 'Title is required for {value1}.', ['value1' => $language->name]));
             }
         }
     }

@@ -42,16 +42,16 @@ class EducationalProgramsMl extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'educational_program_id' => 'Education Program',
-            'lang' => 'Language',
-            'title' => 'Title',
-            'desc' => 'Description',
-            'img' => 'Image',
-            'doc_about_program' => 'Document about program',
-            'doc_educational_program_guide' => 'Document educational program guide',
-            'doc_subject_list' => 'Document subject list',
-            'doc_subject_list_remote' => 'Document subject list remote',
+            'id' => \Yii::t('app', 'ID'),
+            'educational_program_id' => \Yii::t('app', 'Education Program'),
+            'lang' => \Yii::t('app', 'Language'),
+            'title' => \Yii::t('app', 'Title'),
+            'desc' => \Yii::t('app', 'Description'),
+            'img' => \Yii::t('app', 'Image'),
+            'doc_about_program' => \Yii::t('app', 'Document about program'),
+            'doc_educational_program_guide' => \Yii::t('app', 'Document educational program guide'),
+            'doc_subject_list' => \Yii::t('app', 'Document subject list'),
+            'doc_subject_list_remote' => \Yii::t('app', 'Document subject list remote'),
 
         ];
     }

@@ -3,7 +3,7 @@
 use yii\helpers\Html;
 use yii\helpers\Url;
 
-$email = Yii::$app->user->isGuest ? 'Guest' : Yii::$app->user->identity->email;
+$email = Yii::$app->user->isGuest ? Yii::t('app', 'Guest') : Yii::$app->user->identity->email;
 ?>
 <nav class="main-header navbar navbar-expand navbar-white navbar-light">
     <ul class="navbar-nav">
@@ -29,7 +29,7 @@ $email = Yii::$app->user->isGuest ? 'Guest' : Yii::$app->user->identity->email;
                 <div class="dropdown-divider"></div>
                 <?php if (!Yii::$app->user->isGuest): ?>
                     <?= Html::beginForm(['/site/logout'], 'post', ['class' => 'px-3 py-1']) ?>
-                    <?= Html::submitButton('Logout', ['class' => 'btn btn-link dropdown-item p-0 text-left']) ?>
+                    <?= Html::submitButton(\Yii::t('app', 'Logout'), ['class' => 'btn btn-link dropdown-item p-0 text-left']) ?>
                     <?= Html::endForm() ?>
                 <?php endif; ?>
             </div>

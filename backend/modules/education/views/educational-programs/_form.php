@@ -17,10 +17,10 @@ $editorConfigs = [];
 $csrfParam = Yii::$app->request->csrfParam;
 $csrfToken = Yii::$app->request->csrfToken;
 $documentFields = [
-        'docAboutProgramFile' => ['doc_about_program', 'Document about program'],
-        'docEducationalProgramGuideFile' => ['doc_educational_program_guide', 'Educational program guide'],
-        'docSubjectListFile' => ['doc_subject_list', 'Subject list'],
-        'docSubjectListRemoteFile' => ['doc_subject_list_remote', 'Remote subject list'],
+        'docAboutProgramFile' => ['doc_about_program', \Yii::t('app', 'Document about program')],
+        'docEducationalProgramGuideFile' => ['doc_educational_program_guide', \Yii::t('app', 'Educational program guide')],
+        'docSubjectListFile' => ['doc_subject_list', \Yii::t('app', 'Subject list')],
+        'docSubjectListRemoteFile' => ['doc_subject_list_remote', \Yii::t('app', 'Remote subject list')],
 ];
 ?>
 
@@ -38,14 +38,14 @@ $documentFields = [
                </div>
                <div class="col-md-4">
                    <?= $form->field($model, 'is_remote')->dropDownList([
-                           1 => 'Yes',
-                           0 => 'No',
+                           1 => \Yii::t('app', 'Yes'),
+                           0 => \Yii::t('app', 'No'),
                    ]) ?>
                </div>
                <div class="col-md-4">
                    <?= $form->field($model, 'continuing_education')->dropDownList([
-                           1 => 'Yes',
-                           0 => 'No',
+                           1 => \Yii::t('app', 'Yes'),
+                           0 => \Yii::t('app', 'No'),
                    ]) ?>
                </div>
            </div>
@@ -96,14 +96,14 @@ $documentFields = [
                             aria-labelledby="lang-tab-<?= Html::encode($language->code) ?>"
                     >
                         <?= $form->field($model, $titleAttribute)
-                                ->label("Title ({$language->name})")
+                                ->label(\Yii::t('app', 'Title ({value1})', ['value1' => $language->name]))
                                 ->textInput([
                                         'maxlength' => true,
-                                        'placeholder' => "Title in {$language->name}",
+                                        'placeholder' => \Yii::t('app', 'Title in {value1}', ['value1' => $language->name]),
                                 ]) ?>
 
                         <?= $form->field($model, $descriptionAttribute)
-                                ->label("Description ({$language->name})")
+                                ->label(\Yii::t('app', 'Description ({value1})', ['value1' => $language->name]))
                                 ->widget(CkEditor::class, [
                                         'elfinderController' => ['elfinder', 'filter' => 'image', 'lang' => 'en'],
                                         'clientOptions' => [
@@ -122,7 +122,7 @@ $documentFields = [
                                 ]) ?>
 
                         <?= $form->field($model, "translations[{$language->code}][imgFile]")
-                                ->label("Image ({$language->name})")
+                                ->label(\Yii::t('app', 'Image ({value1})', ['value1' => $language->name]))
                                 ->fileInput([
                                         'accept' => '.png,.jpg,.jpeg,.gif,.webp,image/png,image/jpeg,image/gif,image/webp',
                                 ]) ?>
@@ -131,7 +131,7 @@ $documentFields = [
                         <?php if ($currentImage): ?>
                             <div class="mb-3">
                                 <?= Html::img($currentImage, [
-                                        'alt' => "Current image ({$language->name})",
+                                        'alt' => \Yii::t('app', 'Current image ({value1})', ['value1' => $language->name]),
                                         'class' => 'img-thumbnail',
                                         'style' => 'max-width: 240px; max-height: 180px;',
                                 ]) ?>
@@ -174,15 +174,15 @@ $documentFields = [
                                                 style="display: <?= $isMarkedForRemoval ? 'none' : 'flex' ?>; gap: .5rem;"
                                         >
                                             <?= Html::a(
-                                                    'View current PDF',
+                                                    \Yii::t('app', 'View current PDF'),
                                                     $currentDocument,
                                                     ['target' => '_blank', 'rel' => 'noopener noreferrer']
                                             ) ?>
                                             <?= Html::button('<i class="fas fa-trash" aria-hidden="true"></i>', [
                                                     'type' => 'button',
                                                     'class' => 'btn btn-sm btn-outline-danger js-remove-program-document',
-                                                    'title' => 'Remove uploaded PDF',
-                                                    'aria-label' => 'Remove uploaded PDF',
+                                                    'title' => \Yii::t('app', 'Remove uploaded PDF'),
+                                                    'aria-label' => \Yii::t('app', 'Remove uploaded PDF'),
                                                     'data-remove-target' => $removeInputId,
                                                     'data-file-target' => $fileInputId,
                                                     'data-current-target' => $currentDocumentId,
@@ -194,7 +194,7 @@ $documentFields = [
                                                 class="mb-3 text-danger"
                                                 style="display: <?= $isMarkedForRemoval ? 'block' : 'none' ?>;"
                                         >
-                                            PDF will be removed when you save.
+                                            <?= \Yii::t('app', 'PDF will be removed when you save.') ?>
                                         </p>
                                     <?php endif; ?>
                                 </div>
@@ -206,8 +206,8 @@ $documentFields = [
             </div>
         </div>
         <div class="card-footer">
-            <?= Html::submitButton($model->education_programs === null ? 'Create' : 'Update', ['class' => 'btn btn-primary']) ?>
-            <?= Html::a('Cancel', ['index'], ['class' => 'btn btn-default']) ?>
+            <?= Html::submitButton($model->education_programs === null ? \Yii::t('app', 'Create') : \Yii::t('app', 'Update'), ['class' => 'btn btn-primary']) ?>
+            <?= Html::a(\Yii::t('app', 'Cancel'), ['index'], ['class' => 'btn btn-default']) ?>
         </div>
     </div>
 

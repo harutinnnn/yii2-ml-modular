@@ -17,7 +17,7 @@ use yii\widgets\ActiveForm;
         <?php if ($model->id): ?>
             <div class="card-comments p-2">
                 <a href="/admin/conversations/members?conversation_id=<?= $model->id ?>">
-                    <button type="submit" class="btn btn-success">Members <i class="fas fa-users"></i></button>
+                    <button type="submit" class="btn btn-success"><?= \Yii::t('app', 'Members') ?> <i class="fas fa-users"></i></button>
                 </a>
             </div>
         <?php endif; ?>
@@ -49,7 +49,7 @@ use yii\widgets\ActiveForm;
             <?= $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
 
             <div class="form-group">
-                <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>
+                <?= Html::submitButton(\Yii::t('app', 'Save'), ['class' => 'btn btn-success']) ?>
             </div>
         </div>
 

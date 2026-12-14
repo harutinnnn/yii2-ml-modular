@@ -76,19 +76,21 @@ class ConferencesAndSeminarsForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'status' => 'Status',
-            'date' => 'Date',
-            'registration_close_date' => 'Registration close date',
-            'event_places' => 'Event places',
-            'time' => 'Time',
-            'imageFile' => 'Image',
+            'status' => \Yii::t('app', 'Status'),
+            'date' => \Yii::t('app', 'Date'),
+            'registration_close_date' => \Yii::t('app', 'Registration close date'),
+            'event_places' => \Yii::t('app', 'Event places'),
+            'time' => \Yii::t('app', 'Time'),
+            'imageFile' => \Yii::t('app', 'Image'),
+            'id' => \Yii::t('app', 'ID'),
+            'image' => \Yii::t('app', 'Image'),
         ];
     }
 
     public function validateTranslations(string $attribute): void
     {
         if ($this->getCompleteTranslations() === []) {
-            $this->addError($attribute, 'Fill in the title, text, place, organiser, topic and contact in at least one language.');
+            $this->addError($attribute, \Yii::t('app', 'Fill in the title, text, place, organiser, topic and contact in at least one language.'));
         }
     }
 

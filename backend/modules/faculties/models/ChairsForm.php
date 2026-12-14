@@ -81,13 +81,15 @@ class ChairsForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'status' => 'Status',
-            'pos' => 'Position',
-            'faculty_id' => 'Faculty',
-            'head_of_department' => 'Head of department',
-            'imageFile' => 'Image',
-            'programs' => 'Educational programs(optional)',
-            'staff' => 'Staff(optional)',
+            'status' => \Yii::t('app', 'Status'),
+            'pos' => \Yii::t('app', 'Position'),
+            'faculty_id' => \Yii::t('app', 'Faculty'),
+            'head_of_department' => \Yii::t('app', 'Head of department'),
+            'imageFile' => \Yii::t('app', 'Image'),
+            'programs' => \Yii::t('app', 'Educational programs(optional)'),
+            'staff' => \Yii::t('app', 'Staff(optional)'),
+            'id' => \Yii::t('app', 'ID'),
+            'image' => \Yii::t('app', 'Image'),
         ];
     }
 
@@ -99,11 +101,11 @@ class ChairsForm extends Model
 //            $text = trim((string) ($data['text'] ?? ''));
 
             if ($title === '') {
-                $this->addError("translations[{$language->code}][title]", "Title is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][title]", \Yii::t('app', 'Title is required for {value1}.', ['value1' => $language->name]));
             }
 
             if ($title === '') {
-                $this->addError("translations[{$language->code}][about_chair]", "About chair is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][about_chair]", \Yii::t('app', 'About chair is required for {value1}.', ['value1' => $language->name]));
             }
 
         }

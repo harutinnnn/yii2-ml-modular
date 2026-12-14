@@ -68,27 +68,34 @@ class Teacher extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'auth_key' => 'Auth Key',
-            'password' => 'Password',
-            'password_hash' => 'Password Hash',
-            'password_reset_token' => 'Password Reset Token',
-            'email' => 'Email',
-            'status' => 'Status',
-            'first_name' => 'First name',
-            'last_name' => 'Last name',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
-            'verification_token' => 'Verification Token',
+            'id' => \Yii::t('app', 'ID'),
+            'auth_key' => \Yii::t('app', 'Auth Key'),
+            'password' => \Yii::t('app', 'Password'),
+            'password_hash' => \Yii::t('app', 'Password Hash'),
+            'password_reset_token' => \Yii::t('app', 'Password Reset Token'),
+            'email' => \Yii::t('app', 'Email'),
+            'status' => \Yii::t('app', 'Status'),
+            'first_name' => \Yii::t('app', 'First name'),
+            'last_name' => \Yii::t('app', 'Last name'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
+            'verification_token' => \Yii::t('app', 'Verification Token'),
+
+            'middle_name' => \Yii::t('app', 'Middle Name'),
+            'phone' => \Yii::t('app', 'Phone'),
+            'teacher_academic_degree' => \Yii::t('app', 'Academic degree'),
+            'teacher_position' => \Yii::t('app', 'Teacher position'),
+            'faculty' => \Yii::t('app', 'Faculty'),
+            'chair' => \Yii::t('app', 'Chair'),
         ];
     }
 
     public static function statusOptions(): array
     {
         return [
-            self::STATUS_INACTIVE => 'Pending',
-            self::STATUS_ACTIVE => 'Published',
-            self::STATUS_REJECTED => 'Rejected',
+            self::STATUS_INACTIVE => \Yii::t('app', 'Pending'),
+            self::STATUS_ACTIVE => \Yii::t('app', 'Published'),
+            self::STATUS_REJECTED => \Yii::t('app', 'Rejected'),
         ];
     }
 
@@ -111,6 +118,6 @@ class Teacher extends \yii\db\ActiveRecord
 
     public function getStatusLabel(): string
     {
-        return self::statusOptions()[$this->status] ?? 'Unknown';
+        return self::statusOptions()[$this->status] ?? \Yii::t('app', 'Unknown');
     }
 }

@@ -72,10 +72,12 @@ class RoomsForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'status' => 'Status',
-            'pos' => 'Position',
-            'capacity' => 'Capacity',
-            'imageFile' => 'Image',
+            'status' => \Yii::t('app', 'Status'),
+            'pos' => \Yii::t('app', 'Position'),
+            'capacity' => \Yii::t('app', 'Capacity'),
+            'imageFile' => \Yii::t('app', 'Image'),
+            'id' => \Yii::t('app', 'ID'),
+            'img' => \Yii::t('app', 'Image'),
         ];
     }
 
@@ -86,7 +88,7 @@ class RoomsForm extends Model
             $title = trim((string)($data['title'] ?? ''));
 
             if ($title === '') {
-                $this->addError("translations[{$language->code}][title]", "Title is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][title]", \Yii::t('app', 'Title is required for {value1}.', ['value1' => $language->name]));
             }
         }
     }

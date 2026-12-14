@@ -58,13 +58,13 @@ class EventMemberRegistrations extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'event_id' => 'Event ID',
-            'first_name' => 'First Name',
-            'last_name' => 'Last Name',
-            'email' => 'Email',
-            'phone' => 'Phone',
-            'status' => 'Status',
+            'id' => \Yii::t('app', 'ID'),
+            'event_id' => \Yii::t('app', 'Event ID'),
+            'first_name' => \Yii::t('app', 'First Name'),
+            'last_name' => \Yii::t('app', 'Last Name'),
+            'email' => \Yii::t('app', 'Email'),
+            'phone' => \Yii::t('app', 'Phone'),
+            'status' => \Yii::t('app', 'Status'),
         ];
     }
 

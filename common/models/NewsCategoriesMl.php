@@ -34,10 +34,10 @@ class NewsCategoriesMl extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'news_categories_id' => 'News Category',
-            'lang' => 'Language',
-            'title' => 'Title',
+            'id' => \Yii::t('app', 'ID'),
+            'news_categories_id' => \Yii::t('app', 'News Category'),
+            'lang' => \Yii::t('app', 'Language'),
+            'title' => \Yii::t('app', 'Title'),
         ];
     }
 

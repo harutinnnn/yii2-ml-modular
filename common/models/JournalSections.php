@@ -67,10 +67,10 @@ class JournalSections extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'journal_id' => 'Journal',
-            'journal_section_type' => 'Journal Section Type',
-            'status' => 'Status',
+            'id' => \Yii::t('app', 'ID'),
+            'journal_id' => \Yii::t('app', 'Journal'),
+            'journal_section_type' => \Yii::t('app', 'Journal Section Type'),
+            'status' => \Yii::t('app', 'Status'),
         ];
     }
 
@@ -87,8 +87,8 @@ class JournalSections extends \yii\db\ActiveRecord
     public static function statusOptions(): array
     {
         return [
-            self::STATUS_INACTIVE => 'Pending',
-            self::STATUS_ACTIVE => 'Published',
+            self::STATUS_INACTIVE => \Yii::t('app', 'Pending'),
+            self::STATUS_ACTIVE => \Yii::t('app', 'Published'),
         ];
     }
 
@@ -115,14 +115,14 @@ class JournalSections extends \yii\db\ActiveRecord
     {
         return
             [
-                self::JOURNAL_SECTION_MANUSCRIPT_REQUIREMENTS => 'Manuscript requirements',
-                self::JOURNAL_SECTION_REFERENCE_FORMATTING_GUIDELINES => 'Reference formatting guidelines',
-                self::JOURNAL_PURPOSE_AND_VISION => 'Purpose and vision',
-                self::JOURNAL_PUBLICATION_POLICIES => 'Publication policies',
-                self::JOURNAL_INDEXING => 'Indexing',
-                self::JOURNAL_EDITOR_IN_CHIEF => 'Editor in chief',
-                self::JOURNAL_INTERNATIONAL_COUNCIL => 'International council',
-                self::JOURNAL_HEADINGS => 'Headings',
+                self::JOURNAL_SECTION_MANUSCRIPT_REQUIREMENTS => \Yii::t('app', 'Manuscript requirements'),
+                self::JOURNAL_SECTION_REFERENCE_FORMATTING_GUIDELINES => \Yii::t('app', 'Reference formatting guidelines'),
+                self::JOURNAL_PURPOSE_AND_VISION => \Yii::t('app', 'Purpose and vision'),
+                self::JOURNAL_PUBLICATION_POLICIES => \Yii::t('app', 'Publication policies'),
+                self::JOURNAL_INDEXING => \Yii::t('app', 'Indexing'),
+                self::JOURNAL_EDITOR_IN_CHIEF => \Yii::t('app', 'Editor in chief'),
+                self::JOURNAL_INTERNATIONAL_COUNCIL => \Yii::t('app', 'International council'),
+                self::JOURNAL_HEADINGS => \Yii::t('app', 'Headings'),
             ];
     }
 
@@ -177,6 +177,6 @@ class JournalSections extends \yii\db\ActiveRecord
             }
         }
 
-        return 'Untitled';
+        return \Yii::t('app', 'Untitled');
     }
 }

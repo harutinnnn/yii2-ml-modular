@@ -133,22 +133,25 @@ class MenuForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'status' => 'Status',
-            'show_in_menu' => 'Show In Menu',
-            'position' => 'Position',
-            'content_id' => 'Content',
-            'section_id' => 'Section',
-            'parent_id' => 'Parent',
-            'page_blocks' => 'Page block',
-            'tag' => 'Search tag',
-            'url' => 'URL',
-            'imageFile' => 'Image',
-            'headerImageFile' => 'Header Image',
-            'teacher_menu' => 'Teacher menu',
-            'is_flat_menu' => 'Is flat menu',
-            'student_menu' => 'Student menu',
-            'sidebar_menus' => 'Page sidebar menus',
-            'header_sub_menus' => 'Header sub menus',
+            'status' => \Yii::t('app', 'Status'),
+            'show_in_menu' => \Yii::t('app', 'Show In Menu'),
+            'position' => \Yii::t('app', 'Position'),
+            'content_id' => \Yii::t('app', 'Content'),
+            'section_id' => \Yii::t('app', 'Section'),
+            'parent_id' => \Yii::t('app', 'Parent'),
+            'page_blocks' => \Yii::t('app', 'Page block'),
+            'tag' => \Yii::t('app', 'Search tag'),
+            'url' => \Yii::t('app', 'URL'),
+            'imageFile' => \Yii::t('app', 'Image'),
+            'headerImageFile' => \Yii::t('app', 'Header Image'),
+            'teacher_menu' => \Yii::t('app', 'Teacher menu'),
+            'is_flat_menu' => \Yii::t('app', 'Is flat menu'),
+            'student_menu' => \Yii::t('app', 'Student menu'),
+            'sidebar_menus' => \Yii::t('app', 'Page sidebar menus'),
+            'header_sub_menus' => \Yii::t('app', 'Header sub menus'),
+            'id' => \Yii::t('app', 'ID'),
+            'image' => \Yii::t('app', 'Image'),
+            'header_image' => \Yii::t('app', 'Header Image'),
         ];
     }
 
@@ -157,7 +160,7 @@ class MenuForm extends Model
         foreach ($this->getLanguages() as $language) {
             $data = $this->translations[$language->code] ?? [];
             if (trim((string)($data['title'] ?? '')) === '') {
-                $this->addError("translations[{$language->code}][title]", "Title is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][title]", \Yii::t('app', 'Title is required for {value1}.', ['value1' => $language->name]));
             }
         }
     }
@@ -277,7 +280,7 @@ class MenuForm extends Model
     public static function contentOptions(): array
     {
         $items = Content::find()->with('translations')->orderBy(['id' => SORT_DESC])->all();
-        $result = ['' => 'None'];
+        $result = ['' => Yii::t('app', 'None')];
         foreach ($items as $item) {
             $result[$item->id] = '#' . $item->id . ' ' . $item->getDisplayTitle();
         }
@@ -296,7 +299,7 @@ class MenuForm extends Model
 
     public static function parentOptions(?int $excludeId = null): array
     {
-        $result = ['' => 'No Parent'];
+        $result = ['' => \Yii::t('app', 'No Parent')];
         $items = Menu::find()->with('translations')->where(['!=', 'id', intval($excludeId)])->orderBy(['position' => SORT_ASC, 'id' => SORT_ASC])->all();
         $result = self::getItemsWithParentTitles($items);
 //        foreach ($items as $item) {

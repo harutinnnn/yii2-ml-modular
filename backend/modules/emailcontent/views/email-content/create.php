@@ -3,8 +3,8 @@
 /** @var yii\web\View $this */
 /** @var backend\modules\emailcontent\models\EmailContentForm $model */
 
-$this->title = 'Create Email Content';
-$this->params['breadcrumbs'][] = ['label' => 'Email Contents', 'url' => ['index']];
+$this->title = \Yii::t('app', 'Create Email Content');
+$this->params['breadcrumbs'][] = ['label' => \Yii::t('app', 'Email Contents'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 

@@ -10,14 +10,14 @@ use yii\grid\GridView;
 /** @var backend\modules\education\models\AdmissionssSearch $searchModel */
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
-$this->title = 'Admissions';
+$this->title = \Yii::t('app', 'Admissions');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="admissions-index">
 
 
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <?= Html::a('Create Admissions', ['create'], ['class' => 'btn btn-success']) ?>
+        <?= Html::a(\Yii::t('app', 'Create Admissions'), ['create'], ['class' => 'btn btn-success']) ?>
     </div>
 
     <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
@@ -49,15 +49,15 @@ $this->params['breadcrumbs'][] = $this->title;
                             ],
                             [
                                     'class' => ActionColumn::class,
-                                    'header' => 'Actions',
+                                    'header' => \Yii::t('app', 'Actions'),
                                     'template' => '{delete}',
                                     'contentOptions' => ['class' => 'text-nowrap'],
                                     'buttons' => [
 //                                            'update' => static fn($url, $model) => Html::a('Edit', ['update', 'id' => $model->id], ['class' => 'btn btn-success btn-sm mr-1']),
-                                            'delete' => static fn($url, $model) => Html::a('Remove', ['delete', 'id' => $model->id], [
+                                            'delete' => static fn($url, $model) => Html::a(\Yii::t('app', 'Remove'), ['delete', 'id' => $model->id], [
                                                     'class' => 'btn btn-danger btn-sm',
                                                     'data-method' => 'post',
-                                                    'data-confirm' => 'Are you sure you want to delete this item?',
+                                                    'data-confirm' => \Yii::t('app', 'Are you sure you want to delete this item?'),
                                             ]),
                                     ],
                             ],

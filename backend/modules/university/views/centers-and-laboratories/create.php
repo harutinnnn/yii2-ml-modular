@@ -3,8 +3,8 @@
 /** @var yii\web\View $this */
 /** @var backend\modules\university\models\CentersAndLaboratoriesForm $model */
 
-$this->title = 'Create Center/Laboratory item';
-$this->params['breadcrumbs'][] = ['label' => 'Center/Laboratory items', 'url' => ['index']];
+$this->title = \Yii::t('app', 'Create Center/Laboratory item');
+$this->params['breadcrumbs'][] = ['label' => \Yii::t('app', 'Center/Laboratory items'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 

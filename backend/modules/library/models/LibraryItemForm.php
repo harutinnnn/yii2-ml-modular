@@ -84,13 +84,14 @@ class LibraryItemForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'status' => 'Status',
-            'type' => 'Type',
-            'url' => 'Url',
-            'year' => 'Year',
-            'file' => 'File',
-            'library_module_id' => 'Library module id',
-            'libraryItemFile' => 'file'
+            'status' => \Yii::t('app', 'Status'),
+            'type' => \Yii::t('app', 'Type'),
+            'url' => \Yii::t('app', 'Url'),
+            'year' => \Yii::t('app', 'Year'),
+            'file' => \Yii::t('app', 'File'),
+            'library_module_id' => \Yii::t('app', 'Library module id'),
+            'libraryItemFile' => \Yii::t('app', 'file'),
+            'id' => \Yii::t('app', 'ID'),
         ];
     }
 
@@ -102,7 +103,7 @@ class LibraryItemForm extends Model
             $text = trim((string)($data['text'] ?? ''));
 
             if ($title === '') {
-                $this->addError("translations[{$language->code}][title]", "Title is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][title]", \Yii::t('app', 'Title is required for {value1}.', ['value1' => $language->name]));
             }
         }
     }

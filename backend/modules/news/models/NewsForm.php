@@ -78,18 +78,20 @@ class NewsForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'status' => 'Status',
-            'category_id' => 'Category',
-            'date' => 'Date',
-            'imageFile' => 'Image',
-            'tags' => 'Tags',
+            'status' => \Yii::t('app', 'Status'),
+            'category_id' => \Yii::t('app', 'Category'),
+            'date' => \Yii::t('app', 'Date'),
+            'imageFile' => \Yii::t('app', 'Image'),
+            'tags' => \Yii::t('app', 'Tags'),
+            'id' => \Yii::t('app', 'ID'),
+            'image' => \Yii::t('app', 'Image'),
         ];
     }
 
     public function validateTranslations(string $attribute): void
     {
         if ($this->getCompleteTranslations() === []) {
-            $this->addError($attribute, 'Fill in the title, short description, and text in at least one language.');
+            $this->addError($attribute, \Yii::t('app', 'Fill in the title, short description, and text in at least one language.'));
         }
     }
 

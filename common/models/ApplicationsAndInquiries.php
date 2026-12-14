@@ -2,7 +2,6 @@
 
 namespace common\models;
 
-use common\components\I18n;
 use Yii;
 
 /**
@@ -56,11 +55,11 @@ class ApplicationsAndInquiries extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'user_id' => 'User ID',
-            'type' => 'Type',
-            'subject' => 'Subject',
-            'description' => 'Description',
+            'id' => \Yii::t('app', 'ID'),
+            'user_id' => \Yii::t('app', 'User ID'),
+            'type' => \Yii::t('app', 'Type'),
+            'subject' => \Yii::t('app', 'Subject'),
+            'description' => \Yii::t('app', 'Description'),
         ];
     }
 
@@ -70,10 +69,10 @@ class ApplicationsAndInquiries extends \yii\db\ActiveRecord
     public static function getTypes()
     {
         return [
-            self::TYPE_APPLICATION => I18n::translate(self::TYPE_APPLICATION),
-            self::TYPE_REPORT => I18n::translate(self::TYPE_REPORT),
-            self::TYPE_COMPLAINT => I18n::translate(self::TYPE_COMPLAINT),
-            self::TYPE_SUGGESTION => I18n::translate(self::TYPE_SUGGESTION),
+            self::TYPE_APPLICATION => \Yii::t('app', 'Application'),
+            self::TYPE_REPORT => \Yii::t('app', 'Report'),
+            self::TYPE_COMPLAINT => \Yii::t('app', 'Complaint'),
+            self::TYPE_SUGGESTION => \Yii::t('app', 'Suggestion'),
 
         ];
     }

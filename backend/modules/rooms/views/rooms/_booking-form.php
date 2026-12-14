@@ -53,8 +53,8 @@ use yii\bootstrap4\Html;
     <div class="card card-outline card-primary">
 
         <div class="card-footer">
-            <?= Html::submitButton($model->status === null ? 'Create' : 'Update', ['class' => 'btn btn-primary']) ?>
-            <?= Html::a('Cancel', ['booking','roomId' => $roomId], ['class' => 'btn btn-default']) ?>
+            <?= Html::submitButton($model->status === null ? \Yii::t('app', 'Create') : \Yii::t('app', 'Update'), ['class' => 'btn btn-primary']) ?>
+            <?= Html::a(\Yii::t('app', 'Cancel'), ['booking','roomId' => $roomId], ['class' => 'btn btn-default']) ?>
         </div>
     </div>
 

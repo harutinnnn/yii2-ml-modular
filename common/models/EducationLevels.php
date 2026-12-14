@@ -46,23 +46,23 @@ class EducationLevels extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'status' => 'Status',
-            'pos' => 'Position',
-            'img' => 'Image',
-            'as_edu_level' => 'As edu level',
-            'm_id' => 'Menu item',
-            'date' => 'Date',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => \Yii::t('app', 'ID'),
+            'status' => \Yii::t('app', 'Status'),
+            'pos' => \Yii::t('app', 'Position'),
+            'img' => \Yii::t('app', 'Image'),
+            'as_edu_level' => \Yii::t('app', 'As edu level'),
+            'm_id' => \Yii::t('app', 'Menu item'),
+            'date' => \Yii::t('app', 'Date'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
         ];
     }
 
     public static function statusOptions(): array
     {
         return [
-            self::STATUS_PENDING => 'Pending',
-            self::STATUS_PUBLISHED => 'Published',
+            self::STATUS_PENDING => \Yii::t('app', 'Pending'),
+            self::STATUS_PUBLISHED => \Yii::t('app', 'Published'),
         ];
     }
 
@@ -94,12 +94,12 @@ class EducationLevels extends ActiveRecord
             }
         }
 
-        return 'Untitled';
+        return \Yii::t('app', 'Untitled');
     }
 
     public function getStatusLabel(): string
     {
-        return self::statusOptions()[$this->status] ?? 'Unknown';
+        return self::statusOptions()[$this->status] ?? \Yii::t('app', 'Unknown');
     }
 
     /**

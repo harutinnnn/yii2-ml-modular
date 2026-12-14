@@ -30,7 +30,7 @@ $menuIdJson = Json::htmlEncode($menuId);
             <div class="col-md-8">
                 <div class="card card-secondary">
                     <div class="card-header">
-                        <h3 class="card-title">Block 1</h3>
+                        <h3 class="card-title"><?= \Yii::t('app', 'Block 1') ?></h3>
                     </div>
 
                     <div class="card-body">
@@ -42,7 +42,7 @@ $menuIdJson = Json::htmlEncode($menuId);
 
                         <div class="row">
                             <div class="col-md-6"><?= $form->field($model, 'content_id')->dropDownList($model::contentOptions()) ?></div>
-                            <div class="col-md-6"><?= $form->field($model, 'page_blocks')->dropDownList([0 => "None"] + ($page_blocks ?? [])) ?></div>
+                            <div class="col-md-6"><?= $form->field($model, 'page_blocks')->dropDownList([0 => \Yii::t('app', 'None')] + ($page_blocks ?? [])) ?></div>
                         </div>
 
                         <div class="row">
@@ -53,7 +53,7 @@ $menuIdJson = Json::htmlEncode($menuId);
                                 echo $form->field($model, 'parent_id')->widget(Select2::class, [
                                         'data' => $parentOptions,
                                         'options' => [
-                                                'placeholder' => 'Select parent menu...',
+                                                'placeholder' => \Yii::t('app', 'Select parent menu...'),
                                         ],
                                         'pluginOptions' => [
                                                 'allowClear' => true,
@@ -70,7 +70,7 @@ $menuIdJson = Json::htmlEncode($menuId);
             <div class="col-md-4">
                 <div class="card card-secondary">
                     <div class="card-header">
-                        <h3 class="card-title">Block 1</h3>
+                        <h3 class="card-title"><?= \Yii::t('app', 'Block 1') ?></h3>
                     </div>
 
                     <div class="card-body">
@@ -79,7 +79,7 @@ $menuIdJson = Json::htmlEncode($menuId);
                             <div class="col-md-12"><?= $form->field($model, 'status')->dropDownList(Menu::statusOptions()) ?></div>
                             <div class="col-md-12"><?= $form->field($model, 'show_in_menu')->dropDownList(Menu::booleanOptions()) ?></div>
                             <div class="col-md-12"><?= $form->field($model, 'position')->input('number') ?></div>
-                            <div class="col-md-12"><?= $form->field($model, 'tag')->dropDownList(['0' => '-- select search tag --']+AdvancedSearchForm::getCategories()) ?></div>
+                            <div class="col-md-12"><?= $form->field($model, 'tag')->dropDownList(['0' => \Yii::t('app', '-- select search tag --')]+AdvancedSearchForm::getCategories()) ?></div>
                         </div>
 
                     </div>
@@ -89,7 +89,7 @@ $menuIdJson = Json::htmlEncode($menuId);
             <div class="col-md-12">
                 <div class="card card-secondary">
                     <div class="card-header">
-                        <h3 class="card-title">Block 3</h3>
+                        <h3 class="card-title"><?= \Yii::t('app', 'Block 3') ?></h3>
                     </div>
 
                     <div class="card-body">
@@ -102,7 +102,7 @@ $menuIdJson = Json::htmlEncode($menuId);
                                 echo $form->field($model, 'sidebar_menus')->widget(Select2::class, [
                                         'data' => $parentOptions,
                                         'options' => [
-                                                'placeholder' => 'Select parent menu...',
+                                                'placeholder' => \Yii::t('app', 'Select parent menu...'),
                                                 'multiple' => true,
                                         ],
                                         'pluginOptions' => [
@@ -117,7 +117,7 @@ $menuIdJson = Json::htmlEncode($menuId);
                                 echo $form->field($model, 'header_sub_menus')->widget(Select2::class, [
                                         'data' => $parentOptions,
                                         'options' => [
-                                                'placeholder' => 'Select parent menu...',
+                                                'placeholder' => \Yii::t('app', 'Select parent menu...'),
                                                 'multiple' => true,
                                         ],
                                         'pluginOptions' => [
@@ -155,7 +155,7 @@ $menuIdJson = Json::htmlEncode($menuId);
             <div class="col-md-12">
                 <div class="card card-secondary">
                     <div class="card-header">
-                        <h3 class="card-title">Languages block</h3>
+                        <h3 class="card-title"><?= \Yii::t('app', 'Languages block') ?></h3>
                     </div>
 
 
@@ -179,7 +179,7 @@ $menuIdJson = Json::htmlEncode($menuId);
                                     <div class="tab-pane fade <?= $index === 0 ? 'show active' : '' ?>"
                                          id="menu-lang-<?= Html::encode($language->code) ?>" role="tabpanel">
                                         <div class="row">
-                                            <div class="col-md-6"><?= $form->field($model, "translations[{$language->code}][title]")->label("Title ({$language->name})")->textInput([
+                                            <div class="col-md-6"><?= $form->field($model, "translations[{$language->code}][title]")->label(\Yii::t('app', 'Title ({value1})', ['value1' => $language->name]))->textInput([
                                                         'maxlength' => true,
                                                         'class' => 'form-control js-menu-title',
                                                         'data-lang' => $language->code,
@@ -187,12 +187,12 @@ $menuIdJson = Json::htmlEncode($menuId);
                                             <div class="col-md-6"></div>
                                         </div>
                                         <div class="row">
-                                            <div class="col-md-6"><?= $form->field($model, "translations[{$language->code}][meta_title]")->label("Meta Title ({$language->name})")->textInput(['maxlength' => true]) ?></div>
+                                            <div class="col-md-6"><?= $form->field($model, "translations[{$language->code}][meta_title]")->label(\Yii::t('app', 'Meta Title ({value1})', ['value1' => $language->name]))->textInput(['maxlength' => true]) ?></div>
                                             <div class="col-md-6"></div>
                                         </div>
-                                        <?= $form->field($model, "translations[{$language->code}][meta_desc]")->label("Meta Description ({$language->name})")->textarea(['rows' => 2]) ?>
-                                        <?= $form->field($model, "translations[{$language->code}][meta_keywords]")->label("Meta Keywords ({$language->name})")->textarea(['rows' => 2]) ?>
-                                        <?= $form->field($model, "translations[{$language->code}][description]")->label("Description ({$language->name})")->widget(CkEditor::class, [
+                                        <?= $form->field($model, "translations[{$language->code}][meta_desc]")->label(\Yii::t('app', 'Meta Description ({value1})', ['value1' => $language->name]))->textarea(['rows' => 2]) ?>
+                                        <?= $form->field($model, "translations[{$language->code}][meta_keywords]")->label(\Yii::t('app', 'Meta Keywords ({value1})', ['value1' => $language->name]))->textarea(['rows' => 2]) ?>
+                                        <?= $form->field($model, "translations[{$language->code}][description]")->label(\Yii::t('app', 'Description ({value1})', ['value1' => $language->name]))->widget(CkEditor::class, [
                                                 'elfinderController' => ['elfinder', 'filter' => 'image', 'lang' => 'en'],
                                                 'clientOptions' => [
                                                         'height' => 220,
@@ -212,8 +212,8 @@ $menuIdJson = Json::htmlEncode($menuId);
                             </div>
                         </div>
                         <div class="card-footer">
-                            <?= Html::submitButton($model->menu === null ? 'Create' : 'Update', ['class' => 'btn btn-primary']) ?>
-                            <?= Html::a('Cancel', ['index'], ['class' => 'btn btn-default']) ?>
+                            <?= Html::submitButton($model->menu === null ? \Yii::t('app', 'Create') : \Yii::t('app', 'Update'), ['class' => 'btn btn-primary']) ?>
+                            <?= Html::a(\Yii::t('app', 'Cancel'), ['index'], ['class' => 'btn btn-default']) ?>
                         </div>
                     </div>
                 </div>

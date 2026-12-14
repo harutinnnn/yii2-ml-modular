@@ -41,37 +41,37 @@ class Menu extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'status' => 'Status',
-            'show_in_menu' => 'Show In Menu',
-            'position' => 'Position',
-            'content_id' => 'Content',
-            'section_id' => 'Section',
-            'parent_id' => 'Parent',
-            'url' => 'URL',
-            'image' => 'Image',
-            'header_image' => 'Header Image',
-            'teacher_menu' => 'Teacher menu',
-            'student_menu' => 'Student menu',
-            'is_flat_menu' => 'Is flat menu',
-            'page_blocks' => 'Page block',
-            'tag' => 'Search tag',
+            'id' => \Yii::t('app', 'ID'),
+            'status' => \Yii::t('app', 'Status'),
+            'show_in_menu' => \Yii::t('app', 'Show In Menu'),
+            'position' => \Yii::t('app', 'Position'),
+            'content_id' => \Yii::t('app', 'Content'),
+            'section_id' => \Yii::t('app', 'Section'),
+            'parent_id' => \Yii::t('app', 'Parent'),
+            'url' => \Yii::t('app', 'URL'),
+            'image' => \Yii::t('app', 'Image'),
+            'header_image' => \Yii::t('app', 'Header Image'),
+            'teacher_menu' => \Yii::t('app', 'Teacher menu'),
+            'student_menu' => \Yii::t('app', 'Student menu'),
+            'is_flat_menu' => \Yii::t('app', 'Is flat menu'),
+            'page_blocks' => \Yii::t('app', 'Page block'),
+            'tag' => \Yii::t('app', 'Search tag'),
         ];
     }
 
     public static function statusOptions(): array
     {
         return [
-            self::STATUS_PENDING => 'Pending',
-            self::STATUS_PUBLISHED => 'Published',
+            self::STATUS_PENDING => \Yii::t('app', 'Pending'),
+            self::STATUS_PUBLISHED => \Yii::t('app', 'Published'),
         ];
     }
 
     public static function booleanOptions(): array
     {
         return [
-            0 => 'No',
-            1 => 'Yes',
+            0 => \Yii::t('app', 'No'),
+            1 => \Yii::t('app', 'Yes'),
         ];
     }
 
@@ -122,12 +122,12 @@ class Menu extends ActiveRecord
             }
         }
 
-        return 'Untitled';
+        return \Yii::t('app', 'Untitled');
     }
 
     public function getStatusLabel(): string
     {
-        return self::statusOptions()[$this->status] ?? 'Unknown';
+        return self::statusOptions()[$this->status] ?? \Yii::t('app', 'Unknown');
     }
 
 

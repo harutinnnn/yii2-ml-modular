@@ -53,7 +53,7 @@ $csrfToken = Yii::$app->request->csrfToken;
     <div class="col-md-12">
         <div class="card card-secondary">
             <div class="card-header">
-                <h3 class="card-title">Tags block</h3>
+                <h3 class="card-title"><?= \Yii::t('app', 'Tags block') ?></h3>
             </div>
 
             <div class="card-body">
@@ -63,7 +63,7 @@ $csrfToken = Yii::$app->request->csrfToken;
                         echo $form->field($model, 'tags')->widget(Select2::class, [
                                 'data' => $tags ?? [],
                                 'options' => [
-                                        'placeholder' => 'Select news tags',
+                                        'placeholder' => \Yii::t('app', 'Select news tags'),
                                         'multiple' => true,
                                 ],
                                 'pluginOptions' => [
@@ -109,23 +109,23 @@ $csrfToken = Yii::$app->request->csrfToken;
                             aria-labelledby="lang-tab-<?= Html::encode($language->code) ?>"
                     >
                         <?= $form->field($model, "translations[{$language->code}][title]")
-                                ->label("Title ({$language->name})")
+                                ->label(\Yii::t('app', 'Title ({value1})', ['value1' => $language->name]))
                                 ->textInput([
                                         'maxlength' => true,
-                                        'placeholder' => "Title in {$language->name}",
+                                        'placeholder' => \Yii::t('app', 'Title in {value1}', ['value1' => $language->name]),
                                 ]) ?>
 
                         <?= $form->field($model, "translations[{$language->code}][short]")
-                                ->label("Short ({$language->name})")
+                                ->label(\Yii::t('app', 'Short ({value1})', ['value1' => $language->name]))
                                 ->textarea([
                                         'maxlength' => true,
-                                        'placeholder' => "Short in {$language->name}",
+                                        'placeholder' => \Yii::t('app', 'Short in {value1}', ['value1' => $language->name]),
                                 ]) ?>
 
                         <?= $form->field($model, "translations[{$language->code}][text]")
-                                ->label("Text ({$language->name})")
+                                ->label(\Yii::t('app', 'Text ({value1})', ['value1' => $language->name]))
                                 ->hiddenInput(['id' => "post-text-{$language->code}"])
-                                ->label("Text ({$language->name})") ?>
+                                ->label(\Yii::t('app', 'Text ({value1})', ['value1' => $language->name])) ?>
                         <div
                                 class="border rounded p-3 bg-white js-editorjs-holder"
                                 id="editorjs-<?= Html::encode($language->code) ?>"
@@ -143,8 +143,8 @@ $csrfToken = Yii::$app->request->csrfToken;
             </div>
         </div>
         <div class="card-footer">
-            <?= Html::submitButton($model->news === null ? 'Create' : 'Update', ['class' => 'btn btn-primary']) ?>
-            <?= Html::a('Cancel', ['index'], ['class' => 'btn btn-default']) ?>
+            <?= Html::submitButton($model->news === null ? \Yii::t('app', 'Create') : \Yii::t('app', 'Update'), ['class' => 'btn btn-primary']) ?>
+            <?= Html::a(\Yii::t('app', 'Cancel'), ['index'], ['class' => 'btn btn-default']) ?>
         </div>
     </div>
 

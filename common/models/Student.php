@@ -71,26 +71,29 @@ class Student extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'auth_key' => 'Auth Key',
-            'password' => 'Password',
-            'password_hash' => 'Password Hash',
-            'password_reset_token' => 'Password Reset Token',
-            'email' => 'Email',
-            'status' => 'Status',
-            'first_name' => 'First name',
-            'last_name' => 'Last name',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
-            'verification_token' => 'Verification Token',
+            'id' => \Yii::t('app', 'ID'),
+            'auth_key' => \Yii::t('app', 'Auth Key'),
+            'password' => \Yii::t('app', 'Password'),
+            'password_hash' => \Yii::t('app', 'Password Hash'),
+            'password_reset_token' => \Yii::t('app', 'Password Reset Token'),
+            'email' => \Yii::t('app', 'Email'),
+            'status' => \Yii::t('app', 'Status'),
+            'first_name' => \Yii::t('app', 'First name'),
+            'last_name' => \Yii::t('app', 'Last name'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
+            'verification_token' => \Yii::t('app', 'Verification Token'),
+            'phone' => \Yii::t('app', 'Phone'),
+            'course' => \Yii::t('app', 'Course'),
+            'chair' => \Yii::t('app', 'Chair'),
         ];
     }
 
     public static function statusOptions(): array
     {
         return [
-            StatusList::STATUS_ACTIVE => 'Published',
-            StatusList::STATUS_PENDING => 'Pending',
+            StatusList::STATUS_ACTIVE => \Yii::t('app', 'Published'),
+            StatusList::STATUS_PENDING => \Yii::t('app', 'Pending'),
         ];
     }
 
@@ -154,6 +157,6 @@ class Student extends \yii\db\ActiveRecord
 
     public function getStatusLabel(): string
     {
-        return self::statusOptions()[$this->status] ?? 'Unknown';
+        return self::statusOptions()[$this->status] ?? \Yii::t('app', 'Unknown');
     }
 }

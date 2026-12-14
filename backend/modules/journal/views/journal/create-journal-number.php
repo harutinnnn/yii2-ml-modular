@@ -5,9 +5,9 @@ use yii\helpers\Html;
 /** @var yii\web\View $this */
 /** @var common\models\JournalNumbers $model */
 
-$this->title = 'Create Journal Number';
-$this->params['breadcrumbs'][] = ['label' => 'Journal', 'url' => ['index']];
-$this->params['breadcrumbs'][] = ['label' => 'Journal Numbers', 'url' => ['index']];
+$this->title = \Yii::t('app', 'Create Journal Number');
+$this->params['breadcrumbs'][] = ['label' => \Yii::t('app', 'Journal'), 'url' => ['index']];
+$this->params['breadcrumbs'][] = ['label' => \Yii::t('app', 'Journal Numbers'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="journal-numbers-create">

@@ -8,13 +8,13 @@ use yii\grid\ActionColumn;
 use yii\grid\GridView;
 use yii\helpers\Html;
 
-$this->title = 'Languages';
+$this->title = \Yii::t('app', 'Languages');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 
 <div class="language-index">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <?= Html::a('Create Language', ['create'], ['class' => 'btn btn-primary']) ?>
+        <?= Html::a(\Yii::t('app', 'Create Language'), ['create'], ['class' => 'btn btn-primary']) ?>
     </div>
 
     <div class="card">
@@ -34,20 +34,20 @@ $this->params['breadcrumbs'][] = $this->title;
                     [
                         'attribute' => 'is_default',
                         'format' => 'boolean',
-                        'filter' => [1 => 'Yes', 0 => 'No'],
+                        'filter' => [1 => \Yii::t('app', 'Yes'), 0 => \Yii::t('app', 'No')],
                     ],
                     [
                         'attribute' => 'is_active',
                         'format' => 'boolean',
-                        'filter' => [1 => 'Yes', 0 => 'No'],
+                        'filter' => [1 => \Yii::t('app', 'Yes'), 0 => \Yii::t('app', 'No')],
                     ],
                     [
                         'class' => ActionColumn::class,
-                        'header' => 'Actions',
+                        'header' => \Yii::t('app', 'Actions'),
                         'template' => '{update}',
                         'contentOptions' => ['class' => 'text-nowrap'],
                         'buttons' => [
-                            'update' => static fn($url, $model) => Html::a('Edit', ['update', 'id' => $model->id], ['class' => 'btn btn-success btn-sm mr-1']),
+                            'update' => static fn($url, $model) => Html::a(\Yii::t('app', 'Edit'), ['update', 'id' => $model->id], ['class' => 'btn btn-success btn-sm mr-1']),
 
                         ],
                     ],

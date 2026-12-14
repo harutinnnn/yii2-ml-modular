@@ -55,18 +55,18 @@ class RoomsBoocking extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'user_id' => 'User',
-            'room_id' => 'Room ID',
-            'book_date' => 'Book Date',
-            'start_time' => 'Start Time',
-            'end_time' => 'End Time',
-            'book_owner' => 'Book Owner',
-            'purpose_of_use_or_name' => 'Purpose Of Use Or Name',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
-            'equipment' => 'Equipment',
-            'status' => 'Status',
+            'id' => \Yii::t('app', 'ID'),
+            'user_id' => \Yii::t('app', 'User'),
+            'room_id' => \Yii::t('app', 'Room ID'),
+            'book_date' => \Yii::t('app', 'Book Date'),
+            'start_time' => \Yii::t('app', 'Start Time'),
+            'end_time' => \Yii::t('app', 'End Time'),
+            'book_owner' => \Yii::t('app', 'Book Owner'),
+            'purpose_of_use_or_name' => \Yii::t('app', 'Purpose Of Use Or Name'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
+            'equipment' => \Yii::t('app', 'Equipment'),
+            'status' => \Yii::t('app', 'Status'),
         ];
     }
 

@@ -38,13 +38,13 @@ class ContentMl extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'content_id' => 'Content',
-            'lang' => 'Language',
-            'title' => 'Title',
-            'text' => 'Text',
-            'pre_title' => 'Pre title',
-            'quote' => 'Quote',
+            'id' => \Yii::t('app', 'ID'),
+            'content_id' => \Yii::t('app', 'Content'),
+            'lang' => \Yii::t('app', 'Language'),
+            'title' => \Yii::t('app', 'Title'),
+            'text' => \Yii::t('app', 'Text'),
+            'pre_title' => \Yii::t('app', 'Pre title'),
+            'quote' => \Yii::t('app', 'Quote'),
         ];
     }
 

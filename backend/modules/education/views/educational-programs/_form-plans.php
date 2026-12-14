@@ -17,10 +17,10 @@ $editorConfigs = [];
 $csrfParam = Yii::$app->request->csrfParam;
 $csrfToken = Yii::$app->request->csrfToken;
 $documentFields = [
-        'docAboutProgramFile' => ['doc_about_program', 'Document about program'],
-        'docEducationalProgramGuideFile' => ['doc_educational_program_guide', 'Educational program guide'],
-        'docSubjectListFile' => ['doc_subject_list', 'Subject list'],
-        'docSubjectListRemoteFile' => ['doc_subject_list_remote', 'Remote subject list'],
+        'docAboutProgramFile' => ['doc_about_program', \Yii::t('app', 'Document about program')],
+        'docEducationalProgramGuideFile' => ['doc_educational_program_guide', \Yii::t('app', 'Educational program guide')],
+        'docSubjectListFile' => ['doc_subject_list', \Yii::t('app', 'Subject list')],
+        'docSubjectListRemoteFile' => ['doc_subject_list_remote', \Yii::t('app', 'Remote subject list')],
 ];
 ?>
 
@@ -77,16 +77,16 @@ $documentFields = [
                             aria-labelledby="lang-tab-<?= Html::encode($language->code) ?>"
                     >
                         <?= $form->field($model, $titleAttribute)
-                                ->label("Title ({$language->name})")
+                                ->label(\Yii::t('app', 'Title ({value1})', ['value1' => $language->name]))
                                 ->textInput([
                                         'maxlength' => true,
-                                        'placeholder' => "Title in {$language->name}",
+                                        'placeholder' => \Yii::t('app', 'Title in {value1}', ['value1' => $language->name]),
                                 ]) ?>
 
 
 
                         <?= $form->field($model, "translations[{$language->code}][text]")
-                                ->label("Text ({$language->name})")
+                                ->label(\Yii::t('app', 'Text ({value1})', ['value1' => $language->name]))
                                 ->widget(CkEditor::class, [
                                         'elfinderController' => ['elfinder', 'filter' => 'image', 'lang' => 'en'],
                                         'clientOptions' => [
@@ -110,8 +110,8 @@ $documentFields = [
             </div>
         </div>
         <div class="card-footer">
-            <?= Html::submitButton($model->education_plan === null ? 'Create' : 'Update', ['class' => 'btn btn-primary']) ?>
-            <?= Html::a('Cancel', ['index'], ['class' => 'btn btn-default']) ?>
+            <?= Html::submitButton($model->education_plan === null ? \Yii::t('app', 'Create') : \Yii::t('app', 'Update'), ['class' => 'btn btn-primary']) ?>
+            <?= Html::a(\Yii::t('app', 'Cancel'), ['index'], ['class' => 'btn btn-default']) ?>
         </div>
     </div>
 

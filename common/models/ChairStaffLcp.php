@@ -43,8 +43,8 @@ class ChairStaffLcp extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'chair_id' => 'Chair ID',
-            'user_id' => 'User ID',
+            'chair_id' => \Yii::t('app', 'Chair ID'),
+            'user_id' => \Yii::t('app', 'User ID'),
         ];
     }
 

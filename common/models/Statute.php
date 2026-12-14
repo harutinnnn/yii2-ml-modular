@@ -61,11 +61,11 @@ class Statute extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'status' => 'Status',
-            'file' => 'File',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => \Yii::t('app', 'ID'),
+            'status' => \Yii::t('app', 'Status'),
+            'file' => \Yii::t('app', 'File'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
         ];
     }
 
@@ -86,15 +86,15 @@ class Statute extends \yii\db\ActiveRecord
     public static function optsType()
     {
         return [
-            self::TYPE_STATUTE => 'Statute',
-            self::TYPE_INTERNAL_REGULATIONS => 'Internal regulations',
-            self::TYPE_STRATEGIC_PLANS => 'Strategic plans',
-            self::TYPE_QUALITY_ASSURANCE_SYSTEM => 'Quality assurance system',
-            self::TYPE_REPORTS => 'Reports',
-            self::TYPE_INTERNATIONAL_ACCREDITATION => 'International accreditation',
-            self::TYPE_BUDGET_AND_REPORTS => 'Budget and reports',
-            self::TYPE_PROCUREMENT => 'Procurement',
-            self::TYPE_JOB_VACANCIES => 'Job vacancies',
+            self::TYPE_STATUTE => \Yii::t('app', 'Statute'),
+            self::TYPE_INTERNAL_REGULATIONS => \Yii::t('app', 'Internal regulations'),
+            self::TYPE_STRATEGIC_PLANS => \Yii::t('app', 'Strategic plans'),
+            self::TYPE_QUALITY_ASSURANCE_SYSTEM => \Yii::t('app', 'Quality assurance system'),
+            self::TYPE_REPORTS => \Yii::t('app', 'Reports'),
+            self::TYPE_INTERNATIONAL_ACCREDITATION => \Yii::t('app', 'International accreditation'),
+            self::TYPE_BUDGET_AND_REPORTS => \Yii::t('app', 'Budget and reports'),
+            self::TYPE_PROCUREMENT => \Yii::t('app', 'Procurement'),
+            self::TYPE_JOB_VACANCIES => \Yii::t('app', 'Job vacancies'),
         ];
     }
 
@@ -105,7 +105,7 @@ class Statute extends \yii\db\ActiveRecord
             return self::optsType();
         }
 
-        return self::optsType()[$type] ?? 'Unknown';
+        return self::optsType()[$type] ?? \Yii::t('app', 'Unknown');
     }
 
     public function beforeSave($insert)

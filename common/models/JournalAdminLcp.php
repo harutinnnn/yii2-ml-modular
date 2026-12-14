@@ -48,8 +48,10 @@ class JournalAdminLcp extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'journal_id' => 'Journal ID',
-            'admin_id' => 'Admin ID',
+            'journal_id' => \Yii::t('app', 'Journal ID'),
+            'admin_id' => \Yii::t('app', 'Admin ID'),
+
+            'adminIds' => \Yii::t('app', 'Admins'),
         ];
     }
 

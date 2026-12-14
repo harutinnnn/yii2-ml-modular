@@ -37,12 +37,12 @@ class ChairsMl extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'chair_id' => 'Chair',
-            'lang' => 'Language',
-            'title' => 'Title',
-            'text' => 'Text',
-            'about_chair' => 'About chair',
+            'id' => \Yii::t('app', 'ID'),
+            'chair_id' => \Yii::t('app', 'Chair'),
+            'lang' => \Yii::t('app', 'Language'),
+            'title' => \Yii::t('app', 'Title'),
+            'text' => \Yii::t('app', 'Text'),
+            'about_chair' => \Yii::t('app', 'About chair'),
         ];
     }
 

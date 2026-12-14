@@ -33,7 +33,7 @@ $csrfToken = Yii::$app->request->csrfToken;
                     echo $form->field($model, 'm_id')->widget(Select2::class, [
                             'data' => $menuItem ?? [],
                             'options' => [
-                                    'placeholder' => 'Select menu item(optional)',
+                                    'placeholder' => \Yii::t('app', 'Select menu item(optional)'),
                             ],
                             'pluginOptions' => [
                                     'allowClear' => true,
@@ -84,12 +84,12 @@ $csrfToken = Yii::$app->request->csrfToken;
                             aria-labelledby="lang-tab-<?= Html::encode($language->code) ?>"
                     >
                         <?= $form->field($model, "translations[{$language->code}][title]")
-                                ->label("Title ({$language->name})")
+                                ->label(\Yii::t('app', 'Title ({value1})', ['value1' => $language->name]))
                                 ->textInput([
                                         'maxlength' => true,
-                                        'placeholder' => "Title in {$language->name}",
+                                        'placeholder' => \Yii::t('app', 'Title in {value1}', ['value1' => $language->name]),
                                 ]) ?>
-                        <?= $form->field($model, "translations[{$language->code}][text]")->label("text ({$language->name})")->widget(CkEditor::class, [
+                        <?= $form->field($model, "translations[{$language->code}][text]")->label(\Yii::t('app', 'text ({value1})', ['value1' => $language->name]))->widget(CkEditor::class, [
                                 'elfinderController' => ['elfinder', 'filter' => 'image', 'lang' => 'en'],
                                 'clientOptions' => [
                                         'height' => 220,
@@ -106,7 +106,7 @@ $csrfToken = Yii::$app->request->csrfToken;
                         ]) ?>
 
                         <?= $form->field($model, "translations[{$language->code}][imgFile]")
-                                ->label("Image ({$language->name})")
+                                ->label(\Yii::t('app', 'Image ({value1})', ['value1' => $language->name]))
                                 ->fileInput([
                                         'accept' => '.png,.jpg,.jpeg,.gif,.webp,image/png,image/jpeg,image/gif,image/webp',
                                 ]) ?>
@@ -115,7 +115,7 @@ $csrfToken = Yii::$app->request->csrfToken;
                         <?php if ($currentImage): ?>
                             <div class="mb-3">
                                 <?= Html::img($currentImage, [
-                                        'alt' => "Current image ({$language->name})",
+                                        'alt' => \Yii::t('app', 'Current image ({value1})', ['value1' => $language->name]),
                                         'class' => 'img-thumbnail',
                                         'style' => 'max-width: 240px; max-height: 180px;',
                                 ]) ?>
@@ -127,8 +127,8 @@ $csrfToken = Yii::$app->request->csrfToken;
             </div>
         </div>
         <div class="card-footer">
-            <?= Html::submitButton($model->education_levels === null ? 'Create' : 'Update', ['class' => 'btn btn-primary']) ?>
-            <?= Html::a('Cancel', ['index'], ['class' => 'btn btn-default']) ?>
+            <?= Html::submitButton($model->education_levels === null ? \Yii::t('app', 'Create') : \Yii::t('app', 'Update'), ['class' => 'btn btn-primary']) ?>
+            <?= Html::a(\Yii::t('app', 'Cancel'), ['index'], ['class' => 'btn btn-default']) ?>
         </div>
     </div>
 

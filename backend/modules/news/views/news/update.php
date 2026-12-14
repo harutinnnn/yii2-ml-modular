@@ -3,8 +3,8 @@
 /** @var yii\web\View $this */
 /** @var backend\modules\news\models\NewsForm $model */
 
-$this->title = 'Update News #' . $model->news?->id;
-$this->params['breadcrumbs'][] = ['label' => 'News', 'url' => ['index']];
+$this->title = \Yii::t('app', 'Update News #') . $model->news?->id;
+$this->params['breadcrumbs'][] = ['label' => \Yii::t('app', 'News'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 

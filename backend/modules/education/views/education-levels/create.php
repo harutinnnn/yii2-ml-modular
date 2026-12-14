@@ -3,8 +3,8 @@
 /** @var yii\web\View $this */
 /** @var backend\modules\education\models\EducationLevelsForm $model */
 
-$this->title = 'Create Category';
-$this->params['breadcrumbs'][] = ['label' => 'Education Levels', 'url' => ['index']];
+$this->title = \Yii::t('app', 'Create Category');
+$this->params['breadcrumbs'][] = ['label' => \Yii::t('app', 'Education Levels'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 

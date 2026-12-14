@@ -3,8 +3,8 @@
 /** @var yii\web\View $this */
 /** @var backend\modules\education\models\ScheduleForm $model */
 
-$this->title = 'Create Schedule item';
-$this->params['breadcrumbs'][] = ['label' => 'Schedule items', 'url' => ['index']];
+$this->title = \Yii::t('app', 'Create Schedule item');
+$this->params['breadcrumbs'][] = ['label' => \Yii::t('app', 'Schedule items'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 

@@ -60,7 +60,7 @@ CkEditorAsset::register($this);
                     <div class="tab-pane fade <?= $index === 0 ? 'show active' : '' ?>"
                          id="frontend-language-pane-<?= Html::encode($language->code) ?>" role="tabpanel">
                         <?= $form->field($model, "translations[{$language->code}][text]")
-                                ->label("Text ({$language->name})")
+                                ->label(\Yii::t('app', 'Text ({value1})', ['value1' => $language->name]))
                                 ->textarea([
                                         'rows' => 8,
                                         'class' => 'form-control js-frontend-language-text',
@@ -71,8 +71,8 @@ CkEditorAsset::register($this);
             </div>
         </div>
         <div class="card-footer">
-            <?= Html::submitButton($model->frontendLanguage === null ? 'Create' : 'Update', ['class' => 'btn btn-primary']) ?>
-            <?= Html::a('Cancel', ['index'], ['class' => 'btn btn-default']) ?>
+            <?= Html::submitButton($model->frontendLanguage === null ? \Yii::t('app', 'Create') : \Yii::t('app', 'Update'), ['class' => 'btn btn-primary']) ?>
+            <?= Html::a(\Yii::t('app', 'Cancel'), ['index'], ['class' => 'btn btn-default']) ?>
         </div>
     </div>
 

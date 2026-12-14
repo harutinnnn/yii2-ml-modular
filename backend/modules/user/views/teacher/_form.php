@@ -42,7 +42,7 @@ use yii\widgets\ActiveForm;
                     <?= $form->field($model, "teacher_academic_degree")
                             ->textInput([
                                     'maxlength' => true,
-                                    'placeholder' => "Teacher degree",
+                                    'placeholder' => \Yii::t('app', 'Teacher degree'),
                             ]) ?>
                 </div>
 
@@ -50,7 +50,7 @@ use yii\widgets\ActiveForm;
                     <?= $form->field($model, "teacher_position")
                             ->textInput([
                                     'maxlength' => true,
-                                    'placeholder' => "Position",
+                                    'placeholder' => \Yii::t('app', 'Position'),
                             ]) ?>
                 </div>
 
@@ -58,7 +58,7 @@ use yii\widgets\ActiveForm;
                     <?= $form->field($model, "profession")
                             ->textInput([
                                     'maxlength' => true,
-                                    'placeholder' => "Profession",
+                                    'placeholder' => \Yii::t('app', 'Profession'),
                             ]) ?>
                 </div>
 
@@ -86,21 +86,21 @@ use yii\widgets\ActiveForm;
                     <?= $form->field($model, "first_name")
                             ->textInput([
                                     'maxlength' => true,
-                                    'placeholder' => "First name",
+                                    'placeholder' => \Yii::t('app', 'First name'),
                             ]) ?>
                 </div>
                 <div class="col-md-6">
                     <?= $form->field($model, "last_name")
                             ->textInput([
                                     'maxlength' => true,
-                                    'placeholder' => "Last name",
+                                    'placeholder' => \Yii::t('app', 'Last name'),
                             ]) ?>
                 </div>
                 <div class="col-md-6">
                     <?= $form->field($model, "middle_name")
                             ->textInput([
                                     'maxlength' => true,
-                                    'placeholder' => "Middle name",
+                                    'placeholder' => \Yii::t('app', 'Middle name'),
                             ]) ?>
                 </div>
             </div>
@@ -112,7 +112,7 @@ use yii\widgets\ActiveForm;
                             ->textInput([
                                     'disabled' => intval($model->id) ? 'disabled' : false,
                                     'maxlength' => true,
-                                    'placeholder' => "Email",
+                                    'placeholder' => \Yii::t('app', 'Email'),
                             ]) ?>
                 </div>
 
@@ -121,7 +121,7 @@ use yii\widgets\ActiveForm;
                             ->textInput([
                                     'disabled' => intval($model->id) ? 'disabled' : false,
                                     'maxlength' => true,
-                                    'placeholder' => "Email",
+                                    'placeholder' => \Yii::t('app', 'Email'),
                             ]) ?>
                 </div>
 
@@ -129,7 +129,7 @@ use yii\widgets\ActiveForm;
                     <?= $form->field($model, "phone")
                             ->textInput([
                                     'maxlength' => true,
-                                    'placeholder' => "Phone",
+                                    'placeholder' => \Yii::t('app', 'Phone'),
                             ]) ?>
                 </div>
             </div>
@@ -139,7 +139,7 @@ use yii\widgets\ActiveForm;
 
 
     <div class="form-group">
-        <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>
+        <?= Html::submitButton(\Yii::t('app', 'Save'), ['class' => 'btn btn-success']) ?>
     </div>
 
     <?php ActiveForm::end(); ?>

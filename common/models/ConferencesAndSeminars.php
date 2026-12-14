@@ -60,15 +60,15 @@ class ConferencesAndSeminars extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'status' => 'Status',
-            'image' => 'Image',
-            'date' => 'Date',
-            'time' => 'Time',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
-            'event_places' => 'Event Places',
-            'registration_close_date' => 'Registration Close Date',
+            'id' => \Yii::t('app', 'ID'),
+            'status' => \Yii::t('app', 'Status'),
+            'image' => \Yii::t('app', 'Image'),
+            'date' => \Yii::t('app', 'Date'),
+            'time' => \Yii::t('app', 'Time'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
+            'event_places' => \Yii::t('app', 'Event Places'),
+            'registration_close_date' => \Yii::t('app', 'Registration Close Date'),
         ];
     }
 

@@ -47,10 +47,10 @@ class NewsTagsMl extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'tag_id' => 'Tag ID',
-            'lang' => 'Lang',
-            'title' => 'Title',
+            'id' => \Yii::t('app', 'ID'),
+            'tag_id' => \Yii::t('app', 'Tag ID'),
+            'lang' => \Yii::t('app', 'Lang'),
+            'title' => \Yii::t('app', 'Title'),
         ];
     }
 

@@ -3,8 +3,8 @@
 /** @var yii\web\View $this */
 /** @var backend\modules\news\models\EventsForm $model */
 
-$this->title = 'Update event applicant #' . $model->id;
-$this->params['breadcrumbs'][] = ['label' => 'Events', 'url' => ['index']];
+$this->title = \Yii::t('app', 'Update event applicant #') . $model->id;
+$this->params['breadcrumbs'][] = ['label' => \Yii::t('app', 'Events'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 
@@ -56,8 +56,8 @@ use yii\bootstrap4\Html;
     <div class="card card-outline card-primary">
 
         <div class="card-footer">
-            <?= Html::submitButton('Update', ['class' => 'btn btn-primary']) ?>
-            <?= Html::a('Cancel', ['index'], ['class' => 'btn btn-default']) ?>
+            <?= Html::submitButton(\Yii::t('app', 'Update'), ['class' => 'btn btn-primary']) ?>
+            <?= Html::a(\Yii::t('app', 'Cancel'), ['index'], ['class' => 'btn btn-default']) ?>
         </div>
     </div>
 

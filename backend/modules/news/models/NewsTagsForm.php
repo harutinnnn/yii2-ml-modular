@@ -56,7 +56,8 @@ class NewsTagsForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'status' => 'Status',
+            'status' => \Yii::t('app', 'Status'),
+            'id' => \Yii::t('app', 'ID'),
         ];
     }
 
@@ -67,7 +68,7 @@ class NewsTagsForm extends Model
             $title = trim((string) ($data['title'] ?? ''));
 
             if ($title === '') {
-                $this->addError("translations[{$language->code}][title]", "Title is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][title]", \Yii::t('app', 'Title is required for {value1}.', ['value1' => $language->name]));
             }
         }
     }

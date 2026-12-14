@@ -3,8 +3,8 @@
 /** @var yii\web\View $this */
 /** @var backend\modules\news\models\NewsCategoriesForm $model */
 
-$this->title = 'Create Category';
-$this->params['breadcrumbs'][] = ['label' => 'News Categories', 'url' => ['index']];
+$this->title = \Yii::t('app', 'Create Category');
+$this->params['breadcrumbs'][] = ['label' => \Yii::t('app', 'News Categories'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 

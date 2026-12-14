@@ -24,10 +24,10 @@ class Section extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'title' => 'Title',
-            'key' => 'Key',
-            'position' => 'Position',
+            'id' => \Yii::t('app', 'ID'),
+            'title' => \Yii::t('app', 'Title'),
+            'key' => \Yii::t('app', 'Key'),
+            'position' => \Yii::t('app', 'Position'),
         ];
     }
 }

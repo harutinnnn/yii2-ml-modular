@@ -37,12 +37,12 @@ class EducationLevelsMl extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'education_level_id' => 'Education Levels',
-            'lang' => 'Language',
-            'title' => 'Title',
-            'text' => 'Text',
-            'img' => 'Image',
+            'id' => \Yii::t('app', 'ID'),
+            'education_level_id' => \Yii::t('app', 'Education Levels'),
+            'lang' => \Yii::t('app', 'Language'),
+            'title' => \Yii::t('app', 'Title'),
+            'text' => \Yii::t('app', 'Text'),
+            'img' => \Yii::t('app', 'Image'),
         ];
     }
 

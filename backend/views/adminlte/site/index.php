@@ -2,7 +2,7 @@
 
 /** @var yii\web\View $this */
 
-$this->title = 'ASUE';
+$this->title = \Yii::t('app', 'ASUE');
 ?>
 <div class="site-index">
 

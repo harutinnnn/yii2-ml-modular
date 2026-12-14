@@ -22,7 +22,7 @@ class TranslationModel extends \yii\db\ActiveRecord
             }
         }
 
-        return 'Untitled';
+        return \Yii::t('app', 'Untitled');
     }
 
 

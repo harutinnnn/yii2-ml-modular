@@ -42,8 +42,8 @@ class NewsTags extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'status' => 'Status',
+            'id' => \Yii::t('app', 'ID'),
+            'status' => \Yii::t('app', 'Status'),
         ];
     }
 
@@ -51,8 +51,8 @@ class NewsTags extends \yii\db\ActiveRecord
     {
 
         return [
-            StatusList::STATUS_PENDING => 'Pending',
-            StatusList::STATUS_PUBLISHED => 'Published',
+            StatusList::STATUS_PENDING => \Yii::t('app', 'Pending'),
+            StatusList::STATUS_PUBLISHED => \Yii::t('app', 'Published'),
         ];
     }
 

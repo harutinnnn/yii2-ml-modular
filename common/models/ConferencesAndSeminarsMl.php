@@ -54,15 +54,15 @@ class ConferencesAndSeminarsMl extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'parent_id' => 'Parent ID',
-            'lang' => 'Lang',
-            'title' => 'Title',
-            'text' => 'Text',
-            'place' => 'Place',
-            'organiser' => 'Organiser',
-            'contact' => 'Contact',
-            'topic' => 'Topic',
+            'id' => \Yii::t('app', 'ID'),
+            'parent_id' => \Yii::t('app', 'Parent ID'),
+            'lang' => \Yii::t('app', 'Lang'),
+            'title' => \Yii::t('app', 'Title'),
+            'text' => \Yii::t('app', 'Text'),
+            'place' => \Yii::t('app', 'Place'),
+            'organiser' => \Yii::t('app', 'Organiser'),
+            'contact' => \Yii::t('app', 'Contact'),
+            'topic' => \Yii::t('app', 'Topic'),
         ];
     }
 

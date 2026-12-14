@@ -10,7 +10,7 @@ use yii\helpers\Url;
 /** @var \StatusesSearch $searchModel */
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
-$this->title = 'Statuses';
+$this->title = \Yii::t('app', 'Statuses');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="statuses-index">
@@ -18,7 +18,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <h1><?= Html::encode($this->title) ?></h1>
 
     <p>
-        <?= Html::a('Create Statuses', ['create'], ['class' => 'btn btn-success']) ?>
+        <?= Html::a(\Yii::t('app', 'Create Statuses'), ['create'], ['class' => 'btn btn-success']) ?>
     </p>
 
     <?php // echo $this->render('_search', ['model' => $searchModel]); ?>

@@ -43,8 +43,8 @@ class PageSideMenuItemsPerMenu extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'menu_id' => 'Menu ID',
-            'side_menu_id' => 'Side Menu ID',
+            'menu_id' => \Yii::t('app', 'Menu ID'),
+            'side_menu_id' => \Yii::t('app', 'Side Menu ID'),
         ];
     }
 

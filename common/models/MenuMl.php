@@ -27,14 +27,14 @@ class MenuMl extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'menu_id' => 'Menu',
-            'lang' => 'Language',
-            'title' => 'Title',
-            'meta_title' => 'Meta Title',
-            'meta_desc' => 'Meta Description',
-            'description' => 'Description',
-            'meta_keywords' => 'Meta Keywords',
+            'id' => \Yii::t('app', 'ID'),
+            'menu_id' => \Yii::t('app', 'Menu'),
+            'lang' => \Yii::t('app', 'Language'),
+            'title' => \Yii::t('app', 'Title'),
+            'meta_title' => \Yii::t('app', 'Meta Title'),
+            'meta_desc' => \Yii::t('app', 'Meta Description'),
+            'description' => \Yii::t('app', 'Description'),
+            'meta_keywords' => \Yii::t('app', 'Meta Keywords'),
         ];
     }
 

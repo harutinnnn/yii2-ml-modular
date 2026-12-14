@@ -54,24 +54,24 @@ $languages = $model->getLanguages();
                             aria-labelledby="lang-tab-<?= Html::encode($language->code) ?>"
                     >
                         <?= $form->field($model, "translations[{$language->code}][title]")
-                                ->label("Title ({$language->name})")
+                                ->label(\Yii::t('app', 'Title ({value1})', ['value1' => $language->name]))
                                 ->textInput([
                                         'maxlength' => true,
-                                        'placeholder' => "Title in {$language->name}",
+                                        'placeholder' => \Yii::t('app', 'Title in {value1}', ['value1' => $language->name]),
                                 ]) ?>
 
                         <?= $form->field($model, "translations[{$language->code}][text]")
-                                ->label("Text {$language->name})")
+                                ->label(\Yii::t('app', 'Text {value1})', ['value1' => $language->name]))
                                 ->textarea([
                                         'maxlength' => true,
-                                        'placeholder' => "Text in {$language->name}",
+                                        'placeholder' => \Yii::t('app', 'Text in {value1}', ['value1' => $language->name]),
                                 ]) ?>
 
                         <?= $form->field($model, "translations[{$language->code}][url]")
-                                ->label("Url ({$language->name})")
+                                ->label(\Yii::t('app', 'Url ({value1})', ['value1' => $language->name]))
                                 ->textInput([
                                         'maxlength' => true,
-                                        'placeholder' => "Url in {$language->name}",
+                                        'placeholder' => \Yii::t('app', 'Url in {value1}', ['value1' => $language->name]),
                                 ]) ?>
 
                     </div>
@@ -79,8 +79,8 @@ $languages = $model->getLanguages();
             </div>
         </div>
         <div class="card-footer">
-            <?= Html::submitButton($model->page_block_item === null ? 'Create' : 'Update', ['class' => 'btn btn-primary']) ?>
-            <?= Html::a('Cancel', ['index'], ['class' => 'btn btn-default']) ?>
+            <?= Html::submitButton($model->page_block_item === null ? \Yii::t('app', 'Create') : \Yii::t('app', 'Update'), ['class' => 'btn btn-primary']) ?>
+            <?= Html::a(\Yii::t('app', 'Cancel'), ['index'], ['class' => 'btn btn-default']) ?>
         </div>
     </div>
 

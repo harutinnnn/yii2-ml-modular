@@ -3,8 +3,8 @@
 /** @var yii\web\View $this */
 /** @var common\models\Language $model */
 
-$this->title = 'Create Language';
-$this->params['breadcrumbs'][] = ['label' => 'Languages', 'url' => ['index']];
+$this->title = \Yii::t('app', 'Create Language');
+$this->params['breadcrumbs'][] = ['label' => \Yii::t('app', 'Languages'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 

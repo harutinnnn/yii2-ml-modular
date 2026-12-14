@@ -39,13 +39,13 @@ class NewsMl extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'news_id' => 'News',
-            'lang' => 'Language',
-            'title' => 'Title',
-            'short' => 'Short',
-            'text' => 'Text',
-            'slug' => 'Slug',
+            'id' => \Yii::t('app', 'ID'),
+            'news_id' => \Yii::t('app', 'News'),
+            'lang' => \Yii::t('app', 'Language'),
+            'title' => \Yii::t('app', 'Title'),
+            'short' => \Yii::t('app', 'Short'),
+            'text' => \Yii::t('app', 'Text'),
+            'slug' => \Yii::t('app', 'Slug'),
         ];
     }
 

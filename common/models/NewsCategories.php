@@ -41,11 +41,11 @@ class NewsCategories extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'status' => 'Status',
-            'date' => 'Date',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => \Yii::t('app', 'ID'),
+            'status' => \Yii::t('app', 'Status'),
+            'date' => \Yii::t('app', 'Date'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
         ];
     }
 
@@ -53,8 +53,8 @@ class NewsCategories extends ActiveRecord
     {
 
         return [
-            StatusList::STATUS_PENDING => 'Pending',
-            StatusList::STATUS_PUBLISHED => 'Published',
+            StatusList::STATUS_PENDING => \Yii::t('app', 'Pending'),
+            StatusList::STATUS_PUBLISHED => \Yii::t('app', 'Published'),
         ];
     }
 
@@ -86,11 +86,11 @@ class NewsCategories extends ActiveRecord
             }
         }
 
-        return 'Untitled';
+        return \Yii::t('app', 'Untitled');
     }
 
     public function getStatusLabel(): string
     {
-        return self::statusOptions()[$this->status] ?? 'Unknown';
+        return self::statusOptions()[$this->status] ?? \Yii::t('app', 'Unknown');
     }
 }

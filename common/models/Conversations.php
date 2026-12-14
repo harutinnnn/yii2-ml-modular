@@ -66,13 +66,13 @@ class Conversations extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'status' => 'Status',
-            'type' => 'Type',
-            'title' => 'Title',
-            'moderator' => 'Moderator',
-            'created_by' => 'Created By',
-            'created_at' => 'Created At',
+            'id' => \Yii::t('app', 'ID'),
+            'status' => \Yii::t('app', 'Status'),
+            'type' => \Yii::t('app', 'Type'),
+            'title' => \Yii::t('app', 'Title'),
+            'moderator' => \Yii::t('app', 'Moderator'),
+            'created_by' => \Yii::t('app', 'Created By'),
+            'created_at' => \Yii::t('app', 'Created At'),
         ];
     }
 
@@ -113,8 +113,8 @@ class Conversations extends \yii\db\ActiveRecord
     public static function optsType()
     {
         return [
-            self::TYPE_GROUP => self::TYPE_GROUP,
-            self::TYPE_PRIVATE => self::TYPE_PRIVATE,
+            self::TYPE_GROUP => Yii::t('app', 'Group'),
+            self::TYPE_PRIVATE => Yii::t('app', 'Private'),
         ];
     }
 
@@ -156,13 +156,13 @@ class Conversations extends \yii\db\ActiveRecord
     public static function statusOptions(): array
     {
         return [
-            StatusList::STATUS_ACTIVE => 'Published',
-            StatusList::STATUS_PENDING => 'Pending',
+            StatusList::STATUS_ACTIVE => \Yii::t('app', 'Published'),
+            StatusList::STATUS_PENDING => \Yii::t('app', 'Pending'),
         ];
     }
 
     public function getStatusLabel(): string
     {
-        return self::statusOptions()[$this->status] ?? 'Unknown';
+        return self::statusOptions()[$this->status] ?? \Yii::t('app', 'Unknown');
     }
 }

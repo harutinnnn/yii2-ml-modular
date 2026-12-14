@@ -55,7 +55,7 @@ class LoginForm extends Model
         if (!$this->hasErrors()) {
             $user = $this->getUser();
             if (!$user || !$user->validatePassword($this->password)) {
-                $this->addError($attribute, 'Incorrect email or password.');
+                $this->addError($attribute, \Yii::t('app', 'Incorrect email or password.'));
             }
         }
     }
@@ -66,7 +66,7 @@ class LoginForm extends Model
             $user = $this->getUser();
 
             if (!$user) {
-                $this->addError($attribute, 'Incorrect email or password.');
+                $this->addError($attribute, \Yii::t('app', 'Incorrect email or password.'));
             } else if ($user && $user->roles) {
                 $isRole = false;
                 foreach ($user->roles as $role) {
@@ -75,7 +75,7 @@ class LoginForm extends Model
                     }
                 }
                 if (!$isRole) {
-                    $this->addError($attribute, 'You dont have permission of role ' . I18n::translate($this->usertype));
+                    $this->addError($attribute, \Yii::t('app', 'You dont have permission of role ') . I18n::translate($this->usertype));
                 }
             }
         }
@@ -154,4 +154,14 @@ class LoginForm extends Model
         }
     }
 
+
+    public function attributeLabels(): array
+    {
+        return array_merge(parent::attributeLabels(), [
+            'usertype' => \Yii::t('app', 'User Type'),
+            'email' => \Yii::t('app', 'Email'),
+            'password' => \Yii::t('app', 'Password'),
+            'rememberMe' => \Yii::t('app', 'Remember Me'),
+        ]);
+    }
 }

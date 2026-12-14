@@ -55,11 +55,11 @@ class PageBlock extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'status' => 'Status',
-            'type' => 'Type',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => \Yii::t('app', 'ID'),
+            'status' => \Yii::t('app', 'Status'),
+            'type' => \Yii::t('app', 'Type'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
         ];
     }
 
@@ -82,16 +82,16 @@ class PageBlock extends \yii\db\ActiveRecord
     public static function statusOptions(): array
     {
         return [
-            StatusList::STATUS_PENDING => 'Pending',
-            StatusList::STATUS_ACTIVE => 'Published',
+            StatusList::STATUS_PENDING => \Yii::t('app', 'Pending'),
+            StatusList::STATUS_ACTIVE => \Yii::t('app', 'Published'),
         ];
     }
 
     public static function typeOptions(): array
     {
         return [
-            self::TYPE_CART => 'Cart',
-            self::TYPE_LIST => 'List',
+            self::TYPE_CART => \Yii::t('app', 'Cart'),
+            self::TYPE_LIST => \Yii::t('app', 'List'),
         ];
     }
 

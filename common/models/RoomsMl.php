@@ -51,13 +51,13 @@ class RoomsMl extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'parent_id' => 'Parent ID',
-            'lang' => 'Lang',
-            'title' => 'Title',
-            'text' => 'Text',
-            'building' => 'Building',
-            'equipment' => 'Equipment',
+            'id' => \Yii::t('app', 'ID'),
+            'parent_id' => \Yii::t('app', 'Parent ID'),
+            'lang' => \Yii::t('app', 'Lang'),
+            'title' => \Yii::t('app', 'Title'),
+            'text' => \Yii::t('app', 'Text'),
+            'building' => \Yii::t('app', 'Building'),
+            'equipment' => \Yii::t('app', 'Equipment'),
         ];
     }
 

@@ -48,11 +48,11 @@ class PageBlockItem extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'page_block_id' => 'Page Block ID',
-            'pos' => 'Pos',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => \Yii::t('app', 'ID'),
+            'page_block_id' => \Yii::t('app', 'Page Block ID'),
+            'pos' => \Yii::t('app', 'Pos'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
         ];
     }
 

@@ -66,10 +66,11 @@ class EducationLevelsForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'status' => 'Status',
-            'pos' => 'Position',
-            'as_edu_level' => 'As edu level',
-            'm_id' => 'Menu item',
+            'status' => \Yii::t('app', 'Status'),
+            'pos' => \Yii::t('app', 'Position'),
+            'as_edu_level' => \Yii::t('app', 'As edu level'),
+            'm_id' => \Yii::t('app', 'Menu item'),
+            'id' => \Yii::t('app', 'ID'),
         ];
     }
 
@@ -81,7 +82,7 @@ class EducationLevelsForm extends Model
             $text = trim((string) ($data['text'] ?? ''));
 
             if ($title === '') {
-                $this->addError("translations[{$language->code}][title]", "Title is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][title]", \Yii::t('app', 'Title is required for {value1}.', ['value1' => $language->name]));
             }
 
             $file = $data['imgFile'] ?? null;
@@ -200,7 +201,7 @@ class EducationLevelsForm extends Model
         $name = Yii::$app->security->generateRandomString(16) . '.' . $file->extension;
 
         if (!$file->saveAs($basePath . '/' . $name)) {
-            throw new \RuntimeException('Unable to save the uploaded image.');
+            throw new \RuntimeException(\Yii::t('app', 'Unable to save the uploaded image.'));
         }
 
         return '/uploads/education-levels/' . $name;

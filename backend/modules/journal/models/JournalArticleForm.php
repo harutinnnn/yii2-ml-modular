@@ -70,12 +70,14 @@ class JournalArticleForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'status' => 'Status',
-            'number' => 'Number',
-            'doi' => 'Doi prefix',
-            'keywords' => 'Keywords',
-            'first_page' => 'First page',
-            'last_page' => 'Last page',
+            'status' => \Yii::t('app', 'Status'),
+            'number' => \Yii::t('app', 'Number'),
+            'doi' => \Yii::t('app', 'Doi prefix'),
+            'keywords' => \Yii::t('app', 'Keywords'),
+            'first_page' => \Yii::t('app', 'First page'),
+            'last_page' => \Yii::t('app', 'Last page'),
+            'journal_id' => \Yii::t('app', 'Journal ID'),
+            'number_id' => \Yii::t('app', 'Number ID'),
         ];
     }
 
@@ -88,15 +90,15 @@ class JournalArticleForm extends Model
             $abstract = trim((string)($data['abstract'] ?? ''));
 
             if ($title === '') {
-                $this->addError("translations[{$language->code}][title]", "Title is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][title]", \Yii::t('app', 'Title is required for {value1}.', ['value1' => $language->name]));
             }
 
             if ($description === '') {
-                $this->addError("translations[{$language->code}][description]", "Description is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][description]", \Yii::t('app', 'Description is required for {value1}.', ['value1' => $language->name]));
             }
 
             if ($abstract === '') {
-                $this->addError("translations[{$language->code}][abstract]", "Abstract is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][abstract]", \Yii::t('app', 'Abstract is required for {value1}.', ['value1' => $language->name]));
             }
         }
     }

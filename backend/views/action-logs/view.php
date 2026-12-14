@@ -5,7 +5,7 @@ use yii\helpers\Html;
 /** @var yii\web\View $this */
 /** @var common\models\ActionLog $model */
 
-$this->title = 'Action Log #' . $model->id;
+$this->title = \Yii::t('app', 'Action Log #') . $model->id;
 
 $oldValues = $model->old_values
         ? json_decode($model->old_values, true)
@@ -38,7 +38,7 @@ $badge = $actionColors[$model->action] ?? 'dark';
 
                     <?php if ($model->user_type): ?>
                         <span class="fw-semibold">
-                        User role:
+                        <?= \Yii::t('app', 'User role:') ?>
                     </span>
                         <span class="text-muted badge bg-warning">
                             <?= Html::encode($model->user_type) ?>
@@ -46,7 +46,7 @@ $badge = $actionColors[$model->action] ?? 'dark';
                     <?php endif; ?>
 
                     <span class="fw-semibold">
-                        Action:
+                        <?= \Yii::t('app', 'Action:') ?>
                     </span>
                     <span class="badge bg-<?= $badge ?>">
                         <?= Html::encode(strtoupper($model->action)) ?>
@@ -54,7 +54,7 @@ $badge = $actionColors[$model->action] ?? 'dark';
 
                     <?php if ($model->entity_type): ?>
                         <span class="fw-semibold">
-                            Entity:
+                            <?= \Yii::t('app', 'Entity:') ?>
                         </span>
                         <span class="text-muted badge bg-success">
                             <?= Html::encode(
@@ -88,7 +88,7 @@ $badge = $actionColors[$model->action] ?? 'dark';
             <div class="card shadow-sm border-0">
 
                 <div class="card-header bg-white">
-                    <strong>Changes</strong>
+                    <strong><?= \Yii::t('app', 'Changes') ?></strong>
                 </div>
 
                 <div class="card-body">
@@ -143,7 +143,7 @@ $badge = $actionColors[$model->action] ?? 'dark';
                                         <div class="value-box value-old">
 
                                             <div class="value-label">
-                                                Old value
+                                                <?= \Yii::t('app', 'Old value') ?>
                                             </div>
 
                                             <div class="value-content">
@@ -166,7 +166,7 @@ $badge = $actionColors[$model->action] ?? 'dark';
                                         <div class="value-box value-new">
 
                                             <div class="value-label">
-                                                New value
+                                                <?= \Yii::t('app', 'New value') ?>
                                             </div>
 
                                             <div class="value-content">
@@ -195,7 +195,7 @@ $badge = $actionColors[$model->action] ?? 'dark';
                     <?php else: ?>
 
                         <div class="text-muted">
-                            No changed values stored for this action.
+                            <?= \Yii::t('app', 'No changed values stored for this action.') ?>
                         </div>
 
                     <?php endif; ?>
@@ -212,13 +212,13 @@ $badge = $actionColors[$model->action] ?? 'dark';
             <div class="card shadow-sm border-0 mb-4">
 
                 <div class="card-header bg-white">
-                    <strong>Action Details</strong>
+                    <strong><?= \Yii::t('app', 'Action Details') ?></strong>
                 </div>
 
                 <div class="card-body">
 
                     <div class="detail-row">
-                        <span>User</span>
+                        <span><?= \Yii::t('app', 'User') ?></span>
                         <strong>
                             <?php $userData = $model->user->additional ?? null; ?>
                             <?= Html::encode(
@@ -228,7 +228,7 @@ $badge = $actionColors[$model->action] ?? 'dark';
                     </div>
 
                     <div class="detail-row">
-                        <span>User type</span>
+                        <span><?= \Yii::t('app', 'User type') ?></span>
                         <strong>
                             <?php
                             $roles = Yii::$app->authManager->getRolesByUser($model->user_id);
@@ -243,35 +243,35 @@ $badge = $actionColors[$model->action] ?? 'dark';
                     </div>
 
                     <div class="detail-row">
-                        <span>Action</span>
+                        <span><?= \Yii::t('app', 'Action') ?></span>
                         <strong>
                             <?= Html::encode($model->action) ?>
                         </strong>
                     </div>
 
                     <div class="detail-row">
-                        <span>Entity</span>
+                        <span><?= \Yii::t('app', 'Entity') ?></span>
                         <strong>
                             <?= Html::encode($model->entity_type ?: '—') ?>
                         </strong>
                     </div>
 
                     <div class="detail-row">
-                        <span>Entity ID</span>
+                        <span><?= \Yii::t('app', 'Entity ID') ?></span>
                         <strong>
                             <?= Html::encode($model->entity_id ?: '—') ?>
                         </strong>
                     </div>
 
                     <div class="detail-row">
-                        <span>IP Address</span>
+                        <span><?= \Yii::t('app', 'IP Address') ?></span>
                         <strong>
                             <?= Html::encode($model->ip_address ?: '—') ?>
                         </strong>
                     </div>
 
                     <div class="detail-row">
-                        <span>Method</span>
+                        <span><?= \Yii::t('app', 'Method') ?></span>
                         <strong>
                             <?= Html::encode($model->request_method ?: '—') ?>
                         </strong>
@@ -287,7 +287,7 @@ $badge = $actionColors[$model->action] ?? 'dark';
                 <div class="card shadow-sm border-0 mb-4">
 
                     <div class="card-header bg-white">
-                        <strong>Description</strong>
+                        <strong><?= \Yii::t('app', 'Description') ?></strong>
                     </div>
 
                     <div class="card-body">
@@ -304,7 +304,7 @@ $badge = $actionColors[$model->action] ?? 'dark';
                 <div class="card shadow-sm border-0">
 
                     <div class="card-header bg-white">
-                        <strong>Request URL</strong>
+                        <strong><?= \Yii::t('app', 'Request URL') ?></strong>
                     </div>
 
                     <div class="card-body">

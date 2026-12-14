@@ -19,9 +19,18 @@ echo DualListbox::widget([
     ],
     'clientOptions' => [
         'moveOnSelect' => false,
-        'selectedListLabel' => 'Selected Users',
-        'nonSelectedListLabel' => 'Available Users',
+        'selectedListLabel' => \Yii::t('app', 'Selected Users'),
+        'nonSelectedListLabel' => \Yii::t('app', 'Available Users'),
         'showFilterInputs' => true,
+        'filterPlaceHolder' => Yii::t('app', 'Filter'),
+        'filterTextClear' => Yii::t('app', 'Show all'),
+        'infoText' => Yii::t('app', 'Showing all {0}'),
+        'infoTextEmpty' => Yii::t('app', 'Empty list'),
+        'infoTextFiltered' => '<span class="label label-warning">' . Yii::t('app', 'Filtered') . '</span> {0} / {1}',
+        'moveSelectedLabel' => Yii::t('app', 'Move selected'),
+        'moveAllLabel' => Yii::t('app', 'Move all'),
+        'removeSelectedLabel' => Yii::t('app', 'Remove selected'),
+        'removeAllLabel' => Yii::t('app', 'Remove all'),
     ],
 ]);
 ?>

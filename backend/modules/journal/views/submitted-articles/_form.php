@@ -47,9 +47,9 @@ use yii\widgets\ActiveForm;
             <div class="row">
                 <div class="col-md-6">
 
-                    <label for="">Document file</label>
+                    <label for=""><?= \Yii::t('app', 'Document file') ?></label>
                     <div>
-                        <a href="<?= $model->file ?>" target="_blank"><i class="fas fa-file-alt"></i> See/Download</a>
+                        <a href="<?= $model->file ?>" target="_blank"><i class="fas fa-file-alt"></i> <?= \Yii::t('app', 'See/Download') ?></a>
                     </div>
 
                 </div>
@@ -61,8 +61,8 @@ use yii\widgets\ActiveForm;
 
     <div class="card card-outline card-primary">
         <div class="card-footer">
-            <?= Html::submitButton($model === null ? 'Create' : 'Update', ['class' => 'btn btn-primary']) ?>
-            <?= Html::a('Cancel', ['index'], ['class' => 'btn btn-default']) ?>
+            <?= Html::submitButton($model === null ? \Yii::t('app', 'Create') : \Yii::t('app', 'Update'), ['class' => 'btn btn-primary']) ?>
+            <?= Html::a(\Yii::t('app', 'Cancel'), ['index'], ['class' => 'btn btn-default']) ?>
         </div>
     </div>
 

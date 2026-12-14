@@ -34,7 +34,7 @@ use yii\widgets\ActiveForm;
                     <?= $form->field($model, "dob")
                             ->textInput([
                                     'maxlength' => true,
-                                    'placeholder' => "Date of Birth",
+                                    'placeholder' => \Yii::t('app', 'Date of Birth'),
                                     'type' => 'date',
                             ]) ?>
                 </div>
@@ -84,18 +84,18 @@ use yii\widgets\ActiveForm;
             <div class="row">
                 <div class="col-md-6">
                     <?= $form->field($model, "first_name")
-                            ->label("First name")
+                            ->label(\Yii::t('app', 'First name'))
                             ->textInput([
                                     'maxlength' => true,
-                                    'placeholder' => "First name",
+                                    'placeholder' => \Yii::t('app', 'First name'),
                             ]) ?>
                 </div>
                 <div class="col-md-6">
                     <?= $form->field($model, "last_name")
-                            ->label("First name")
+                            ->label(\Yii::t('app', 'First name'))
                             ->textInput([
                                     'maxlength' => true,
-                                    'placeholder' => "First name",
+                                    'placeholder' => \Yii::t('app', 'First name'),
                             ]) ?>
                 </div>
             </div>
@@ -107,7 +107,7 @@ use yii\widgets\ActiveForm;
                             ->textInput([
                                     'disabled' => intval($model->id) ? 'disabled' : false,
                                     'maxlength' => true,
-                                    'placeholder' => "Email",
+                                    'placeholder' => \Yii::t('app', 'Email'),
                             ]) ?>
                 </div>
 
@@ -116,7 +116,7 @@ use yii\widgets\ActiveForm;
                             ->textInput([
                                     'disabled' => intval($model->id) ? 'disabled' : false,
                                     'maxlength' => true,
-                                    'placeholder' => "Email",
+                                    'placeholder' => \Yii::t('app', 'Email'),
                             ]) ?>
                 </div>
 
@@ -124,7 +124,7 @@ use yii\widgets\ActiveForm;
                     <?= $form->field($model, "phone")
                             ->textInput([
                                     'maxlength' => true,
-                                    'placeholder' => "Phone",
+                                    'placeholder' => \Yii::t('app', 'Phone'),
                             ]) ?>
                 </div>
             </div>
@@ -134,7 +134,7 @@ use yii\widgets\ActiveForm;
 
 
     <div class="form-group">
-        <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>
+        <?= Html::submitButton(\Yii::t('app', 'Save'), ['class' => 'btn btn-success']) ?>
     </div>
 
     <?php ActiveForm::end(); ?>

@@ -46,10 +46,10 @@ class ConversationMembers extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'conversation_id' => 'Conversation ID',
-            'user_id' => 'User ID',
-            'joined_at' => 'Joined At',
+            'id' => \Yii::t('app', 'ID'),
+            'conversation_id' => \Yii::t('app', 'Conversation ID'),
+            'user_id' => \Yii::t('app', 'User ID'),
+            'joined_at' => \Yii::t('app', 'Joined At'),
         ];
     }
 

@@ -3,8 +3,8 @@
 /** @var yii\web\View $this */
 /** @var common\models\Setting $model */
 
-$this->title = 'Create Setting';
-$this->params['breadcrumbs'][] = ['label' => 'Settings', 'url' => ['index']];
+$this->title = \Yii::t('app', 'Create Setting');
+$this->params['breadcrumbs'][] = ['label' => \Yii::t('app', 'Settings'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 

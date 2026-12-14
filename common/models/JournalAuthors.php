@@ -61,11 +61,11 @@ class JournalAuthors extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'first_name' => 'First Name',
-            'last_name' => 'Last Name',
-            'bio' => 'Bio',
-            'img' => 'Author image',
+            'id' => \Yii::t('app', 'ID'),
+            'first_name' => \Yii::t('app', 'First Name'),
+            'last_name' => \Yii::t('app', 'Last Name'),
+            'bio' => \Yii::t('app', 'Bio'),
+            'img' => \Yii::t('app', 'Author image'),
         ];
     }
 

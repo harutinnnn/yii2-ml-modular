@@ -34,10 +34,10 @@ class FrontendLanguageMl extends ActiveRecord
     public function attributeLabels(): array
     {
         return [
-            'id' => 'ID',
-            'frontend_language_id' => 'Frontend Language',
-            'lang' => 'Language',
-            'text' => 'Text',
+            'id' => \Yii::t('app', 'ID'),
+            'frontend_language_id' => \Yii::t('app', 'Frontend Language'),
+            'lang' => \Yii::t('app', 'Language'),
+            'text' => \Yii::t('app', 'Text'),
         ];
     }
 

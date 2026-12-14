@@ -25,8 +25,8 @@ use yii\bootstrap4\Html;
     </div>
 
     <div class="card-footer">
-        <?= Html::submitButton($model->journal === null ? 'Create' : 'Update', ['class' => 'btn btn-primary']) ?>
-        <?= Html::a('Cancel', ['index'], ['class' => 'btn btn-default']) ?>
+        <?= Html::submitButton($model->journal === null ? \Yii::t('app', 'Create') : \Yii::t('app', 'Update'), ['class' => 'btn btn-primary']) ?>
+        <?= Html::a(\Yii::t('app', 'Cancel'), ['index'], ['class' => 'btn btn-default']) ?>
     </div>
     <?php ActiveForm::end(); ?>
 </div>

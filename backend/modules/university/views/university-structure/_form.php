@@ -80,7 +80,7 @@ $csrfToken = Yii::$app->request->csrfToken;
                                 ->label(Yii::t('app', 'title') . " ({$language->name})")
                                 ->textInput([
                                         'maxlength' => true,
-                                        'placeholder' => Yii::t('app', 'title') . " in {$language->name}",
+                                        'placeholder' => Yii::t('app', 'title') . \Yii::t('app', ' in {value1}', ['value1' => $language->name]),
                                 ]) ?>
 
 

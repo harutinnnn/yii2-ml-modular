@@ -66,6 +66,7 @@ class UniversityStructureForm extends Model
             'status' => Yii::t('app', 'status'),
             'url' => Yii::t('app', 'url'),
             'pos' => Yii::t('app', 'position'),
+            'id' => \Yii::t('app', 'ID'),
         ];
     }
 
@@ -77,11 +78,11 @@ class UniversityStructureForm extends Model
             $text = trim((string)($data['text'] ?? ''));
 
             if ($title === '') {
-                $this->addError("translations[{$language->code}][title]", "Title is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][title]", \Yii::t('app', 'Title is required for {value1}.', ['value1' => $language->name]));
             }
 
             if ($text === '') {
-                $this->addError("translations[{$language->code}][text]", "Text is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][text]", \Yii::t('app', 'Text is required for {value1}.', ['value1' => $language->name]));
             }
         }
     }

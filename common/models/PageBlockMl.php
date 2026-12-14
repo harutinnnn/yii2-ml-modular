@@ -49,11 +49,11 @@ class PageBlockMl extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'page_block_id' => 'Page Block ID',
-            'lang' => 'Lang',
-            'title' => 'Title',
-            'pre_title' => 'Pre Title',
+            'id' => \Yii::t('app', 'ID'),
+            'page_block_id' => \Yii::t('app', 'Page Block ID'),
+            'lang' => \Yii::t('app', 'Lang'),
+            'title' => \Yii::t('app', 'Title'),
+            'pre_title' => \Yii::t('app', 'Pre Title'),
         ];
     }
 

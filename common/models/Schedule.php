@@ -52,13 +52,13 @@ class Schedule extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'year' => 'Year',
-            'course' => 'Course',
-            'file' => 'File',
-            'faculty_id' => 'Faculty ID',
-            'chair_id' => 'Chair ID',
-            'status' => 'Status',
+            'id' => \Yii::t('app', 'ID'),
+            'year' => \Yii::t('app', 'Year'),
+            'course' => \Yii::t('app', 'Course'),
+            'file' => \Yii::t('app', 'File'),
+            'faculty_id' => \Yii::t('app', 'Faculty ID'),
+            'chair_id' => \Yii::t('app', 'Chair ID'),
+            'status' => \Yii::t('app', 'Status'),
         ];
     }
 

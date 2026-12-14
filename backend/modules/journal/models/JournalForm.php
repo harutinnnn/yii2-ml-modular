@@ -79,12 +79,14 @@ class JournalForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'status' => 'Status',
-            'year' => 'Year',
-            'number' => 'Number',
-            'doi_prefix' => 'Doi prefix',
-            'doi_suffix' => 'Doi Suffix',
-            'imageFile' => 'Image',
+            'status' => \Yii::t('app', 'Status'),
+            'year' => \Yii::t('app', 'Year'),
+            'number' => \Yii::t('app', 'Number'),
+            'doi_prefix' => \Yii::t('app', 'Doi prefix'),
+            'doi_suffix' => \Yii::t('app', 'Doi Suffix'),
+            'imageFile' => \Yii::t('app', 'Image'),
+
+            'authors' => \Yii::t('app', 'Authors'),
         ];
     }
 
@@ -96,11 +98,11 @@ class JournalForm extends Model
             $description = trim((string)($data['description'] ?? ''));
 
             if ($title === '') {
-                $this->addError("translations[{$language->code}][title]", "Title is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][title]", \Yii::t('app', 'Title is required for {value1}.', ['value1' => $language->name]));
             }
 
             if ($description === '') {
-                $this->addError("translations[{$language->code}][description]", "Description is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][description]", \Yii::t('app', 'Description is required for {value1}.', ['value1' => $language->name]));
             }
         }
     }

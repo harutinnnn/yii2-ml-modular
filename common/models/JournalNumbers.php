@@ -55,13 +55,13 @@ class JournalNumbers extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'journal_id' => 'Journal ID',
-            'year' => 'Year',
-            'number' => 'Number',
-            'status' => 'Status',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => \Yii::t('app', 'ID'),
+            'journal_id' => \Yii::t('app', 'Journal ID'),
+            'year' => \Yii::t('app', 'Year'),
+            'number' => \Yii::t('app', 'Number'),
+            'status' => \Yii::t('app', 'Status'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
         ];
     }
 
@@ -83,8 +83,8 @@ class JournalNumbers extends \yii\db\ActiveRecord
     public static function optsStatus()
     {
         return [
-            self::STATUS_ACTIVE => 'active',
-            self::STATUS_INACTIVE => 'inactive',
+            self::STATUS_ACTIVE => \Yii::t('app', 'active'),
+            self::STATUS_INACTIVE => \Yii::t('app', 'inactive'),
         ];
     }
 
@@ -124,7 +124,7 @@ class JournalNumbers extends \yii\db\ActiveRecord
 
     public function getStatusLabel(): string
     {
-        return self::statusOptions()[$this->status] ?? 'Unknown';
+        return self::statusOptions()[$this->status] ?? \Yii::t('app', 'Unknown');
     }
 
     /**
@@ -134,8 +134,8 @@ class JournalNumbers extends \yii\db\ActiveRecord
     public static function statusOptions()
     {
         return [
-            self::STATUS_ACTIVE => 'active',
-            self::STATUS_INACTIVE => 'inactive',
+            self::STATUS_ACTIVE => \Yii::t('app', 'active'),
+            self::STATUS_INACTIVE => \Yii::t('app', 'inactive'),
         ];
     }
 

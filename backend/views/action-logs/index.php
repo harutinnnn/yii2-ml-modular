@@ -10,7 +10,7 @@ use yii\jui\DatePicker;
 /** @var backend\models\ActionLogsSearch $searchModel */
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
-$this->title = 'Action Logs';
+$this->title = \Yii::t('app', 'Action Logs');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="applicant-index">
@@ -25,7 +25,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'columns' => [
                             [
                                     'attribute' => 'user_id',
-                                    'label' => 'User made changes',
+                                    'label' => \Yii::t('app', 'User made changes'),
                                     'value' => static function ($model) {
                                         $userData = $model->user->additional ?? null;
                                         return ($userData->first_name ?? '-') . ' ' . ($userData->last_name ?? '-');
@@ -36,7 +36,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                     'filter' => \common\models\ActionLogs::getActions(),
                                     'filterInputOptions' => [
                                             'class' => 'form-control',
-                                            'prompt' => 'All',
+                                            'prompt' => \Yii::t('app', 'All'),
                                     ],
                             ],
                             'entity_type',
@@ -45,7 +45,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                     'filter' => EntityTypes::getEntityTypes(),
                                     'filterInputOptions' => [
                                             'class' => 'form-control',
-                                            'prompt' => 'All',
+                                            'prompt' => \Yii::t('app', 'All'),
                                     ],
                             ],
                             'description',
@@ -61,17 +61,17 @@ $this->params['breadcrumbs'][] = $this->title;
                                             'options' => [
                                                     'class' => 'form-control',
                                                     'autocomplete' => 'off',
-                                                    'placeholder' => 'Select date',
+                                                    'placeholder' => \Yii::t('app', 'Select date'),
                                             ],
                                     ]),
                             ],
                             [
                                     'class' => ActionColumn::class,
-                                    'header' => 'Actions',
+                                    'header' => \Yii::t('app', 'Actions'),
                                     'template' => '{view}',
                                     'contentOptions' => ['class' => 'text-nowrap'],
                                     'buttons' => [
-                                            'view' => static fn($url, $model) => Html::a('View', ['view', 'id' => $model->id], ['class' => 'btn btn-info btn-sm mr-1']),
+                                            'view' => static fn($url, $model) => Html::a(\Yii::t('app', 'View'), ['view', 'id' => $model->id], ['class' => 'btn btn-info btn-sm mr-1']),
                                     ],
                             ],
                     ],

@@ -60,8 +60,10 @@ class JournalSectionsForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'status' => 'Status',
-            'journal_id' => 'Journal',
+            'status' => \Yii::t('app', 'Status'),
+            'journal_id' => \Yii::t('app', 'Journal'),
+
+            'journal_section_type' => \Yii::t('app', 'Journal Section Type'),
         ];
     }
 
@@ -72,7 +74,7 @@ class JournalSectionsForm extends Model
             $title = trim((string) ($data['title'] ?? ''));
 
             if ($title === '') {
-                $this->addError("translations[{$language->code}][title]", "Title is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][title]", \Yii::t('app', 'Title is required for {value1}.', ['value1' => $language->name]));
             }
         }
     }

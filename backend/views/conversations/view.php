@@ -7,7 +7,7 @@ use yii\widgets\DetailView;
 /** @var common\models\Conversations $model */
 
 $this->title = $model->title;
-$this->params['breadcrumbs'][] = ['label' => 'Conversations', 'url' => ['index']];
+$this->params['breadcrumbs'][] = ['label' => \Yii::t('app', 'Conversations'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 \yii\web\YiiAsset::register($this);
 ?>
@@ -16,8 +16,8 @@ $this->params['breadcrumbs'][] = $this->title;
 
         <div class="card-header d-flex justify-content-between align-items-center">
             <div>
-                <?= Html::a('Edit', ['update', 'id' => $model->id], ['class' => 'btn btn-success btn-sm']) ?>
-                <?= Html::a('Back', ['index'], ['class' => 'btn btn-secondary btn-sm']) ?>
+                <?= Html::a(\Yii::t('app', 'Edit'), ['update', 'id' => $model->id], ['class' => 'btn btn-success btn-sm']) ?>
+                <?= Html::a(\Yii::t('app', 'Back'), ['index'], ['class' => 'btn btn-secondary btn-sm']) ?>
             </div>
         </div>
 

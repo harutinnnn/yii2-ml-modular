@@ -59,8 +59,9 @@ class PageBlockForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'status' => 'Status',
-            'type' => 'Type',
+            'status' => \Yii::t('app', 'Status'),
+            'type' => \Yii::t('app', 'Type'),
+            'id' => \Yii::t('app', 'ID'),
         ];
     }
 
@@ -72,10 +73,10 @@ class PageBlockForm extends Model
             $pre_title = trim((string)($data['pre_title'] ?? ''));
 
             if ($title === '') {
-                $this->addError("translations[{$language->code}][title]", "Title is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][title]", \Yii::t('app', 'Title is required for {value1}.', ['value1' => $language->name]));
             }
             if ($pre_title === '') {
-                $this->addError("translations[{$language->code}][pre_title]", "Pre title is required for {$language->name}.");
+                $this->addError("translations[{$language->code}][pre_title]", \Yii::t('app', 'Pre title is required for {value1}.', ['value1' => $language->name]));
             }
         }
     }

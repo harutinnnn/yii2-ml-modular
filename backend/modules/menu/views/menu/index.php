@@ -8,7 +8,7 @@ use yii\jui\JuiAsset;
 
 JuiAsset::register($this);
 
-$this->title = 'Menu';
+$this->title = \Yii::t('app', 'Menu');
 $this->params['breadcrumbs'][] = $this->title;
 
 $grouped = [];
@@ -36,8 +36,8 @@ $renderTree = function ($sectionId, $parentId, $depth) use (&$renderTree, $group
         $html .= '</div></div>';
         $html .= '<div class="menu-node__actions">';
         
-        $html .= Html::a('Edit', ['update', 'id' => $item->id], ['class' => 'btn btn-success btn-sm mr-1']);
-        $html .= Html::a('Remove', ['delete', 'id' => $item->id], ['class' => 'btn btn-danger btn-sm', 'data-method' => 'post', 'data-confirm' => 'Are you sure you want to delete this item?']);
+        $html .= Html::a(\Yii::t('app', 'Edit'), ['update', 'id' => $item->id], ['class' => 'btn btn-success btn-sm mr-1']);
+        $html .= Html::a(\Yii::t('app', 'Remove'), ['delete', 'id' => $item->id], ['class' => 'btn btn-danger btn-sm', 'data-method' => 'post', 'data-confirm' => \Yii::t('app', 'Are you sure you want to delete this item?')]);
         $html .= '</div></div>';
         if ($depth < 3) {
             $childTree = $renderTree($sectionId, (int) $item->id, $depth + 1);
@@ -56,6 +56,7 @@ $csrfParam = Yii::$app->request->csrfParam;
 $saveTreeUrlJson = Json::htmlEncode($saveTreeUrl);
 $csrfParamJson = Json::htmlEncode($csrfParam);
 $csrfJson = Json::htmlEncode($csrf);
+$saveOrderErrorJson = Json::htmlEncode(Yii::t('app', 'Failed to save menu order.'));
 
 $this->registerCss(<<<CSS
 .menu-section-card { border: 1px solid #e5e7eb; border-radius: .5rem; background: #fff; margin-bottom: 1.5rem; }
@@ -148,7 +149,7 @@ $this->registerJs(<<<JS
     
         const data = await response.json();
         if (!data.success) {
-            alert(data.message || 'Failed to save menu order.');
+            alert(data.message || {$saveOrderErrorJson});
         }
     }
 
@@ -179,7 +180,7 @@ JS);
 
 <div class="menu-index">
     <div class="menu-toolbar">
-        <?= Html::a('Create Menu Item', ['create'], ['class' => 'btn btn-primary']) ?>
+        <?= Html::a(\Yii::t('app', 'Create Menu Item'), ['create'], ['class' => 'btn btn-primary']) ?>
     </div>
 
     <?php foreach ($sections as $section): ?>
@@ -192,7 +193,7 @@ JS);
             </div>
             <?= $renderTree((int) $section->id, 0, 1) ?>
             <?php if (empty($grouped[(int) $section->id][0] ?? [])): ?>
-                <div class="menu-empty-dropzone">No menu items in this section yet. Drag items here to assign this section.</div>
+                <div class="menu-empty-dropzone"><?= \Yii::t('app', 'No menu items in this section yet. Drag items here to assign this section.') ?></div>
             <?php endif; ?>
         </div>
     <?php endforeach; ?>

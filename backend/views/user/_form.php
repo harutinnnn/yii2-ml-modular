@@ -18,42 +18,42 @@ use yii\widgets\ActiveForm;
                 <?= $form->field($model, 'status')->dropDownList(
                         $model->id ?
                                 User::statusOptions() :
-                                [User::STATUS_INACTIVE => 'Pending']
+                                [User::STATUS_INACTIVE => Yii::t('app', 'Pending')]
                 ) ?>
 
 
                 <?= $form->field($model, "full_name")
-                        ->label("Full name")
+                        ->label(\Yii::t('app', 'Full name'))
                         ->textInput([
                                 'maxlength' => true,
-                                'placeholder' => "Full name",
+                                'placeholder' => \Yii::t('app', 'Full name'),
                         ]) ?>
 
                 <?= $form->field($model, "username")
-                        ->label("Username")
+                        ->label(\Yii::t('app', 'Username'))
                         ->textInput([
                                 'maxlength' => true,
-                                'placeholder' => "Username",
+                                'placeholder' => \Yii::t('app', 'Username'),
                         ]) ?>
 
                 <?= $form->field($model, "email")
-                        ->label("Email")
+                        ->label(\Yii::t('app', 'Email'))
                         ->textInput([
                                 'maxlength' => true,
-                                'placeholder' => "Email",
+                                'placeholder' => \Yii::t('app', 'Email'),
                         ]) ?>
 
 
 
                 <?= $form->field($model, "password")
-                        ->label("Password")
+                        ->label(\Yii::t('app', 'Password'))
                         ->textInput([
                                 'maxlength' => true,
-                                'placeholder' => "Password",
+                                'placeholder' => \Yii::t('app', 'Password'),
                                 'id' => 'user-password'
                         ]) ?>
                 <?=
-                Html::button('Generate Password', ['onclick' => 'generatePassword(8)'])
+                Html::button(\Yii::t('app', 'Generate Password'), ['onclick' => 'generatePassword(8)'])
 
                 ?>
 
@@ -63,7 +63,7 @@ use yii\widgets\ActiveForm;
 
 
         <div class="form-group">
-            <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>
+            <?= Html::submitButton(\Yii::t('app', 'Save'), ['class' => 'btn btn-success']) ?>
         </div>
 
         <?php ActiveForm::end(); ?>

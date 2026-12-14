@@ -45,9 +45,9 @@ class MessageReads extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'message_id' => 'Message ID',
-            'user_id' => 'User ID',
-            'read_at' => 'Read At',
+            'message_id' => \Yii::t('app', 'Message ID'),
+            'user_id' => \Yii::t('app', 'User ID'),
+            'read_at' => \Yii::t('app', 'Read At'),
         ];
     }
 

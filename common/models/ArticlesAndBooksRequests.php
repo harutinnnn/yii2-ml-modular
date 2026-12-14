@@ -2,7 +2,6 @@
 
 namespace common\models;
 
-use common\components\I18n;
 use common\components\StatusList;
 use Yii;
 
@@ -73,19 +72,19 @@ class ArticlesAndBooksRequests extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'user_id' => 'User',
-            'title' => 'Title',
-            'type' => 'Type',
-            'authors' => 'Authors',
-            'publication_year' => 'Publication Year',
-            'magazine_publisher' => 'Magazine Publisher',
-            'publication_link' => 'Publication Link',
-            'doi' => 'Doi',
-            'base' => 'Base',
-            'lang' => 'Language',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
+            'id' => \Yii::t('app', 'ID'),
+            'user_id' => \Yii::t('app', 'User'),
+            'title' => \Yii::t('app', 'Title'),
+            'type' => \Yii::t('app', 'Type'),
+            'authors' => \Yii::t('app', 'Authors'),
+            'publication_year' => \Yii::t('app', 'Publication Year'),
+            'magazine_publisher' => \Yii::t('app', 'Magazine Publisher'),
+            'publication_link' => \Yii::t('app', 'Publication Link'),
+            'doi' => \Yii::t('app', 'Doi'),
+            'base' => \Yii::t('app', 'Base'),
+            'lang' => \Yii::t('app', 'Language'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
         ];
     }
 
@@ -97,8 +96,8 @@ class ArticlesAndBooksRequests extends \yii\db\ActiveRecord
     public static function optsType()
     {
         return [
-            self::TYPE_ARTICLE => I18n::translate(self::TYPE_ARTICLE),
-            self::TYPE_BOOK => I18n::translate(self::TYPE_BOOK),
+            self::TYPE_ARTICLE => \Yii::t('app', 'Article'),
+            self::TYPE_BOOK => \Yii::t('app', 'Book'),
         ];
     }
 
@@ -109,10 +108,10 @@ class ArticlesAndBooksRequests extends \yii\db\ActiveRecord
     public static function optsBase()
     {
         return [
-            self::BASE_LOCAL_BASE => I18n::translate(self::BASE_LOCAL_BASE),
-            self::BASE_SCOPUS => I18n::translate(self::BASE_SCOPUS),
-            self::BASE_WEB_OF_SCIENCE => I18n::translate(self::BASE_WEB_OF_SCIENCE),
-            self::BASE_OTHER_INTERNATIONAL => I18n::translate(self::BASE_OTHER_INTERNATIONAL),
+            self::BASE_LOCAL_BASE => \Yii::t('app', 'Local database'),
+            self::BASE_SCOPUS => \Yii::t('app', 'Scopus'),
+            self::BASE_WEB_OF_SCIENCE => \Yii::t('app', 'Web of Science'),
+            self::BASE_OTHER_INTERNATIONAL => \Yii::t('app', 'Other international database'),
         ];
     }
 

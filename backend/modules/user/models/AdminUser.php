@@ -61,25 +61,25 @@ class AdminUser extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'auth_key' => 'Auth Key',
-            'password' => 'Password',
-            'password_hash' => 'Password Hash',
-            'password_reset_token' => 'Password Reset Token',
-            'email' => 'Email',
-            'status' => 'Status',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
-            'verification_token' => 'Verification Token',
+            'id' => \Yii::t('app', 'ID'),
+            'auth_key' => \Yii::t('app', 'Auth Key'),
+            'password' => \Yii::t('app', 'Password'),
+            'password_hash' => \Yii::t('app', 'Password Hash'),
+            'password_reset_token' => \Yii::t('app', 'Password Reset Token'),
+            'email' => \Yii::t('app', 'Email'),
+            'status' => \Yii::t('app', 'Status'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
+            'verification_token' => \Yii::t('app', 'Verification Token'),
         ];
     }
 
     public static function statusOptions(): array
     {
         return [
-            self::STATUS_INACTIVE => 'Pending',
-            self::STATUS_ACTIVE => 'Published',
-            self::STATUS_REJECTED => 'Rejected',
+            self::STATUS_INACTIVE => \Yii::t('app', 'Pending'),
+            self::STATUS_ACTIVE => \Yii::t('app', 'Published'),
+            self::STATUS_REJECTED => \Yii::t('app', 'Rejected'),
         ];
     }
 
@@ -136,7 +136,7 @@ class AdminUser extends \yii\db\ActiveRecord
 
     public function getStatusLabel(): string
     {
-        return self::statusOptions()[$this->status] ?? 'Unknown';
+        return self::statusOptions()[$this->status] ?? \Yii::t('app', 'Unknown');
     }
 
 }

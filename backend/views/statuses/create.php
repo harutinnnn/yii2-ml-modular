@@ -5,8 +5,8 @@ use yii\helpers\Html;
 /** @var yii\web\View $this */
 /** @var common\models\Statuses $model */
 
-$this->title = 'Create Statuses';
-$this->params['breadcrumbs'][] = ['label' => 'Statuses', 'url' => ['index']];
+$this->title = \Yii::t('app', 'Create Statuses');
+$this->params['breadcrumbs'][] = ['label' => \Yii::t('app', 'Statuses'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="statuses-create">

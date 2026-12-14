@@ -13,12 +13,12 @@ use yii\helpers\Html;
 
         <?= $form->field($model, 'code')->textInput([
             'maxlength' => true,
-            'placeholder' => 'en',
+            'placeholder' => \Yii::t('app', 'en'),
         ]) ?>
 
         <?= $form->field($model, 'name')->textInput([
             'maxlength' => true,
-            'placeholder' => 'English',
+            'placeholder' => \Yii::t('app', 'English'),
         ]) ?>
 
         <?= $form->field($model, 'sort_order')->input('number', ['min' => 0]) ?>
@@ -28,8 +28,8 @@ use yii\helpers\Html;
         <?= $form->field($model, 'is_active')->checkbox() ?>
 
         <div class="form-group mb-0">
-            <?= Html::submitButton($model->isNewRecord ? 'Create' : 'Update', ['class' => 'btn btn-primary']) ?>
-            <?= Html::a('Cancel', ['index'], ['class' => 'btn btn-default']) ?>
+            <?= Html::submitButton($model->isNewRecord ? \Yii::t('app', 'Create') : \Yii::t('app', 'Update'), ['class' => 'btn btn-primary']) ?>
+            <?= Html::a(\Yii::t('app', 'Cancel'), ['index'], ['class' => 'btn btn-default']) ?>
         </div>
 
         <?php ActiveForm::end(); ?>

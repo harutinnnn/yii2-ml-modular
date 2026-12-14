@@ -86,22 +86,22 @@ class JournalArticles extends \yii\db\ActiveRecord
     public function attributeLabels()
     {
         return [
-            'id' => 'ID',
-            'journal_id' => 'Journal ID',
-            'number_id' => 'Number ID',
-            'doi' => 'Doi',
-            'first_page' => 'First Page',
-            'last_page' => 'Last Page',
-            'received_at' => 'Received At',
-            'accepted_at' => 'Accepted At',
-            'published_at' => 'Published At',
-            'status' => 'Status',
-            'created_at' => 'Created At',
-            'updated_at' => 'Updated At',
-            'abstract' => 'Abstract',
-            'keywords' => 'Keywords',
-            'pdf_file' => 'Pdf File',
-            'doi_suffix' => 'Doi suffix',
+            'id' => \Yii::t('app', 'ID'),
+            'journal_id' => \Yii::t('app', 'Journal ID'),
+            'number_id' => \Yii::t('app', 'Number ID'),
+            'doi' => \Yii::t('app', 'Doi'),
+            'first_page' => \Yii::t('app', 'First Page'),
+            'last_page' => \Yii::t('app', 'Last Page'),
+            'received_at' => \Yii::t('app', 'Received At'),
+            'accepted_at' => \Yii::t('app', 'Accepted At'),
+            'published_at' => \Yii::t('app', 'Published At'),
+            'status' => \Yii::t('app', 'Status'),
+            'created_at' => \Yii::t('app', 'Created At'),
+            'updated_at' => \Yii::t('app', 'Updated At'),
+            'abstract' => \Yii::t('app', 'Abstract'),
+            'keywords' => \Yii::t('app', 'Keywords'),
+            'pdf_file' => \Yii::t('app', 'Pdf File'),
+            'doi_suffix' => \Yii::t('app', 'Doi suffix'),
         ];
     }
 
@@ -168,7 +168,7 @@ class JournalArticles extends \yii\db\ActiveRecord
             }
         }
 
-        return 'Untitled';
+        return \Yii::t('app', 'Untitled');
     }
 
 
@@ -179,36 +179,36 @@ class JournalArticles extends \yii\db\ActiveRecord
     public static function optsStatus()
     {
         return [
-            self::STATUS_SUBMITTED => 'submitted',
-            self::STATUS_UNDER_REVIEW => 'under_review',
-            self::STATUS_REVISION_REQUIRED => 'revision_required',
-            self::STATUS_ACCEPTED => 'accepted',
-            self::STATUS_REJECTED => 'rejected',
-            self::STATUS_PUBLISHED => 'published',
-            self::STATUS_ARCHIVED => 'archived',
+            self::STATUS_SUBMITTED => \Yii::t('app', 'submitted'),
+            self::STATUS_UNDER_REVIEW => \Yii::t('app', 'under_review'),
+            self::STATUS_REVISION_REQUIRED => \Yii::t('app', 'revision_required'),
+            self::STATUS_ACCEPTED => \Yii::t('app', 'accepted'),
+            self::STATUS_REJECTED => \Yii::t('app', 'rejected'),
+            self::STATUS_PUBLISHED => \Yii::t('app', 'published'),
+            self::STATUS_ARCHIVED => \Yii::t('app', 'archived'),
         ];
     }
 
     public static function statusLabels()
     {
         return [
-            self::STATUS_SUBMITTED => 'Submitted',
-            self::STATUS_UNDER_REVIEW => 'Under review',
-            self::STATUS_REVISION_REQUIRED => 'Revision required',
-            self::STATUS_ACCEPTED => 'Accepted',
-            self::STATUS_REJECTED => 'Rejected',
-            self::STATUS_PUBLISHED => 'Published',
-            self::STATUS_ARCHIVED => 'Archived',
+            self::STATUS_SUBMITTED => \Yii::t('app', 'Submitted'),
+            self::STATUS_UNDER_REVIEW => \Yii::t('app', 'Under review'),
+            self::STATUS_REVISION_REQUIRED => \Yii::t('app', 'Revision required'),
+            self::STATUS_ACCEPTED => \Yii::t('app', 'Accepted'),
+            self::STATUS_REJECTED => \Yii::t('app', 'Rejected'),
+            self::STATUS_PUBLISHED => \Yii::t('app', 'Published'),
+            self::STATUS_ARCHIVED => \Yii::t('app', 'Archived'),
         ];
     }
 
     public function getStatusLabel(): string
     {
-        return self::statusLabels()[$this->status] ?? 'Unknown';
+        return self::statusLabels()[$this->status] ?? \Yii::t('app', 'Unknown');
     }
     public static function getStatusLabelStatic($status): string
     {
-        return self::statusLabels()[$status] ?? 'Unknown';
+        return self::statusLabels()[$status] ?? \Yii::t('app', 'Unknown');
     }
 
     /**

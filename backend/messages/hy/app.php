@@ -588,6 +588,7 @@ return [
     'Application' => 'Դիմում',
     'Complaint' => 'Բողոք',
     'Suggestion' => 'Առաջարկ',
+    'faq' => 'FAQ',
 
     // Remaining backend interface text and form labels.
     ' Generate' => ' Ստեղծել',

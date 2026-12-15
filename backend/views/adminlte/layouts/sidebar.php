@@ -214,6 +214,11 @@ $menuItems = [
                 ]
         ],
 
+        ['label' => Yii::t('app', 'faq'), 'icon' => 'question-circle', 'url' => ['/faq/faq/index'],
+                'visible' => RbacUtilities::allowRoles([UserRoles::ADMIN]), 'active' => Yii::$app->controller->id == 'faq'
+        ],
+
+
         ['label' => Yii::t('app', 'rooms'), 'icon' => 'person-booth', 'url' => ['/rooms/rooms/index'],
                 'visible' => RbacUtilities::allowRoles(['admin'])
         ],

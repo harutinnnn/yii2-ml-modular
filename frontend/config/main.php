@@ -61,6 +61,7 @@ return [
                 '<language:(en|ru|am)>/contact' => 'contact/index',
 
 
+                '<language:(en|ru|am)>/faq' => 'faq/index',
                 //login
                 '<language:(en|ru|am)>/login' => 'site/login',
                 '<language:(en|ru|am)>/forgot-password' => 'site/request-password-reset',

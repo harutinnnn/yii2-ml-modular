@@ -79,6 +79,9 @@ return [
         'posts' => [
             'class' => \backend\modules\posts\Module::class,
         ],
+        'faq' => [
+            'class' => \backend\modules\faq\Module::class,
+        ],
         'news' => [
             'class' => \backend\modules\news\Module::class,
         ],

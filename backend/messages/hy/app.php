@@ -654,7 +654,7 @@ return [
     'Please upload a file.' => 'Խնդրում ենք վերբեռնել ֆայլ։',
     'Pre title is required for {value1}.' => 'Նախավերնագիրը պարտադիր է՝ {value1} լեզվով։',
     'Private' => 'Անձնական',
-    'RBAC' => 'Դերերի վրա հիմնված հասանելիության կառավարում',
+    'RBAC' => 'RBAC',
     'Remember Me' => 'Հիշել ինձ',
     'Remove all' => 'Հեռացնել բոլորը',
     'Remove selected' => 'Հեռացնել ընտրվածները',

@@ -17,10 +17,6 @@ $preParentMenuObj = $this->context->pageData['preParentMenuObj'] ?? null;
 $preParentMenuObjUrl = $preParentMenuObj->url ?? '';
 
 $mainMenuItems = $this->context->pageData['mainMenuItems'];
-//dd($mainMenuItems);
-//dump($menuObj->url);
-//dump($parentMenuObj->url);
-//dd($preParentMenuObj->url);
 
 ?>
 <div aria-hidden="true" class="menu-panel">

@@ -6,14 +6,6 @@ use common\models\TranslationModel;
 $content = $this->context->pageData['content'];
 
 ?>
-<nav class="inner-subnav">
-    <div class="wrap">
-        <a href="program-detail.html">Ծրագրի մասին</a>
-        <a href="#curriculum"><?= I18n::translate('curriculum') ?></a>
-        <a href="program-detail.html">Ընդունելություն</a>
-        <a href="program-detail.html">Կարիերա</a>
-    </div>
-</nav>
 
 <section class="inner-section">
     <div class="wrap">

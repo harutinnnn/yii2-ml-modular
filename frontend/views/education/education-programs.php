@@ -1,9 +1,7 @@
 <?php
 $menu = $this->context->pageData['menuObj'];
 ?>
-<nav class="inner-subnav">
-    <div class="wrap"><a href="#programs">Ծրագրեր</a><a href="admission.html">Ընդունելություն</a></div>
-</nav>
+
 <section class="inner-section" id="programs">
     <div class="wrap">
         <div class="listing-toolbar">

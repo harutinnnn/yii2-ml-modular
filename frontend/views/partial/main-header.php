@@ -53,13 +53,20 @@ $headerSubNav = $menuObj->headerSubNav ?? [];
                     $preParent = $headerSubNavItem->sideMenu->parent->parent;
                 }
 
-                if ($preParent) {
-                    $url .= '/' . $preParent->url;
+                if (isset($parent->is_flat_menu) && $parent->is_flat_menu) {
+
+                } else {
+
+                    if ($preParent) {
+                        $url .= '/' . $preParent->url;
+                    }
+
+                    if (!$preParent && $parent) {
+                        $url .= '/' . $parent->url;
+                    }
+
                 }
 
-                if (!$preParent && $parent) {
-                    $url .= '/' . $parent->url;
-                }
                 $url .= '/' . $current->url;
 
                 ?>

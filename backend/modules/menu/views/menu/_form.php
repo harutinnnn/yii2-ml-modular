@@ -16,6 +16,7 @@ use yii\helpers\Url;
 $languages = $model->getLanguages();
 $sectionOptions = $model::sectionOptions();
 $parentOptions = $model::parentOptions($model->menu?->id);
+$parentOptionsHeader = $model::parentOptions();
 $slugUrl = Url::to(['slugify']);
 $menuId = $model->menu?->id;
 $slugUrlJson = Json::htmlEncode($slugUrl);
@@ -115,7 +116,7 @@ $menuIdJson = Json::htmlEncode($menuId);
                             <div class="col-md-12">
                                 <?php
                                 echo $form->field($model, 'header_sub_menus')->widget(Select2::class, [
-                                        'data' => $parentOptions,
+                                        'data' => $parentOptionsHeader,
                                         'options' => [
                                                 'placeholder' => \Yii::t('app', 'Select parent menu...'),
                                                 'multiple' => true,

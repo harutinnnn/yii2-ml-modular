@@ -1,10 +1,4 @@
-<nav class="inner-subnav">
-    <div class="wrap">
-        <a href="#filters">Որոնում</a>
-        <a href="faculties.html">Ֆակուլտետներ</a>
-        <a href="departments.html">Ամբիոններ</a>
-    </div>
-</nav>
+
 
 <section class="inner-section" id="filters">
     <div class="wrap">

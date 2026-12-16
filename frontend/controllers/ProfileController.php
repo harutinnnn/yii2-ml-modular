@@ -5,6 +5,7 @@ namespace frontend\controllers;
 
 use common\components\I18n;
 use common\components\StatusList;
+use common\models\ArticlesAndBooksRequests;
 use common\models\ChairEducationProgrammLcp;
 use common\models\Chairs;
 use common\models\Faculties;
@@ -51,12 +52,15 @@ class ProfileController extends MyController
         Yii::$app->globalData->setPageData('afterTitle', $afterTitle);
         Yii::$app->globalData->setPageData('headerImage', '/images/editorial/campus-facade.jpg');
 
+        $articlesAndBooksRequests = ArticlesAndBooksRequests::find()->where(['user_id' => $user->id, 'status' => StatusList::STATUS_PUBLISHED])->all();
+
 
         return $this->render('index',
             [
                 'user' => $user,
                 'additional' => $additional,
-                'chair' => $chair
+                'chair' => $chair,
+                'articlesAndBooksRequests' => $articlesAndBooksRequests
             ]
         );
     }

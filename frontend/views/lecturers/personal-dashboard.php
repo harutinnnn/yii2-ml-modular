@@ -1,6 +1,7 @@
 <?php
 
 use common\components\I18n;
+use common\components\StatusList;
 use common\models\ArticlesAndBooksRequests;
 use yii\helpers\Html;
 use yii\widgets\ActiveForm;
@@ -83,6 +84,16 @@ $chairTitle = $chair?->getTranslation(Yii::$app->globalData->lang)->title ?? "-"
                 <?= I18n::translate('status') ?>
                 <input value="<?= I18n::translate(\common\components\StatusList::getStatusLabel($user->status)) ?>"
                        disabled>
+            </label>
+
+            <label class="field">
+                <?= I18n::translate('dob') ?>
+                <?= $form->field($teacherDataForm, 'dob')->textInput(['type' => 'date'])->label(false) ?>
+            </label>
+
+            <label class="field">
+                <?= I18n::translate('passport_details') ?>
+                <?= $form->field($teacherDataForm, 'passport_details')->textInput([])->label(false) ?>
             </label>
         </div>
 
@@ -193,13 +204,19 @@ $chairTitle = $chair?->getTranslation(Yii::$app->globalData->lang)->title ?? "-"
                 <?php if (isset($articlesAndBooksRequestsList) && !empty($articlesAndBooksRequestsList)): ?>
                     <?php foreach ($articlesAndBooksRequestsList as $articlesAndBooksRequestsItem): ?>
 
-                        <article class="workflow-record" id="articles-and-books-requests-<?= $articlesAndBooksRequestsItem->id ?>">
-                            <h3><?= $articlesAndBooksRequestsItem->title ?></h3>
-                            <p class="status"><?= I18n::translate(\common\components\StatusList::getStatusLabel($articlesAndBooksRequestsItem->status)) ?></p>
+                        <article class="workflow-record"
+                                 id="articles-and-books-requests-<?= $articlesAndBooksRequestsItem->id ?>">
 
-                            <?php if ($articlesAndBooksRequestsItem->status == \common\components\StatusList::STATUS_PENDING): ?>
+                            <h3><?= $articlesAndBooksRequestsItem->title ?></h3>
+
+                            <p class="status"><?= I18n::translate(StatusList::getStatusLabel($articlesAndBooksRequestsItem->status)) ?></p>
+
+                            <?php if (in_array($articlesAndBooksRequestsItem->status, [StatusList::STATUS_PENDING, StatusList::STATUS_REJECTED])): ?>
+
                                 <a href="?request_id=<?= $articlesAndBooksRequestsItem->id ?>#research">
-                                    <button class="btn secondary" type="button">Խմբագրել և կրկին ներկայացնել</button>
+                                    <button class="btn secondary" type="button">
+                                        <?= I18n::translate('edit_and_resubmit') ?>
+                                    </button>
                                 </a>
 
                             <?php endif; ?>

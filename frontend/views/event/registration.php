@@ -2,6 +2,7 @@
 
 use common\components\I18n;
 use common\components\UrlHelper;
+use common\components\UserRoles;
 use common\models\TranslationModel;
 use yii\widgets\ActiveForm;
 
@@ -9,6 +10,11 @@ $this->params['hideMainHeader'] = true;
 $this->params['topHeader'] = true;
 $this->registerCssFile("/css/spec-modules.css");
 
+$userType = Yii::$app->session->get('userType');
+
+if($userType == UserRoles::ADMINISTRATIVE_STAFF){
+    $userType = 'teacher';
+}
 
 ?>
 
@@ -16,7 +22,7 @@ $this->registerCssFile("/css/spec-modules.css");
         ← <?= I18n::translate('at_the_event') ?></a>
     <nav>
         <a href="/<?= Yii::$app->globalData->lang ?>/events"><?= I18n::translate('calendar') ?></a>
-        <a href="/<?= Yii::$app->globalData->lang ?>/notofocations"><?= I18n::translate('notifications') ?></a>
+        <a href="/<?= Yii::$app->globalData->lang ?>/notifications/<?= $userType ?>"><?= I18n::translate('notifications') ?></a>
     </nav>
 
     <span>

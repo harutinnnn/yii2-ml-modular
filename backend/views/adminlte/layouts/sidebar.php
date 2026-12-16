@@ -178,6 +178,10 @@ $menuItems = [
                                 'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
                                 'active' => Yii::$app->controller->id == 'conferences-and-seminars'
                         ],
+                        ['label' => Yii::t('app', 'articles_and_books'), 'icon' => 'book', 'url' => ['/library/articles-and-books/index'],
+                                'visible' => RbacUtilities::allowRoles(['moderator', 'admin']),
+                                'active' => Yii::$app->controller->id == 'articles-and-books'
+                        ],
                 ]
         ],
 

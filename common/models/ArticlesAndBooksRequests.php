@@ -51,7 +51,7 @@ class ArticlesAndBooksRequests extends \yii\db\ActiveRecord
     {
         return [
             ['status', 'default', 'value' => StatusList::STATUS_PENDING],
-            ['status', 'in', 'range' => [StatusList::STATUS_ACTIVE, StatusList::STATUS_INACTIVE, StatusList::STATUS_DELETED, StatusList::STATUS_PENDING, StatusList::STATUS_REJECTED]],
+            ['status', 'in', 'range' => [StatusList::STATUS_PENDING, StatusList::STATUS_REJECTED, StatusList::STATUS_PUBLISHED]],
             [['magazine_publisher', 'publication_link', 'doi', 'created_at', 'updated_at'], 'default', 'value' => null],
             [['type'], 'default', 'value' => 'article'],
             [['base'], 'default', 'value' => 'local_base'],
@@ -119,4 +119,74 @@ class ArticlesAndBooksRequests extends \yii\db\ActiveRecord
     {
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
+
+    public static function statusOptionsShort(): array
+    {
+        return [
+            StatusList::STATUS_PENDING => \Yii::t('app', 'Pending'),
+            StatusList::STATUS_PUBLISHED => \Yii::t('app', 'Published'),
+            StatusList::STATUS_REJECTED => \Yii::t('app', 'Rejected'),
+        ];
+    }
+
+    public function sendDeleteScienceBookArticle($model): bool
+    {
+
+        $emailContent = EmailContent::find()->where(['key' => 'SCIENCE_ARTICLES_AND_BOOKS_DELETE'])->one();
+        $user = $model->user;
+
+        return Yii::$app
+            ->mailer
+            ->compose(
+                ['html' => 'science-articles-and-books/eventDelete-html', 'text' => 'science-articles-and-books/eventDelete-text'],
+                ['model' => $model, 'emailContent' => $emailContent, 'user' => $user->additional]
+            )
+            ->setFrom([Yii::$app->params['supportEmail'] => Yii::$app->name . ' robot'])
+            ->setTo($user->email)
+            ->setSubject(TranslationModel::getTranslation($emailContent, Yii::$app->globalData->lang, 'subject') . ' ' . Yii::$app->name)
+            ->send();
+
+    }
+
+
+    public function sendRejectScienceBookArticle($model): bool
+    {
+
+        $emailContent = EmailContent::find()->where(['key' => 'SCIENCE_ARTICLES_AND_BOOKS_REJECT'])->one();
+
+        $user = $model->user;
+
+        return Yii::$app
+            ->mailer
+            ->compose(
+                ['html' => 'science-articles-and-books/eventReject-html', 'text' => 'science-articles-and-books/eventReject-text'],
+                ['model' => $model, 'emailContent' => $emailContent, 'user' => $user->additional]
+            )
+            ->setFrom([Yii::$app->params['supportEmail'] => Yii::$app->name . ' robot'])
+            ->setTo($user->email)
+            ->setSubject(TranslationModel::getTranslation($emailContent, Yii::$app->globalData->lang, 'subject') . ' ' . Yii::$app->name)
+            ->send();
+
+    }
+
+    public function sendPublishScienceBookArticle($model): bool
+    {
+
+        $emailContent = EmailContent::find()->where(['key' => 'SCIENCE_ARTICLES_AND_BOOKS_PUBLISH'])->one();
+        $user = $model->user;
+
+        return Yii::$app
+            ->mailer
+            ->compose(
+                ['html' => 'science-articles-and-books/eventAccept-html', 'text' => 'science-articles-and-books/eventAccept-text'],
+                ['model' => $model, 'emailContent' => $emailContent, 'user' => $user->additional]
+            )
+            ->setFrom([Yii::$app->params['supportEmail'] => Yii::$app->name . ' robot'])
+            ->setTo($user->email)
+            ->setSubject(TranslationModel::getTranslation($emailContent, Yii::$app->globalData->lang, 'subject') . ' ' . Yii::$app->name)
+            ->send();
+
+    }
+
+
 }

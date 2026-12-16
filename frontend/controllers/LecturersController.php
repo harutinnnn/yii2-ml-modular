@@ -12,7 +12,6 @@ use common\models\Chairs;
 use common\models\Conversations;
 use common\models\Faculties;
 use common\models\Messages;
-use common\models\Notifications;
 use common\models\User;
 use common\models\UserAdditionalData;
 use frontend\models\TeacherDataForm;
@@ -76,6 +75,8 @@ class LecturersController extends MyController
         $teacherDataForm->teacher_work_experience = $user->additional->teacher_work_experience;
         $teacherDataForm->teacher_certificates = $user->additional->teacher_certificates;
         $teacherDataForm->teacher_subjects_taught = $user->additional->teacher_subjects_taught;
+        $teacherDataForm->passport_details = $user->additional->passport_details;
+        $teacherDataForm->dob = $user->additional->dob;
 
         $changedValues = $teacherDataForm->attributes;
 
@@ -92,6 +93,8 @@ class LecturersController extends MyController
             $user->additional->teacher_work_experience = $teacherDataForm->teacher_work_experience;
             $user->additional->teacher_certificates = $teacherDataForm->teacher_certificates;
             $user->additional->teacher_subjects_taught = $teacherDataForm->teacher_subjects_taught;
+            $user->additional->passport_details = $teacherDataForm->passport_details;
+            $user->additional->dob = $teacherDataForm->dob;
             $user->additional->save(false);
 
             Yii::$app->session->setFlash('message', I18n::translate('teacher_data_successfully_updated'));
@@ -109,6 +112,7 @@ class LecturersController extends MyController
         }
 
 
+
         $articlesAndBooksRequests = new ArticlesAndBooksRequests();
         $articlesAndBooksRequests->publication_year = date('Y');
         $articlesAndBooksRequests->user_id = $userId;
@@ -124,19 +128,22 @@ class LecturersController extends MyController
 
         if ($articlesAndBooksRequests->load(Yii::$app->request->post()) && $articlesAndBooksRequests->validate()) {
 
+
             $articlesAndBooksRequests->lang = Yii::$app->globalData->lang;
             $articlesAndBooksRequests->created_at = time();
             $articlesAndBooksRequests->updated_at = time();
 
+
+            $articlesAndBooksRequests->status = StatusList::STATUS_PENDING;
+
             if ($articlesAndBooksRequests->save()) {
+
                 Yii::$app->session->setFlash('article_request_message', I18n::translate('article_request_successfully_sent'));
 
                 if (Yii::$app->request->get('request_id')) {
-
                     return $this->redirect('/' . Yii::$app->globalData->lang . '/lecturer/personal-dashboard' . '#articles-and-books-requests-' . Yii::$app->request->get('request_id'));
                 } else {
-
-                    return $this->refresh('/' . Yii::$app->globalData->lang . '/lecturer/personal-dashboard' . '#research');
+                    return $this->refresh();
                 }
 
             }

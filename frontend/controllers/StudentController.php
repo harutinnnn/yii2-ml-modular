@@ -12,15 +12,13 @@ use common\models\Chairs;
 use common\models\Conversations;
 use common\models\Faculties;
 use common\models\Messages;
-use common\models\PageBlockItem;
-use common\models\ScientificPortfolio;
+use common\models\Notifications;
 use common\models\User;
 use frontend\models\ApplicationsAndInquiriesForm;
 use frontend\models\ScientificPortfolioForm;
 use frontend\models\StudentDataForm;
 use frontend\models\StudentLoginForm;
 use Yii;
-use yii\filters\VerbFilter;
 use yii\web\UploadedFile;
 
 /**
@@ -150,6 +148,7 @@ class StudentController extends MyController
             ],
         );
     }
+
     public function actionCommunications()
     {
 
@@ -193,13 +192,6 @@ class StudentController extends MyController
                 'currentConversation' => $currentConversation,
                 'messages' => array_reverse($messages)
             ]
-        );
-    }
-    public function actionNotifications()
-    {
-        $this->layout = 'student';
-        return $this->render('notifications',
-            []
         );
     }
 }

@@ -16,14 +16,14 @@ $userAdditional = $user?->additional ?? null;
             <a href="#card">Ուսանողական տոմս</a>
             <a href="#requests">Դիմումներ</a>
             <a href="/<?= Yii::$app->globalData->lang ?>/student/communications">Նամակագրություն</a>
-            <a href="/<?= Yii::$app->globalData->lang ?>/student/notifications">Ծանուցումներ</a>
+            <a href="/<?= Yii::$app->globalData->lang ?>/notifications/student">Ծանուցումներ</a>
             <a href="#portfolio">Պորտֆոլիո</a>
         <?php else: ?>
             <a href="/<?= Yii::$app->globalData->lang ?>/student/student-personal-dashboard#profile">Անձնական տվյալներ</a>
             <a href="/<?= Yii::$app->globalData->lang ?>/student/student-personal-dashboard#card">Ուսանողական տոմս</a>
             <a href="/<?= Yii::$app->globalData->lang ?>/student/student-personal-dashboard#requests">Դիմումներ</a>
             <a href="/<?= Yii::$app->globalData->lang ?>/student/communications">Նամակագրություն</a>
-            <a href="/<?= Yii::$app->globalData->lang ?>/student/notifications">Ծանուցումներ</a>
+            <a href="/<?= Yii::$app->globalData->lang ?>/notifications/student">Ծանուցումներ</a>
             <a href="/<?= Yii::$app->globalData->lang ?>/student/student-personal-dashboard#portfolio">Պորտֆոլիո</a>
         <?php endif; ?>
     </nav>

@@ -9,12 +9,13 @@ use yii\data\ActiveDataProvider;
 class EmailContentSearch extends EmailContent
 {
     public $title;
+    public $subject;
 
     public function rules(): array
     {
         return [
             [['id', 'status'], 'integer'],
-            [['title'], 'safe'],
+            [['title','subject','key'], 'safe'],
         ];
     }
 
@@ -47,9 +48,11 @@ class EmailContentSearch extends EmailContent
         $query->andFilterWhere([
             'ec.id' => $this->id,
             'ec.status' => $this->status,
+            'ec.key' => $this->key,
         ]);
 
         $query->andFilterWhere(['like', 'ect.title', $this->title]);
+        $query->andFilterWhere(['like', 'ect.subject', $this->subject]);
 
         return $dataProvider;
     }

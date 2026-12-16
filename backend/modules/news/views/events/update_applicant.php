@@ -15,6 +15,7 @@ $this->params['breadcrumbs'][] = $this->title;
 /** @var backend\modules\news\models\EventsForm $model */
 
 use common\components\StatusList;
+use common\models\EventMemberRegistrations;
 use common\models\Events;
 use yii\bootstrap4\ActiveForm;
 use yii\bootstrap4\Html;
@@ -30,7 +31,7 @@ use yii\bootstrap4\Html;
 
             <div class="row">
                 <div class="col-md-6">
-                    <?= $form->field($model, 'status')->dropDownList(StatusList::statusOptionsShort()) ?>
+                    <?= $form->field($model, 'status')->dropDownList(EventMemberRegistrations::getStatsList()) ?>
                 </div>
             </div>
             <div class="row">

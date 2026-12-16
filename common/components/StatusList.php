@@ -31,14 +31,16 @@ class StatusList
         return $statuses[$status] ?? \Yii::t('app', 'Unknown');
     }
 
-    public static function statusOptionsShort(): array{
+    public static function statusOptionsShort(): array
+    {
         return [
             self::STATUS_PENDING => \Yii::t('app', 'Pending'),
             self::STATUS_PUBLISHED => \Yii::t('app', 'Published'),
         ];
     }
 
-    public static function statusOptionsRejectShort(): array{
+    public static function statusOptionsRejectShort(): array
+    {
         return [
             self::STATUS_PENDING => \Yii::t('app', 'Pending'),
             self::STATUS_PUBLISHED => \Yii::t('app', 'Published'),

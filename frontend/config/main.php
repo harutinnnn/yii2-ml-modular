@@ -60,6 +60,7 @@ return [
 
                 '<language:(en|ru|am)>/contact' => 'contact/index',
 
+                '<language:(en|ru|am)>/notifications/<userType>' => 'notification/index',
 
                 '<language:(en|ru|am)>/faq' => 'faq/index',
                 //login
@@ -68,13 +69,13 @@ return [
 
                 '<language:(en|ru|am)>/lecturer/personal-dashboard' => 'lecturers/personal-dashboard',
                 '<language:(en|ru|am)>/lecturer/communications' => 'lecturers/communications',
-                '<language:(en|ru|am)>/lecturer/notifications' => 'lecturers/notifications',
+//                '<language:(en|ru|am)>/lecturer/notifications' => 'lecturers/notifications',
 
                 '<language:(en|ru|am)>/student-life' => 'university-student/student-life',
 
                 '<language:(en|ru|am)>/student/student-personal-dashboard' => 'student/student-personal-dashboard',
                 '<language:(en|ru|am)>/student/communications' => 'student/communications',
-                '<language:(en|ru|am)>/student/notifications' => 'student/notifications',
+//                '<language:(en|ru|am)>/student/notifications' => 'student/notifications',
 
                 '<language:(en|ru|am)>/send-message' => 'conversation/send-message',
 

@@ -22,7 +22,6 @@ use yii\web\Response;
 class EventController extends MyController
 {
 
-
     /**
      * Displays homepage.
      *

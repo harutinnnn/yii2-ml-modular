@@ -3,7 +3,9 @@
 namespace common\models;
 
 use common\behaviors\DateFormatBehavior;
+use common\components\I18n;
 use Yii;
+use yii\helpers\ArrayHelper;
 
 /**
  * This is the model class for table "event_member_registrations".
@@ -20,6 +22,10 @@ use Yii;
  */
 class EventMemberRegistrations extends \yii\db\ActiveRecord
 {
+
+    const STATUS_SEND = 0;
+    const STATUS_ACCEPTED = 1;
+    const STATUS_DELETED = 2;
 
     public function behaviors()
     {
@@ -46,9 +52,12 @@ class EventMemberRegistrations extends \yii\db\ActiveRecord
     {
         return [
             [['event_id', 'first_name', 'last_name', 'email', 'phone'], 'required'],
-            [['event_id','status'], 'integer'],
+            [['event_id', 'status'], 'integer'],
             [['first_name', 'last_name', 'email', 'phone'], 'string', 'max' => 255],
             [['event_id'], 'exist', 'skipOnError' => true, 'targetClass' => Events::class, 'targetAttribute' => ['event_id' => 'id']],
+            ['email', 'unique',
+                'targetAttribute' => ['email', 'event_id'],
+            ],
         ];
     }
 
@@ -80,9 +89,7 @@ class EventMemberRegistrations extends \yii\db\ActiveRecord
 
     public function beforeSave($insert)
     {
-
         if (!parent::beforeSave($insert)) {
-
             return false;
         }
 
@@ -94,6 +101,21 @@ class EventMemberRegistrations extends \yii\db\ActiveRecord
         }
 
         return true;
+    }
+
+
+    public static function getStatsList()
+    {
+        return [
+            self::STATUS_SEND => I18n::translate('sent'),
+            self::STATUS_ACCEPTED => I18n::translate('accepted'),
+            self::STATUS_DELETED => I18n::translate('deleted'),
+        ];
+    }
+
+    public static function getStatusLabel($status): string
+    {
+        return self::getStatsList()[$status] ?? '';
     }
 
 }

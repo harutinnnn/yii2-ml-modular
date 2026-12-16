@@ -13,6 +13,7 @@ class EmailContentForm extends Model
     public $id;
     public ?EmailContent $emailContent = null;
     public int $status = EmailContent::STATUS_PUBLISHED;
+    public string $key = '';
     public array $translations = [];
 
     private ?array $_languages = null;
@@ -24,10 +25,12 @@ class EmailContentForm extends Model
 
         if ($this->emailContent !== null) {
             $this->id = (int)$this->emailContent->id;
-            $this->status = (int) $this->emailContent->status;
+            $this->status = (int)$this->emailContent->status;
+            $this->key = (string)$this->emailContent->key;
             foreach ($this->emailContent->translations as $translation) {
                 $this->translations[$translation->lang] = [
                     'title' => $translation->title,
+                    'subject' => $translation->subject,
                     'text' => $translation->text,
                 ];
             }
@@ -35,7 +38,7 @@ class EmailContentForm extends Model
 
         foreach ($this->getLanguages() as $language) {
             $this->translations[$language->code] = array_merge(
-                ['title' => '', 'text' => ''],
+                ['title' => '', 'subject' => '', 'text' => ''],
                 $this->translations[$language->code] ?? []
             );
         }
@@ -44,11 +47,12 @@ class EmailContentForm extends Model
     public function rules(): array
     {
         return [
-            [['status'], 'required'],
+            [['status', 'key'], 'required'],
             [['status'], 'integer'],
             [['status'], 'in', 'range' => array_keys(EmailContent::statusOptions())],
             [['translations'], 'safe'],
             [['translations'], 'validateTranslations'],
+            [['key'], 'string', 'max' => 255],
         ];
     }
 
@@ -56,6 +60,7 @@ class EmailContentForm extends Model
     {
         return [
             'status' => \Yii::t('app', 'Status'),
+            'key' => \Yii::t('app', 'key'),
             'id' => \Yii::t('app', 'ID'),
         ];
     }
@@ -64,11 +69,15 @@ class EmailContentForm extends Model
     {
         foreach ($this->getLanguages() as $language) {
             $data = $this->translations[$language->code] ?? [];
-            $title = trim((string) ($data['title'] ?? ''));
-            $text = trim((string) ($data['text'] ?? ''));
+            $title = trim((string)($data['title'] ?? ''));
+            $subject = trim((string)($data['subject'] ?? ''));
+            $text = trim((string)($data['text'] ?? ''));
 
             if ($title === '') {
                 $this->addError("translations[{$language->code}][title]", \Yii::t('app', 'Title is required for {value1}.', ['value1' => $language->name]));
+            }
+            if ($subject === '') {
+                $this->addError("translations[{$language->code}][subject]", \Yii::t('app', 'Subject is required for {value1}.', ['value1' => $language->name]));
             }
 
             if ($text === '') {
@@ -85,6 +94,7 @@ class EmailContentForm extends Model
 
         $emailContent = $this->emailContent ?? new EmailContent();
         $emailContent->status = $this->status;
+        $emailContent->key = $this->key;
 
         $transaction = Yii::$app->db->beginTransaction();
         try {
@@ -101,8 +111,9 @@ class EmailContentForm extends Model
                 $translation = new EmailContentMl();
                 $translation->email_content_id = $emailContent->id;
                 $translation->lang = $language->code;
-                $translation->title = trim((string) $this->translations[$language->code]['title']);
-                $translation->text = trim((string) $this->translations[$language->code]['text']);
+                $translation->title = trim((string)$this->translations[$language->code]['title']);
+                $translation->subject = trim((string)$this->translations[$language->code]['subject']);
+                $translation->text = trim((string)$this->translations[$language->code]['text']);
 
                 if (!$translation->save()) {
                     $this->addErrors($translation->getErrors());

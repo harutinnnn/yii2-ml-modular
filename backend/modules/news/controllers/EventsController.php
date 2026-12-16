@@ -11,6 +11,7 @@ use common\models\ActionLogs;
 use common\models\EventMediaFiles;
 use common\models\EventMemberRegistrations;
 use common\models\Events;
+use frontend\models\EventUserRegistration;
 use Yii;
 use yii\helpers\FileHelper;
 use yii\filters\AccessControl;
@@ -206,20 +207,32 @@ class EventsController extends Controller
 
     public function actionDelete_applicant($id, $event_id)
     {
-        EventMemberRegistrations::findOne([
-            'event_id' => $event_id, 'id' => $id])->delete();
-        Yii::$app->session->setFlash('success', 'Events applicant deleted.');
-        return $this->redirect(['applicants', 'id' => $event_id]);
-    }
 
-
-    public function actionUpdate_applicant($id, $event_id)
-    {
         $model = EventMemberRegistrations::findOne([
             'event_id' => $event_id, 'id' => $id]);
 
+        Yii::$app->session->setFlash('success', 'Events applicant deleted.');
+
+        (new \frontend\models\EventUserRegistration)->sendDeleteEventRequest($model);
+
+
+        $model->delete();
+        return $this->redirect(['applicants', 'id' => $event_id]);
+    }
+
+    public function actionUpdate_applicant($id, $event_id)
+    {
+
+        $model = EventMemberRegistrations::findOne([
+            'event_id' => $event_id, 'id' => $id]);
+        $oldStatus = $model->status;
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
             Yii::$app->session->setFlash('success', 'Events updated.');
+
+            if ($oldStatus != $model->status && $model->status == EventMemberRegistrations::STATUS_ACCEPTED) {
+                (new \frontend\models\EventUserRegistration)->sendAcceptEventRequest($model);
+            }
+
 
             return $this->redirect(['applicants', 'id' => $event_id]);
         }
@@ -304,7 +317,6 @@ class EventsController extends Controller
 
             return $this->redirect(['media', 'eventId' => $eventId]);
         }
-
 
 
         return $this->render('update-media', [

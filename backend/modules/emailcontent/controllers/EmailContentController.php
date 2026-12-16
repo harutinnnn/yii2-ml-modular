@@ -102,6 +102,8 @@ class EmailContentController extends Controller
 
     public function actionDelete(int $id): Response
     {
+
+        return $this->redirect(['index']);
         $form = $this->findModel($id);
 
         ActionLogs::log(

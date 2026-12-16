@@ -12,6 +12,7 @@ use common\models\Chairs;
 use common\models\Conversations;
 use common\models\Faculties;
 use common\models\Messages;
+use common\models\Notifications;
 use common\models\User;
 use common\models\UserAdditionalData;
 use frontend\models\TeacherDataForm;
@@ -204,16 +205,6 @@ class LecturersController extends MyController
                 'currentConversation' => $currentConversation,
                 'messages' => array_reverse($messages)
             ]
-        );
-    }
-
-    public function actionNotifications()
-    {
-        $this->layout = 'teacher';
-
-
-        return $this->render('notifications',
-            []
         );
     }
 }

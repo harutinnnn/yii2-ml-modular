@@ -1,4 +1,11 @@
 <?php
+
+/** @var \common\models\Notifications[] $notifications */
+
+use Codeception\Lib\Notification;
+use common\components\I18n;
+use common\models\Notifications;
+
 ?>
 
 
@@ -22,27 +29,20 @@
         </tr>
         </thead>
         <tbody>
-        <tr>
-            <td>Իրադարձություն</td>
-            <td>Գրանցումը հաստատվել է</td>
-            <td>Email + ներքին</td>
-            <td>19.08.2026 10:30</td>
-            <td><span class="badge">Ուղարկված</span></td>
-        </tr>
-        <tr>
-            <td>Դիմում</td>
-            <td>N-0245 դիմումը մշակման մեջ է</td>
-            <td>Ներքին</td>
-            <td>18.08.2026 15:42</td>
-            <td><span class="badge">Կարդացված</span></td>
-        </tr>
-        <tr>
-            <td>Համակարգ</td>
-            <td>Անվտանգության կարևոր թարմացում</td>
-            <td>Email</td>
-            <td>17.08.2026 09:00</td>
-            <td><span class="badge">Ուղարկված</span></td>
-        </tr>
+        <?php if (isset($notifications) && !empty($notifications)) : ?>
+            <?php foreach ($notifications as $notification) : ?>
+                <tr>
+                    <td><?= I18n::translate($notification->type) ?></td>
+                    <td><?= $notification->message ?></td>
+                    <td><?= $notification->channel ?></td>
+                    <td><?= date('d.m.Y H:i',strtotime($notification->created_at)) ?></td>
+                    <td>
+                        <?= Notifications::getStatusLabel($notification->status) ?>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+        <?php endif; ?>
+
         </tbody>
     </table>
 </section>

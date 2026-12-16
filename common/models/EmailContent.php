@@ -8,6 +8,7 @@ use yii\db\ActiveRecord;
 /**
  * @property int $id
  * @property int $status
+ * @property string $key
  * @property int $created_at
  * @property int $updated_at
  *
@@ -33,9 +34,11 @@ class EmailContent extends ActiveRecord
     public function rules(): array
     {
         return [
-            [['status'], 'required'],
+            [['status','key'], 'required'],
             [['status'], 'integer'],
             [['status'], 'in', 'range' => array_keys(self::statusOptions())],
+            [['key'], 'string', 'max' => 255],
+            [['key'], 'unique'],
         ];
     }
 
@@ -46,6 +49,7 @@ class EmailContent extends ActiveRecord
             'status' => \Yii::t('app', 'Status'),
             'created_at' => \Yii::t('app', 'Created At'),
             'updated_at' => \Yii::t('app', 'Updated At'),
+            'key' => \Yii::t('app', 'key'),
         ];
     }
 

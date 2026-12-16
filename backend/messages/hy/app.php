@@ -465,6 +465,7 @@ return [
     'Subdivision items' => 'Ստորաբաժանումների տարրեր',
     'Subdivisions' => 'Ստորաբաժանումներ',
     'Subject' => 'Թեմա',
+    'subject' => 'Թեմա',
     'Subject list' => 'Առարկաների ցանկ',
     'Submitted' => 'Ներկայացված',
     'Surname' => 'Ազգանուն',

@@ -30,6 +30,11 @@ $this->params['breadcrumbs'][] = $this->title;
                         'attribute' => 'title',
                         'value' => static fn($model) => $model->getDisplayTitle(),
                     ],
+                        [
+                        'attribute' => 'title',
+                        'value' => static fn($model) => \common\models\TranslationModel::getTranslation($model,'am','subject'),
+                    ],
+                    'key',
                     [
                         'attribute' => 'status',
                         'filter' => \common\models\EmailContent::statusOptions(),
@@ -38,15 +43,11 @@ $this->params['breadcrumbs'][] = $this->title;
                     [
                         'class' => ActionColumn::class,
                         'header' => \Yii::t('app', 'Actions'),
-                        'template' => '{update} {delete}',
+                        'template' => '{update}',
                         'contentOptions' => ['class' => 'text-nowrap'],
                         'buttons' => [
                             'update' => static fn($url, $model) => Html::a(\Yii::t('app', 'Edit'), ['update', 'id' => $model->id], ['class' => 'btn btn-success btn-sm mr-1']),
-                            'delete' => static fn($url, $model) => Html::a(\Yii::t('app', 'Remove'), ['delete', 'id' => $model->id], [
-                                'class' => 'btn btn-danger btn-sm',
-                                'data-method' => 'post',
-                                'data-confirm' => \Yii::t('app', 'Are you sure you want to delete this item?'),
-                            ]),
+
                         ],
                     ],
                 ],

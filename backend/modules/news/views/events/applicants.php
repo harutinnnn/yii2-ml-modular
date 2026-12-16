@@ -7,6 +7,7 @@
 
 use common\components\ExportTools;
 use common\components\StatusList;
+use common\models\EventMemberRegistrations;
 use common\models\Events;
 use yii\grid\ActionColumn;
 use yii\grid\GridView;
@@ -33,16 +34,22 @@ $this->params['breadcrumbs'][] = $this->title;
                             ['class' => 'yii\grid\SerialColumn'],
 
                             'first_name',
-                            'created_at',
+
                             'last_name',
+                            'email',
+                            'phone',
                             [
                                     'attribute' => 'event',
                                     'value' => static fn($model) => $model->event->getDisplayTitle(),
                             ],
                             [
                                     'attribute' => 'status',
-                                    'filter' => StatusList::statusOptionsShort(),
-                                    'value' => static fn($model) => StatusList::getStatusLabel($model->status),
+                                    'filter' => EventMemberRegistrations::getStatsList(),
+                                    'value' => static fn($model) => EventMemberRegistrations::getStatusLabel($model->status),
+                            ],
+                            [
+                                    'attribute' => 'created_at',
+                                    'value' => static fn($model) => date('d.m.Y H:i', $model->created_at),
                             ],
                             [
                                     'class' => ActionColumn::class,

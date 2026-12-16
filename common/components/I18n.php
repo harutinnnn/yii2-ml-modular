@@ -21,4 +21,14 @@ class I18n
         return $translation->text ?? $key;
     }
 
+    public static function findReplace($text, $replacement): string
+    {
+        return $result = strtr($text, $replacement);
+//        [
+//            '{{name}}' => 'Harut',
+//            '{{event}}' => 'Business Forum',
+//        ]
+
+    }
+
 }

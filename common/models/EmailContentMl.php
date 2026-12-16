@@ -9,6 +9,7 @@ use yii\db\ActiveRecord;
  * @property int $email_content_id
  * @property string $lang
  * @property string $title
+ * @property string $subject
  * @property string $text
  *
  * @property EmailContent $emailContent
@@ -23,11 +24,11 @@ class EmailContentMl extends ActiveRecord
     public function rules(): array
     {
         return [
-            [['email_content_id', 'lang', 'title', 'text'], 'required'],
+            [['email_content_id', 'lang', 'title','subject', 'text'], 'required'],
             [['email_content_id'], 'integer'],
             [['text'], 'string'],
             [['lang'], 'string', 'max' => 8],
-            [['title'], 'string', 'max' => 255],
+            [['title','subject'], 'string', 'max' => 255],
             [['email_content_id', 'lang'], 'unique', 'targetAttribute' => ['email_content_id', 'lang']],
             [['email_content_id'], 'exist', 'targetClass' => EmailContent::class, 'targetAttribute' => ['email_content_id' => 'id']],
         ];
@@ -40,6 +41,7 @@ class EmailContentMl extends ActiveRecord
             'email_content_id' => \Yii::t('app', 'Email Content'),
             'lang' => \Yii::t('app', 'Language'),
             'title' => \Yii::t('app', 'Title'),
+            'subject' => \Yii::t('app', 'subject'),
             'text' => \Yii::t('app', 'Text'),
         ];
     }

@@ -55,7 +55,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             [
                                     'class' => ActionColumn::class,
                                     'header' => \Yii::t('app', 'Actions'),
-                                    'template' => '{update} {delete}',
+                                    'template' => '{update} {delete} {media}',
                                     'contentOptions' => ['class' => 'text-nowrap'],
                                     'buttons' => [
                                             'update' => static fn($url, $model) => Html::a(\Yii::t('app', 'Edit'), ['update', 'id' => $model->id], ['class' => 'btn btn-success btn-sm mr-1']),
@@ -64,6 +64,8 @@ $this->params['breadcrumbs'][] = $this->title;
                                                     'data-method' => 'post',
                                                     'data-confirm' => \Yii::t('app', 'Are you sure you want to delete this item?'),
                                             ]),
+                                            'media' => static fn($url, $model) => Html::a('<i class="fas fa-icons"></i>&nbsp;&nbsp; ' . \Yii::t('app', 'Media'), ['media', 'newsId' => $model->id], ['class' => 'btn btn-success btn-sm mr-1']),
+
                                     ],
                             ],
                     ],

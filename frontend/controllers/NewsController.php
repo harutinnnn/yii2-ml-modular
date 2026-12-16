@@ -2,11 +2,13 @@
 
 namespace frontend\controllers;
 
+use common\components\StatusList;
 use common\helpers\I18n;
 use common\models\Announcements;
 use common\models\Menu;
 use common\models\News;
 use common\models\NewsCategories;
+use common\models\NewsMediaFiles;
 use common\models\NewsMl;
 use common\models\TranslationModel;
 use Yii;
@@ -139,6 +141,8 @@ class NewsController extends MyController
         $otherNews = News::find()->where(['<>', 'id', $newsItem->id])->limit(3)->all();
 
 
+        $newsMediaFiles = NewsMediaFiles::find()->where(['news_id' => $newsItem->id, 'status' => StatusList::STATUS_PUBLISHED])->all();
+
         return $this->render('view',
             [
                 'newsItem' => $newsItem,
@@ -146,6 +150,7 @@ class NewsController extends MyController
                 'navLangList' => $navLangList,
                 'otherNews' => $otherNews,
                 'sideMenuList' => $this->getSubMenuList(Menu::find()->where(['url' => 'news'])->one()),
+                'newsMediaFiles' => $newsMediaFiles
             ]
         );
     }

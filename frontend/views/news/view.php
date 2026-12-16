@@ -1,6 +1,7 @@
 <?php
 
 use common\components\DateHelper;
+use common\components\FileHelper;
 use common\components\I18n;
 use common\helpers\EditorJsHelper;
 use common\models\Language;
@@ -10,6 +11,11 @@ use yii\helpers\ArrayHelper;
 $this->params['hideMainHeader'] = true;
 $this->params['customHeader'] = '//partial/dynamic-header';
 $languages = ArrayHelper::map(Language::find()->all(), 'code', 'name');
+
+$this->registerCssFile('https://cdn.jsdelivr.net/npm/lightbox3@1.4.0/dist/lightbox3.min.css');
+$this->registerJsFile('https://cdn.jsdelivr.net/npm/lightbox3@1.4.0/dist/lightbox3.min.js');
+
+
 ?>
 
 <section class="inner-section">
@@ -69,6 +75,27 @@ $languages = ArrayHelper::map(Language::find()->all(), 'code', 'name');
                 </div>
             <?php endif; ?>
 
+            <?php if (isset($newsMediaFiles) && !empty($newsMediaFiles)): ?>
+                <h2><?= I18n::translate('news_media_files') ?></h2>
+                <div class="event-media-files">
+                    <?php foreach ($newsMediaFiles as $newsMediaFile): ?>
+                        <div class="event-media-file">
+                            <?php if (FileHelper::isFileTypeImg($newsMediaFile->file)): ?>
+                                <a href="<?= $newsMediaFile->file ?>"
+                                   data-lightbox="mixed">
+                                    <img src="<?= $newsMediaFile->file ?>" alt="">
+                                </a>
+                            <?php else: ?>
+                                <a href="<?= $newsMediaFile->file ?>" target="_blank">
+                                    <img src="<?= FileHelper::getFileTypeIcon(FileHelper::fileType($newsMediaFile->file), $newsMediaFile->file) ?>"
+                                         alt="">
+                                </a>
+                            <?php endif; ?>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+
 
         </aside>
     </div>
@@ -98,7 +125,7 @@ $languages = ArrayHelper::map(Language::find()->all(), 'code', 'name');
                             <p>
                                 <?= TranslationModel::getTranslation($newsItem, Yii::$app->globalData->lang, 'short') ?>
                             </p>
-                            <a href="<?= Yii::$app->globalData->lang ?>/news/<?= TranslationModel::getTranslation($newsItem, Yii::$app->globalData->lang, 'slug') ?>">
+                            <a href="/<?= Yii::$app->globalData->lang ?>/news/<?= TranslationModel::getTranslation($newsItem, Yii::$app->globalData->lang, 'slug') ?>">
                                 <?= I18n::translate('read_more') ?> →
                             </a>
                         </div>

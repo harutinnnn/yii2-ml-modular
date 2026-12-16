@@ -3,11 +3,13 @@
 namespace backend\modules\news\controllers;
 
 use backend\modules\news\models\NewsForm;
+use backend\modules\news\models\NewsMediaFilesSearch;
 use backend\modules\news\models\NewsSearch;
 use common\components\EntityTypes;
 use common\models\ActionLogs;
 use common\models\News;
 use common\models\NewsCategories;
+use common\models\NewsMediaFiles;
 use common\models\NewsTags;
 use Yii;
 use yii\helpers\ArrayHelper;
@@ -193,4 +195,118 @@ class NewsController extends Controller
 
         return $model;
     }
+
+    protected function findMediaModel(int $id): NewsMediaFiles
+    {
+        $model = NewsMediaFiles::findOne($id);
+
+        if ($model === null) {
+            throw new NotFoundHttpException('The requested News does not exist.');
+        }
+
+        return $model;
+    }
+
+    public function actionMedia($newsId): string
+    {
+
+        $news = News::findOne($newsId);
+        if (!$news) {
+            $this->redirect('/admin/news/news');
+        }
+
+        $searchModel = new NewsMediaFilesSearch();
+        $dataProvider = $searchModel->search(Yii::$app->request->queryParams, null, $newsId);
+
+        return $this->render('media', [
+            'searchModel' => $searchModel,
+            'dataProvider' => $dataProvider,
+            'newsId' => $newsId
+        ]);
+    }
+
+    public function actionCreateMedia($newsId): string|Response
+    {
+        $news = News::findOne($newsId);
+        if (!$news) {
+            $this->redirect('/admin/news/news');
+        }
+
+        $form = new NewsMediaFiles();
+        $form->news_id = $newsId;
+
+        if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                'News',
+                EntityTypes::ADMIN,
+                $form->id,
+                [],
+                $form->attributes,
+            );
+
+            Yii::$app->session->setFlash('success', 'News created.');
+
+            return $this->redirect(['media', 'newsId' => $newsId]);
+        }
+
+
+        return $this->render('create-media', [
+            'model' => $form,
+        ]);
+    }
+
+    public function actionUpdateMedia($id, $newsId): string|Response
+    {
+
+        $news = NewsMediaFiles::findOne($id);
+        if (!$news) {
+            $this->redirect('/admin/news/news');
+        }
+
+        $form = NewsMediaFiles::findOne($id);
+
+        if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            ActionLogs::log(
+                ActionLogs::ACTION_CREATE,
+                'NewsMediaFiles',
+                EntityTypes::ADMIN,
+                $form->id,
+                [],
+                $form->attributes,
+            );
+
+            Yii::$app->session->setFlash('success', 'News created.');
+
+            return $this->redirect(['media', 'newsId' => $newsId]);
+        }
+
+
+        return $this->render('update-media', [
+            'model' => $form,
+        ]);
+    }
+
+    public function actionDeleteMedia(int $id, $newsId): Response
+    {
+        $form = $this->findMediaModel($id);
+
+        ActionLogs::log(
+            ActionLogs::ACTION_DELETE,
+            'NewsMediaFiles',
+            EntityTypes::ADMIN,
+            $form->id,
+            [],
+            $form->attributes,
+        );
+
+        $form->delete();
+
+        Yii::$app->session->setFlash('success', 'News deleted.');
+
+        return $this->redirect(['media', 'newsId' => $newsIdnewsId]);
+    }
+
 }

@@ -48,7 +48,11 @@
                     <div id="user-messages" class="user-messages">
                         <?php if (!empty($messages)): ?>
                             <?php foreach ($messages as $message): ?>
-                                <div class="user-message-item <?= $message->sender_id == Yii::$app->getUser()->getId() ? 'current-user' : '' ?>">
+                                <?php
+                                $currentUser = $message->sender_id == Yii::$app->getUser()->getId();
+                                ?>
+                                <div class="user-message-item <?= $currentUser ? 'current-user' : '' ?>">
+
                                     <div class="user-message-item-header">
                                         <strong class="user-message-item-name">
                                             <?= $message->user->additional->first_name . ' ' . $message->user->additional->last_name ?>
@@ -56,6 +60,9 @@
                                         <div class="user-message-date">
                                             <?= $message->created_at ?>
                                         </div>
+                                        <?php if ($currentUser): ?>
+                                            <i class="fas fa-times-circle remove-conversation-message" onclick="removeMessage(this,<?= $message->id ?>)"></i>
+                                        <?php endif; ?>
                                     </div>
 
                                     <div>
@@ -95,7 +102,8 @@
                         Կցել ֆայլ
                         <input type="file" id="message-attachments" multiple>
                     </label>
-                    <button id="send-message-btn" class="btn" type="button" onclick="sendMessage(this,<?= $currentConversation->id ?? 0 ?>)">
+                    <button id="send-message-btn" class="btn" type="button"
+                            onclick="sendMessage(this,<?= $currentConversation->id ?? 0 ?>)">
                         Ուղարկել
                     </button>
 

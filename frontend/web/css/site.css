@@ -68,6 +68,7 @@
     background-color: #fbfbfb;
     font-size: 14px;
     color: #676767;
+    position: relative;
 }
 
 .user-message-item.current-user {
@@ -346,13 +347,29 @@ ul.pagination li.next {
     color: #337ab7
 }
 
-.flex{
-    display:flex;
+.flex {
+    display: flex;
 }
-.artivle-view img{
-    max-width:100%
+
+.artivle-view img {
+    max-width: 100%
 }
 
 .submenu-col a.active {
     color: #e6b8bd;
+}
+
+.remove-conversation-message {
+    font-size: 18px;
+    cursor: pointer;
+    display: inline-flex;
+    margin-left: 5px;
+
+    &:hover {
+        color: var(--asue-red);
+    }
+
+    /*position: absolute;*/
+    /*right: -5px;*/
+    /*top: -5px;*/
 }

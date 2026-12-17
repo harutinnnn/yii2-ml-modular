@@ -4,6 +4,7 @@ namespace frontend\controllers;
 
 use common\components\I18n;
 use common\models\Conversations;
+use common\models\Messages;
 use frontend\models\ConversationForm;
 use frontend\models\StudentLoginForm;
 use stdClass;
@@ -87,7 +88,7 @@ class ConversationController extends MyController
                     $obj->errors = $conversationForm->errors;
                     $obj->success = false;
                 }
-            }else{
+            } else {
                 $obj->success = false;
                 $obj->message = I18n::translate('conversation_permission_denied');
             }
@@ -96,6 +97,53 @@ class ConversationController extends MyController
 
             $obj->errors = $conversationForm->errors;
             $obj->success = false;
+        }
+
+
+        return $obj;
+
+    }
+
+
+    public function actionRemoveMessage()
+    {
+
+        Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+
+        $obj = new stdClass();
+        $obj->success = true;
+        $obj->message = "";
+
+
+        if (Yii::$app->request->isAjax && Yii::$app->request->post('messageId')) {
+
+            $message = Messages::find()->where(
+                [
+                    'id' => Yii::$app->request->post('messageId'),
+                    'sender_id' => Yii::$app->user->id
+                ]
+            )->one();
+
+
+            if ($message) {
+
+                if ($message->files) {
+                    foreach ($message->files as $file) {
+                        if (is_file(Yii::getAlias('@frontend/web' . $file->file))) {
+                            unlink(Yii::getAlias('@frontend/web' . $file->file));
+                        }
+                    }
+                }
+
+                $message->delete();
+            } else {
+                $obj->success = false;
+                $obj->message = I18n::translate('some_thing_get_wrong');
+            }
+
+        } else {
+            $obj->success = false;
+            $obj->message = I18n::translate('some_thing_get_wrong');
         }
 
 

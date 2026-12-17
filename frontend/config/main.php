@@ -78,6 +78,7 @@ return [
 //                '<language:(en|ru|am)>/student/notifications' => 'student/notifications',
 
                 '<language:(en|ru|am)>/send-message' => 'conversation/send-message',
+                '<language:(en|ru|am)>/remove-message' => 'conversation/remove-message',
 
                 '<language:(en|ru|am)>/digital-library/<moduleSlug>' => 'library/module',
                 '<language:(en|ru|am)>/digital-library' => 'library/index',

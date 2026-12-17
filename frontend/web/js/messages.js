@@ -129,16 +129,22 @@ function addMessage(data) {
         files += '</div>';
     }
 
+    const currentUser = data.messageObj.user.id === userId;
     $('#user-messages').append(
-        `<div class="user-message-item ${data.messageObj.user.id === userId ? 'current-user' : ''}">
+        `<div class="user-message-item ${currentUser ? 'current-user' : ''}">
             <div class="user-message-item-header">
                 <strong class="user-message-item-name">
                     ${data.messageObj.user.full_name}
                 </strong>
-            <div class="user-message-date">
-                ${data.messageObj.message.created_at}
+                <div class="user-message-date">
+                    ${data.messageObj.message.created_at}
+                </div>
+                ${currentUser ? `
+                    <i class="fas fa-times-circle remove-conversation-message"
+                       onclick="removeMessage(this, ${data.messageObj.message.id})">
+                    </i>
+                ` : ''}
             </div>
-        </div>
         <div>
             ${data.messageObj.message.message}
         </div>
@@ -162,6 +168,40 @@ function showMessageAlert(message) {
     // setTimeout(function () {
     //     $(coversationMessages).addClass('hidden');
     // }, 5000);
+}
+
+function removeMessage(e, messageId) {
+    if (confirm('Are you sure?')) {
+
+        $.ajax({
+            type: 'POST',
+            url: '/' + lang + '/remove-message',
+            data: {
+                messageId: messageId
+            },
+            dataType: 'json',
+            beforeSend: function () {
+                $(e).prop('disabled', true);
+            },
+
+            success: function (data) {
+
+                if (data.success) {
+                    $(e).closest('.user-message-item').remove();
+                }
+            },
+
+            error: function (xhr) {
+                console.error('Upload error:', xhr.responseText);
+                $(e).prop('disabled', false);
+            },
+
+            complete: function () {
+                $(e).prop('disabled', false);
+            }
+        });
+
+    }
 }
 
 $(document).ready(function () {

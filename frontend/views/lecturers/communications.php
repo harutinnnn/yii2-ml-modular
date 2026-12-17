@@ -67,6 +67,9 @@
                                 $currentUser = $message->sender_id == Yii::$app->getUser()->getId();
                                 ?>
                                 <div class="user-message-item <?= $currentUser ? 'current-user' : '' ?>">
+                                    <?php if ($currentUser): ?>
+                                        <i class="fas fa-times-circle remove-conversation-message" onclick="removeMessage(this,<?= $message->id ?>)"></i>
+                                    <?php endif; ?>
                                     <div class="user-message-item-header">
                                         <strong class="user-message-item-name">
                                             <?= $message->user->additional->first_name . ' ' . $message->user->additional->last_name ?>
@@ -74,9 +77,7 @@
                                         <div class="user-message-date">
                                             <?= $message->created_at ?>
                                         </div>
-                                        <?php if ($currentUser): ?>
-                                            <i class="fas fa-times-circle remove-conversation-message" onclick="removeMessage(this,<?= $message->id ?>)"></i>
-                                        <?php endif; ?>
+
                                     </div>
 
                                     <div>

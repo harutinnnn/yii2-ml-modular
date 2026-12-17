@@ -112,7 +112,6 @@ class LecturersController extends MyController
         }
 
 
-
         $articlesAndBooksRequests = new ArticlesAndBooksRequests();
         $articlesAndBooksRequests->publication_year = date('Y');
         $articlesAndBooksRequests->user_id = $userId;
@@ -205,7 +204,8 @@ class LecturersController extends MyController
             ->all();
 
 
-        return $this->render('communications',
+//        return $this->render('communications',
+        return $this->render('//conversation/communications',
             [
                 'conversations' => $conversations,
                 'conversationId' => $conversationId,

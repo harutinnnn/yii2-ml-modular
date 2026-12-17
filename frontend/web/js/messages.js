@@ -3,6 +3,8 @@
 
 const $el = $('#user-messages');
 
+const messageLength = 255;
+
 const coversationMessages = $('#conversation-messages');
 
 function sendMessage(e, id) {
@@ -20,7 +22,6 @@ function sendMessage(e, id) {
     for (let i = 0; i < files.length; i++) {
         formData.append('ConversationForm[files][]', files[i]);
     }
-
 
     formData.append(
         yii.getCsrfParam(),
@@ -49,6 +50,7 @@ function sendMessage(e, id) {
 
                     if (data.success) {
                         message.val('');
+                        $('.message-text-length span').html(0)
                         $('#message-attachments').val('');
                         $('#attachments').val('');
 
@@ -59,17 +61,19 @@ function sendMessage(e, id) {
 
                         addMessage(data);
                         $(e).prop('disabled', false);
+
                     } else {
 
                         if (Object.keys(data.errors).length) {
                             let message = '';
+
                             $.each(data.errors, function (key, value) {
                                 if (key == 'files') {
                                     $.each(value, function (key1, val1) {
-                                        message += `<div class="error-msg message">${val1}</div>`;
+                                        message += `${val1}`;
                                     });
                                 } else {
-                                    message += `<div class="error-msg message">${value.join(', ')}</div>`;
+                                    message += `${value.join(', ')}`;
                                 }
 
                             });
@@ -77,7 +81,7 @@ function sendMessage(e, id) {
                         }
 
                         if (data.message.length) {
-                            showMessageAlert(`<div class="error-msg message">${data.message}</div>`)
+                            showMessageAlert(`${data.message}`)
                         }
                     }
                 },
@@ -119,6 +123,7 @@ function addMessage(data) {
     let files = "";
 
     if (data.messageObj.uploadedFiles) {
+
         files += '<div class="message-files">';
         data.messageObj.uploadedFiles.forEach(file => {
             files += '<div class="message-file-item">';
@@ -129,27 +134,44 @@ function addMessage(data) {
         files += '</div>';
     }
 
+
     const currentUser = data.messageObj.user.id === userId;
-    $('#user-messages').append(
-        `<div class="user-message-item ${currentUser ? 'current-user' : ''}">
-            <div class="user-message-item-header">
-                <strong class="user-message-item-name">
-                    ${data.messageObj.user.full_name}
-                </strong>
-                <div class="user-message-date">
-                    ${data.messageObj.message.created_at}
-                </div>
-                ${currentUser ? `
-                    <i class="fas fa-times-circle remove-conversation-message"
-                       onclick="removeMessage(this, ${data.messageObj.message.id})">
-                    </i>
-                ` : ''}
-            </div>
-        <div>
-            ${data.messageObj.message.message}
+
+    const avatarImg =  `
+        <div class="message-user-img">
+            <img src="/images/icons/user-avatar.png" alt="">
         </div>
-        ${files}
-    </div>`
+    `;
+    let deleteIcon = '';
+    if(currentUser){
+        deleteIcon = `<i class="fas fa-times-circle remove-conversation-message" onclick="removeMessage(this,${data.messageObj.message.id})"></i>`
+    }
+
+    $('#user-messages').append(
+
+        `
+        <div class="user-message-item ${currentUser ? 'current-user' : ''}">
+            ${avatarImg}
+            ${deleteIcon}
+             <div class="message-info flex flex-column">
+                <div class="user-message-item-header">
+                    <strong class="user-message-item-name">
+                         ${data.messageObj.user.full_name}
+                    </strong>
+                    <div class="user-message-date">
+                        ${data.messageObj.message.created_at}
+                    </div>
+                </div>
+                <div>
+                    <div>
+                        ${data.messageObj.message.message}
+                    </div>
+                        ${files}
+                </div>
+             </div>
+        </div>
+        `
+
     );
 
     $el.animate({
@@ -165,9 +187,6 @@ $el.animate({
 function showMessageAlert(message) {
     $(coversationMessages).html(message);
     $(coversationMessages).removeClass('hidden');
-    // setTimeout(function () {
-    //     $(coversationMessages).addClass('hidden');
-    // }, 5000);
 }
 
 function removeMessage(e, messageId) {
@@ -205,6 +224,17 @@ function removeMessage(e, messageId) {
 }
 
 $(document).ready(function () {
+
+    $('#chat-message').on('input', function () {
+        const messageLengthCurrent = $(this).val().length
+        if (messageLengthCurrent <= messageLength) {
+
+            $('.message-text-length span').html(messageLengthCurrent)
+        }else{
+            $(this).val($(this).val().substr(0,messageLength))
+            $('.message-text-length span').html(messageLength)
+        }
+    })
 
     $("#chat-message").on("keydown", function (e) {
 

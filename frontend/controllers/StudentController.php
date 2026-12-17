@@ -185,7 +185,7 @@ class StudentController extends MyController
             ->all();
 
 
-        return $this->render('communications',
+        return $this->render('//conversation/communications',
             [
                 'conversations' => $conversations,
                 'conversationId' => $conversationId,

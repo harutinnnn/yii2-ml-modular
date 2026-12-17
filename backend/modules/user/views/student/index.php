@@ -59,7 +59,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                 ],
                                 [
                                         'attribute' => 'chair',
-                                        'value' => static fn($model) => $chairs[$model->additional->chair],
+                                        'value' => static fn($model) => $chairs[$model->additional->chair] ?? '-',
                                         'filter' => $chairs,
                                 ],
 //                            [

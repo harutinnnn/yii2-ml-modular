@@ -19,9 +19,8 @@ use yii\widgets\ActiveForm;
                 <?= $form->errorSummary($model) ?>
             </div>
 
+
             <div class="row">
-
-
                 <div class="col-md-6">
                     <?= $form->field($model, "course")
                             ->textInput([
@@ -29,7 +28,9 @@ use yii\widgets\ActiveForm;
                                     'type' => 'number',
                             ]) ?>
                 </div>
+            </div>
 
+            <div class="row">
                 <div class="col-md-6">
                     <?= $form->field($model, "dob")
                             ->textInput([

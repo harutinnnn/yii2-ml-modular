@@ -3,6 +3,7 @@
 namespace frontend\controllers;
 
 use common\components\EmailHelper;
+use common\components\PasswordHelper;
 use common\components\StatusList;
 use common\components\UserRoles;
 use common\helpers\I18n;
@@ -14,6 +15,7 @@ use common\models\User;
 use common\models\UserAdditionalData;
 use common\models\UserAdmissionData;
 use frontend\models\AdmissionForm;
+use frontend\models\StudentRegistrationForm;
 use Yii;
 use yii\db\Exception;
 use yii\helpers\ArrayHelper;
@@ -154,7 +156,6 @@ class AdmissionController extends MyController
             ]);
     }
 
-
     public function actionEducationPrograms()
     {
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
@@ -187,4 +188,106 @@ class AdmissionController extends MyController
             ]
         );
     }
+
+    public function actionStudentRegistration()
+    {
+
+        $studentRegistrationForm = new StudentRegistrationForm();
+
+        if ($studentRegistrationForm->load(Yii::$app->request->post()) && $studentRegistrationForm->validate()) {
+
+            $transaction = Yii::$app->db->beginTransaction();
+
+            try {
+
+
+                $uniqueEmail = EmailHelper::generateUniqueEmail($studentRegistrationForm->surname, $studentRegistrationForm->name);
+
+                $pass = PasswordHelper::generate(8, 3);
+                $passHash = Yii::$app->security->generatePasswordHash($pass);
+
+                $user = new User();
+                $user->status = User::STATUS_PENDING;
+                $user->email = $uniqueEmail;
+                $user->contact_email = $studentRegistrationForm->contact_email;
+                $user->generateAuthKey();
+
+                $user->password_hash = $passHash;
+                $user->password = $passHash;
+
+                $password = Yii::$app->security->generateRandomString(12);
+
+                $user->setPassword($password);
+
+                if ($user->save()) {
+
+
+                    $auth = Yii::$app->authManager;
+
+                    $role = $auth->getRole(UserRoles::STUDENT);
+                    $auth->assign($role, $user->id);
+
+                    $additional = new UserAdditionalData();
+                    $additional->first_name = $studentRegistrationForm->name;
+                    $additional->course = 1;
+                    $additional->dob = $studentRegistrationForm->dob;
+                    $additional->last_name = $studentRegistrationForm->surname;
+                    $additional->phone = $studentRegistrationForm->phone;
+                    $additional->user_id = $user->id;
+                    $additional->faculty = '0';
+                    $additional->chair = '0';
+
+                    if (!$additional->save()) {
+                        $transaction->rollBack();
+                        throw new Exception("Some thing get wrong [UserAdditionalData]");
+                    } else {
+                        $userAdmissionData = new UserAdmissionData();
+                        $userAdmissionData->user_id = $user->id;
+                        $userAdmissionData->education_level = $studentRegistrationForm->education_level;
+                        $userAdmissionData->educational_programs = $studentRegistrationForm->educational_programs;
+                        $userAdmissionData->created_at = time();
+                        $userAdmissionData->updated_at = time();
+
+                        if (!$userAdmissionData->save()) {
+                            $transaction->rollBack();
+                            throw new Exception("Some thong get wrong [UserAdmissionData]");
+                        }
+
+                        $transaction->commit();
+
+                        $userAdmissionData->sendAdminForRegisterStudent($user, $additional, $pass);
+
+                        //TODO send emai to admin?
+
+                        Yii::$app->session->setFlash('registration_successfully_sent', 'Yor admission successfully sent!');
+
+                        return $this->refresh();
+                    }
+
+                } else {
+                    $transaction->rollBack();
+                    throw new Exception("Some thong get wrong [User]");
+                }
+
+            } catch (\Throwable $e) {
+
+                $transaction->rollBack();
+                throw $e; // or handle the error appropriately
+            }
+
+
+        }
+
+
+        return $this->render('student-registration',
+            [
+                'model' => $studentRegistrationForm,
+                'education_levels' => ArrayHelper::map(EducationLevels::find()->all(),
+                    'id',
+                    function ($educationLevel) {
+                        return $educationLevel->getTranslation(Yii::$app->globalData->lang)->title;
+                    }),
+            ]);
+    }
+
 }

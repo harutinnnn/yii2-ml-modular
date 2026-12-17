@@ -126,6 +126,7 @@ return [
 
                 '<language:(en|ru|am)>/search' => 'search',
 
+                '<language:(en|ru|am)>/student-registration' => 'admission/student-registration',
                 '<language:(en|ru|am)>/online-application' => 'admission/online-application',
                 '<language:(en|ru|am)>/admission/online-application' => 'admission/online-application',
                 '<language:(en|ru|am)>/admissions' => 'admission/index',

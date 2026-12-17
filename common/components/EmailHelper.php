@@ -9,8 +9,13 @@ class EmailHelper
 {
     const EMAIL_SUFFIX = '@asue.am';
 
-    public static function getUniqueEmail(): string
+    public static function getUniqueEmail($name = null): string
     {
+
+        if (strlen(trim($name)) > 0) {
+            $name = trim($name);
+        }
+
         return bin2hex(random_bytes(4)) . self::EMAIL_SUFFIX;
     }
 

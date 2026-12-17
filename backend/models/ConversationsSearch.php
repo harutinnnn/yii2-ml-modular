@@ -44,6 +44,7 @@ class ConversationsSearch extends Conversations
     public function search($params, $formName = null)
     {
         $query = Conversations::find();
+        $query->where(['type' => Conversations::TYPE_GROUP]);
 
         // add conditions that should always apply here
         $auth = Yii::$app->authManager;

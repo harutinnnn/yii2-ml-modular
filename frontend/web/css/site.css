@@ -24,8 +24,9 @@
 .success-message {
     color: #19aa19;
 }
-.message-info{
-    flex:1
+
+.message-info {
+    flex: 1
 }
 
 .o1-hero {
@@ -53,6 +54,7 @@
 }
 
 .user-messages {
+    padding-top:10px;
     margin: 15px 0;
     display: flex;
     flex-direction: column;
@@ -98,9 +100,10 @@
 .user-message-item .user-message-item-header {
     display: flex;
     flex-direction: row;
-    width:100%
+    width: 100%
 }
-.user-message-item .user-message-item-header .message-info{
+
+.user-message-item .user-message-item-header .message-info {
 
 }
 
@@ -114,7 +117,7 @@
     flex: 0 0 50px;
 }
 
-.user-message-item  .message-user-img img {
+.user-message-item .message-user-img img {
     width: 100%;
     object-fit: cover;
 }
@@ -389,6 +392,7 @@ ul.pagination li.next {
 .flex {
     display: flex;
 }
+
 .flex.flex-column {
     flex-direction: column;
 }
@@ -399,4 +403,49 @@ ul.pagination li.next {
 
 .submenu-col a.active {
     color: #e6b8bd;
+}
+
+.users-suggest-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 250px;
+    overflow-y: auto;
+    position: absolute;
+    top: 60px;
+    z-index: 999;
+    background-color: #fff;
+}
+
+.find-users-for-chat {
+    margin-bottom: 10px;
+}
+
+.users-suggest-list .find-user-item {
+    background-color: #fff;
+    border: solid 1px var(--asue-soft);
+    border-radius: 10px;
+    padding: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all .3s;
+
+    &:hover {
+        background-color: #f8f8f8;
+    }
+}
+
+.chat-user-search-container {
+    display: block;
+}
+
+.chat-user-search-container i.clear-user-search {
+    position: absolute;
+    font-size: 22px;
+    right: 10px;
+    top: 15px;
+}
+
+.relative {
+    position: relative;
 }

@@ -57,7 +57,7 @@ class ConversationsController extends Controller
         $searchModel = new ConversationsSearch();
         $dataProvider = $searchModel->search($this->request->queryParams);
 
-        $moderators = UserHelper::getUsersByRoles([UserRoles::ADMIN, UserRoles::TEACHER]);
+        $moderators = UserHelper::getUsersByRoles([UserRoles::ADMIN, UserRoles::TEACHER,UserRoles::ADMINISTRATIVE_STAFF]);
 
 
         return $this->render('index', [
@@ -115,7 +115,7 @@ class ConversationsController extends Controller
             $model->loadDefaultValues();
         }
 
-        $moderators = UserHelper::getUsersByRoles([UserRoles::ADMIN, UserRoles::TEACHER]);
+        $moderators = UserHelper::getUsersByRoles([UserRoles::ADMIN, UserRoles::TEACHER,UserRoles::ADMINISTRATIVE_STAFF]);
 
         return $this->render('create', [
             'model' => $model,
@@ -156,7 +156,7 @@ class ConversationsController extends Controller
             return $this->redirect(['index']);
         }
 
-        $moderators = UserHelper::getUsersByRoles([UserRoles::ADMIN, UserRoles::TEACHER]);
+        $moderators = UserHelper::getUsersByRoles([UserRoles::ADMIN, UserRoles::TEACHER,UserRoles::ADMINISTRATIVE_STAFF]);
 
         return $this->render('update', [
             'model' => $model,

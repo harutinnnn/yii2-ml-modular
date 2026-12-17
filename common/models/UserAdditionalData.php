@@ -121,4 +121,16 @@ class UserAdditionalData extends \yii\db\ActiveRecord
         return $this->hasOne(User::class, ['id' => 'user_id']);
     }
 
+    public function getFacultyData()
+    {
+        return $this->hasOne(Faculties::class, ['id' => 'faculty']);
+    }
+
+    public function getChairData()
+    {
+        return $this->hasOne(Chairs::class, ['id' => 'chair']);
+    }
+
+
+
 }

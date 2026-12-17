@@ -137,18 +137,17 @@ function addMessage(data) {
 
     const currentUser = data.messageObj.user.id === userId;
 
-    const avatarImg =  `
+    const avatarImg = `
         <div class="message-user-img">
             <img src="/images/icons/user-avatar.png" alt="">
         </div>
     `;
     let deleteIcon = '';
-    if(currentUser){
+    if (currentUser) {
         deleteIcon = `<i class="fas fa-times-circle remove-conversation-message" onclick="removeMessage(this,${data.messageObj.message.id})"></i>`
     }
 
     $('#user-messages').append(
-
         `
         <div class="user-message-item ${currentUser ? 'current-user' : ''}">
             ${avatarImg}
@@ -171,7 +170,6 @@ function addMessage(data) {
              </div>
         </div>
         `
-
     );
 
     $el.animate({
@@ -223,18 +221,119 @@ function removeMessage(e, messageId) {
     }
 }
 
+
+function openPrivateChat(e, userId) {
+
+    if (confirm('Are you sure?')) {
+
+
+        $.ajax({
+            type: 'post',
+            url: '/' + lang + '/find-and-create-private-chat',
+            data: {
+                userId: userId
+            },
+            dataType: 'json',
+            beforeSend: function (data) {
+
+            },
+            success: function (data) {
+
+            },
+            error: function (error) {
+
+            }
+        })
+        
+        clearSearhField($('.clear-user-search'))
+    }
+}
+
+
+function diplayFindedUsers(usersList) {
+    $('.users-suggest-list').html('')
+    $.each(usersList, function (i, user) {
+
+        $('.users-suggest-list').append(
+            `
+            <div class="find-user-item" onclick="openPrivateChat(this,${user.id})">
+                <div>
+                    ${user.name} 
+                </div>
+                <div>
+                    ${user.faculty || ''} - ${user.chair || ''}
+                </div>
+                
+            </div> 
+            `
+        )
+    })
+}
+
+
+function clearSearhField(e) {
+    $('.clear-user-search').addClass('d-none')
+    $('.users-suggest-list').html('')
+    $('#user-search-field').val('')
+}
+
+let searchTimeout = null;
 $(document).ready(function () {
+
+
+    $('#user-search-field').on('input', function () {
+
+        if (searchTimeout) {
+            clearTimeout(searchTimeout)
+        }
+
+        const searchKey = $(this).val()
+        if (searchKey.length > 0) {
+
+            $('.clear-user-search').removeClass('d-none')
+
+            searchTimeout = setTimeout(function () {
+
+                $.ajax({
+                    type: 'post',
+                    url: '/' + lang + '/find-user',
+                    data: {
+                        key: searchKey
+                    },
+                    dataType: 'json',
+                    beforeSend: function (data) {
+
+                    },
+                    success: function (data) {
+
+                        if (data.success) {
+                            diplayFindedUsers(data.users)
+                        }
+
+
+                    },
+                    error: function (error) {
+
+                    }
+                })
+
+
+            }, 1000)
+        }
+    });
+
 
     $('#chat-message').on('input', function () {
         const messageLengthCurrent = $(this).val().length
         if (messageLengthCurrent <= messageLength) {
 
             $('.message-text-length span').html(messageLengthCurrent)
-        }else{
-            $(this).val($(this).val().substr(0,messageLength))
+        } else {
+            $(this).val($(this).val().substr(0, messageLength))
             $('.message-text-length span').html(messageLength)
         }
     })
+
 
     $("#chat-message").on("keydown", function (e) {
 
@@ -244,6 +343,8 @@ $(document).ready(function () {
             sendMessage($('#send-message-btn'), conversationId);
         }
     });
+
+
 })
 
 

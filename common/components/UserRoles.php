@@ -2,6 +2,8 @@
 
 namespace common\components;
 
+use Yii;
+
 class UserRoles
 {
     const SUPER_ADMIN = 'super_admin';
@@ -21,6 +23,24 @@ class UserRoles
             self::ADMINISTRATIVE_STAFF => I18n::translate(self::ADMINISTRATIVE_STAFF),
         ];
 
+    }
+
+    public static function getRoleTitle($userId): string
+    {
+        $roleName = '';
+
+        $roles = array_keys(Yii::$app->authManager->getRolesByUser($userId));
+
+        if (in_array(UserRoles::STUDENT, $roles)) {
+            $roleName = I18n::translate(UserRoles::STUDENT);
+        } else if (in_array(UserRoles::TEACHER, $roles)) {
+            $roleName = I18n::translate(UserRoles::TEACHER);
+        } else if (in_array(UserRoles::ADMINISTRATIVE_STAFF, $roles)) {
+            $roleName = I18n::translate(UserRoles::ADMINISTRATIVE_STAFF);
+        }
+
+
+        return $roleName;
     }
 
 }

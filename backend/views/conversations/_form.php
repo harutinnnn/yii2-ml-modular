@@ -17,7 +17,8 @@ use yii\widgets\ActiveForm;
         <?php if ($model->id): ?>
             <div class="card-comments p-2">
                 <a href="/admin/conversations/members?conversation_id=<?= $model->id ?>">
-                    <button type="submit" class="btn btn-success"><?= \Yii::t('app', 'Members') ?> <i class="fas fa-users"></i></button>
+                    <button type="submit" class="btn btn-success"><?= \Yii::t('app', 'Members') ?> <i
+                                class="fas fa-users"></i></button>
                 </a>
             </div>
         <?php endif; ?>
@@ -36,7 +37,9 @@ use yii\widgets\ActiveForm;
             <div class="row">
                 <div class="col-md-6">
                     <?= $form->field($model, 'type')->dropDownList(
-                            Conversations::optsType()
+                            [
+                                    Conversations::TYPE_GROUP => Yii::t('app', 'Group')
+                            ]
                     ) ?>
                 </div>
                 <div class="col-md-6">

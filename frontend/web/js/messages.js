@@ -398,6 +398,7 @@ $(document).ready(function () {
     $(document).on('click', '.converation-item', function (e) {
         e.preventDefault();
         e.stopPropagation();
+        $(this).removeClass('new-message')
 
         getConversationMessages($(this).attr('data-id'), this)
 
@@ -473,7 +474,7 @@ $(document).ready(function () {
 
 
 const notificationSound = new Audio('/sounds/notification-sound.mp3');
-notificationSound.volume = 0.5;
+notificationSound.volume = 1;
 
 function playNotificationSound() {
     notificationSound.currentTime = 0;

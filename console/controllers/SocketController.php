@@ -23,7 +23,7 @@ class SocketController extends Controller
 
             // Join user-specific room
             $socket->on('join', function ($userId) use ($socket) {
-                print_r('join:' . $userId);
+//                print_r('join:' . $userId);
 
                 $socket->join("user:$userId");
             });
@@ -49,13 +49,19 @@ class SocketController extends Controller
             // Broadcast
             $socket->on('broadcast', function ($message) use ($io) {
                 $io->emit('notification', $message);
-                print_r($message);
+//                print_r($message);
             });
 
             // Global message
             $socket->on('global-message', function ($message) use ($io) {
                 $io->emit('global-message', $message);
-                print_r($message);
+//                print_r($message);
+            });
+
+            // Global message
+            $socket->on('remove-message', function ($message) use ($io) {
+                $io->emit('remove-message', $message);
+//                print_r($message);
             });
         });
 

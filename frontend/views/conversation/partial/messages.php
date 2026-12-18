@@ -23,7 +23,7 @@ use common\components\FileHelper;
                 <?php
                 $currentUser = $message->sender_id == Yii::$app->getUser()->getId();
                 ?>
-                <div class="user-message-item <?= $currentUser ? 'current-user' : '' ?>">
+                <div class="user-message-item <?= $currentUser ? 'current-user' : '' ?>" data-message-id="<?= $message->id ?>">
                     <?php if ($currentUser): ?>
                         <i class="fas fa-times-circle remove-conversation-message"
                            onclick="removeMessage(this,<?= $message->id ?>)"></i>

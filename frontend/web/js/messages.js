@@ -115,6 +115,15 @@ socket.on('message', function (data) {
 });
 
 
+socket.on('remove-message', function (data) {
+    $('[data-message-id=' + data.messageId + ']').slideUp(300)
+    setTimeout(function (){
+        $('[data-message-id=' + data.messageId + ']').remove()
+    },310)
+    console.log('remove-message', data)
+});
+
+
 function showMessageNotification(data) {
     let convId = data.messageObj.message.conversation_id;
     $(".converation-item[data-id=" + convId + "]").addClass('new-message')
@@ -207,6 +216,10 @@ function removeMessage(e, messageId) {
                 if (data.success) {
                     $(e).closest('.user-message-item').remove();
                 }
+
+                socket.emit('remove-message', {
+                    messageId: messageId,
+                });
             },
 
             error: function (xhr) {
@@ -470,7 +483,6 @@ $(document).ready(function () {
 
 
 })
-
 
 
 const notificationSound = new Audio('/sounds/notification-sound.mp3');

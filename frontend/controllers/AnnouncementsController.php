@@ -15,8 +15,6 @@ use yii\data\ActiveDataProvider;
  */
 class AnnouncementsController extends MyController
 {
-
-
     /**
      * Displays homepage.
      *
@@ -28,7 +26,7 @@ class AnnouncementsController extends MyController
 
         $query = Announcements::find()
             ->innerJoin(AnnouncementsMl::tableName(), AnnouncementsMl::tableName() . '.announcements_id = ' . Announcements::tableName() . '.id AND ' . AnnouncementsMl::tableName() . '.lang = "' . \Yii::$app->globalData->lang . '"')
-            ->where(['status' => 1])
+            ->where(['status' => Announcements::STATUS_PUBLISHED])
             ->orderBy(['id' => SORT_DESC]);
 
         $dataProvider = new ActiveDataProvider([
@@ -42,7 +40,7 @@ class AnnouncementsController extends MyController
         ]);
 
 
-        $latestNews = News::find()->limit(3)->orderBy(['date' => SORT_DESC])->all();
+        $latestNews = News::find()->where(['status' => News::STATUS_PUBLISHED])->limit(3)->orderBy(['date' => SORT_DESC])->all();
 
         return $this->render('index',
             [
@@ -60,7 +58,10 @@ class AnnouncementsController extends MyController
             ->innerJoin(
                 AnnouncementsMl::tableName() . ' anMl', 'anMl.announcements_id = ' . Announcements::tableName() . '.id AND lang = "' . \Yii::$app->globalData->lang . '"'
             )
-            ->where(['slug' => $slug])
+            ->where([
+                'slug' => $slug,
+                'status' => Announcements::STATUS_PUBLISHED
+            ])
             ->one();
 
 
@@ -69,7 +70,10 @@ class AnnouncementsController extends MyController
                 AnnouncementsMl::tableName(),
                 AnnouncementsMl::tableName() . '.announcements_id = ' . Announcements::tableName() . '.id'
             )
-            ->where([AnnouncementsMl::tableName() . '.slug' => $slug])
+            ->where([
+                AnnouncementsMl::tableName() . '.slug' => $slug,
+                'status' => Announcements::STATUS_PUBLISHED
+            ])
             ->one();
 
         if (!$announcementsItemCheckOtherLang) {
@@ -82,7 +86,10 @@ class AnnouncementsController extends MyController
                 AnnouncementsMl::tableName(),
                 AnnouncementsMl::tableName() . '.announcements_id = ' . Announcements::tableName() . '.id'
             )
-            ->where([Announcements::tableName() . '.id' => $announcementsItemCheckOtherLang->id])
+            ->where([
+                Announcements::tableName() . '.id' => $announcementsItemCheckOtherLang->id,
+                'status' => Announcements::STATUS_PUBLISHED
+            ])
             ->createCommand()
             ->queryAll();
 

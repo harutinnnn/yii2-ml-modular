@@ -25,8 +25,7 @@ class JournalsController extends MyController
     public function actionIndex()
     {
 
-        $journals = Journal::find()->all();
-
+        $journals = Journal::find()->where(['status' => Journal::STATUS_ACTIVE])->all();
 
         return $this->render('index',
             [
@@ -42,7 +41,7 @@ class JournalsController extends MyController
         $journalId = explode('-', $slug);
         $journalId = end($journalId);
 
-        $journal = Journal::find()->where(['id' => intval($journalId)])->one();
+        $journal = Journal::find()->where(['id' => intval($journalId),'status' => Journal::STATUS_ACTIVE])->one();
 
         if (empty($journal)) {
             return $this->redirect('/' . Yii::$app->globalData->lang . '/journals');
@@ -86,10 +85,12 @@ class JournalsController extends MyController
         $journalId = explode('-', $slug);
         $journalId = end($journalId);
 
-        $journal = Journal::find()->where(['id' => intval($journalId)])->one();
+        $journal = Journal::find()->where(['id' => intval($journalId),'status' => Journal::STATUS_ACTIVE])->one();
+
         if (empty($journal)) {
             return $this->redirect('/' . Yii::$app->globalData->lang . '/journals');
         }
+
         $number = JournalNumbers::find()->where(['number' => $number, 'journal_id' => $journal])->one();
         if (empty($number)) {
             return $this->redirect('/' . Yii::$app->globalData->lang . '/journals');
@@ -120,7 +121,7 @@ class JournalsController extends MyController
         $journalId = explode('-', $slug);
         $journalId = end($journalId);
 
-        $journal = Journal::find()->where(['id' => intval($journalId)])->one();
+        $journal = Journal::find()->where(['id' => intval($journalId),'status' => Journal::STATUS_ACTIVE])->one();
         if (empty($journal)) {
             return $this->redirect('/' . Yii::$app->globalData->lang . '/journals');
         }
@@ -154,7 +155,7 @@ class JournalsController extends MyController
         $journalId = explode('-', $slug);
         $journalId = end($journalId);
 
-        $journal = Journal::find()->where(['id' => intval($journalId)])->one();
+        $journal = Journal::find()->where(['id' => intval($journalId),'status' => Journal::STATUS_ACTIVE])->one();
         if (empty($journal)) {
             return $this->redirect('/' . Yii::$app->globalData->lang . '/journals');
         }
@@ -193,7 +194,7 @@ class JournalsController extends MyController
         $journalId = explode('-', $slug);
         $journalId = end($journalId);
 
-        $journal = Journal::find()->where(['id' => intval($journalId)])->one();
+        $journal = Journal::find()->where(['id' => intval($journalId),'status' => Journal::STATUS_ACTIVE])->one();
         if (empty($journal)) {
             return $this->redirect('/' . Yii::$app->globalData->lang . '/journals');
         }
@@ -231,7 +232,7 @@ class JournalsController extends MyController
         $journalId = explode('-', $slug);
         $journalId = end($journalId);
 
-        $journal = Journal::find()->where(['id' => intval($journalId)])->one();
+        $journal = Journal::find()->where(['id' => intval($journalId),'status' => Journal::STATUS_ACTIVE])->one();
         if (empty($journal)) {
             return $this->redirect('/' . Yii::$app->globalData->lang . '/journals');
         }
@@ -268,7 +269,7 @@ class JournalsController extends MyController
         $journalId = explode('-', $slug);
         $journalId = end($journalId);
 
-        $journal = Journal::find()->where(['id' => intval($journalId)])->one();
+        $journal = Journal::find()->where(['id' => intval($journalId),'status' => Journal::STATUS_ACTIVE])->one();
         $this->pageData['journal-p'] = $journal;
 
         $JOURNAL_PURPOSE_AND_VISION = JournalSections::find()->where(['journal_id' => $journalId, 'journal_section_type' => JournalSections::JOURNAL_PURPOSE_AND_VISION])->one();
@@ -359,7 +360,7 @@ class JournalsController extends MyController
         $journalId = explode('-', $slug);
         $journalId = end($journalId);
 
-        $journal = Journal::find()->where(['id' => intval($journalId)])->one();
+        $journal = Journal::find()->where(['id' => intval($journalId),'status' => Journal::STATUS_ACTIVE])->one();
         $this->pageData['journal-p'] = $journal;
 
         $minYear = JournalNumbers::find()->select('year')->where(['journal_id' => $journalId])->orderBy(['year' => SORT_ASC])->one();
@@ -372,7 +373,6 @@ class JournalsController extends MyController
         $numberIds = ArrayHelper::getColumn($numbers, 'id');
         $articlesCount = [];
 
-
         if (!empty($numberIds)) {
             $articles = JournalArticles::find()->where(['IN', 'number_id', $numberIds])->andWhere(['status' => JournalArticles::STATUS_ARCHIVED])->all();
             foreach ($articles as $article) {
@@ -382,7 +382,6 @@ class JournalsController extends MyController
                 $articlesCount[$article->number_id]++;
             }
         }
-
 
         return $this->render('archive',
             [
@@ -398,9 +397,7 @@ class JournalsController extends MyController
     {
         $this->layout = 'journal';
 
-
         $model = new JournalContactForm();
-
 
         if ($model->load(Yii::$app->request->post())) {
 
@@ -416,9 +413,7 @@ class JournalsController extends MyController
                     return $this->refresh();
                 }
             }
-
         }
-//        dd($model->errors);
 
         $journalId = explode('-', $slug);
         $journalId = end($journalId);

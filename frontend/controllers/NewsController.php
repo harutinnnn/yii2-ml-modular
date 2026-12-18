@@ -38,7 +38,7 @@ class NewsController extends MyController
 
         $query = News::find()
             ->innerJoin(NewsMl::tableName(), NewsMl::tableName() . '.news_id = ' . News::tableName() . '.id AND ' . NewsMl::tableName() . '.lang = "' . \Yii::$app->globalData->lang . '"')
-            ->where(['status' => 1])
+            ->where(['status' => StatusList::STATUS_PUBLISHED])
             ->orderBy(['id' => SORT_DESC]);
         if (intval($category)) {
             $query->andWhere(['category_id' => $category]);
@@ -46,7 +46,7 @@ class NewsController extends MyController
 
         $latestNews = [];
         if ($query->count() > News::PER_PAGE) {
-            $latestNews = News::find()->limit(3)->orderBy(['date' => SORT_DESC])->all();
+            $latestNews = News::find()->limit(3)->orderBy(['date' => SORT_DESC, 'status' => StatusList::STATUS_PUBLISHED])->all();
             $latestNewsIds = ArrayHelper::getColumn($latestNews, "id");
             if (!empty($latestNewsIds)) {
                 $query->andWhere(['not in', 'id', $latestNewsIds]);
@@ -67,7 +67,7 @@ class NewsController extends MyController
 
 
         $announcements = Announcements::find()
-            ->where(['status' => 1])
+            ->where(['status' => Announcements::STATUS_PUBLISHED])
             ->limit(2)
             ->orderBy(['date' => SORT_DESC])->all();
 
@@ -97,7 +97,7 @@ class NewsController extends MyController
             ->innerJoin(
                 NewsMl::tableName() . ' neMl', 'neMl.news_id = ' . News::tableName() . '.id AND lang = "' . \Yii::$app->globalData->lang . '"'
             )
-            ->where(['slug' => $slug])
+            ->where(['slug' => $slug, 'status' => StatusList::STATUS_PUBLISHED])
             ->one();
 
 
@@ -106,7 +106,7 @@ class NewsController extends MyController
                 NewsMl::tableName(),
                 NewsMl::tableName() . '.news_id = ' . News::tableName() . '.id'
             )
-            ->where([NewsMl::tableName() . '.slug' => $slug])
+            ->where([NewsMl::tableName() . '.slug' => $slug, News::tableName() . '.status' => StatusList::STATUS_PUBLISHED])
             ->one();
 
 
@@ -120,7 +120,7 @@ class NewsController extends MyController
                 NewsMl::tableName(),
                 NewsMl::tableName() . '.news_id = ' . News::tableName() . '.id'
             )
-            ->where([News::tableName() . '.id' => $newsItemCheckOtherLang->id])
+            ->where([News::tableName() . '.id' => $newsItemCheckOtherLang->id,  News::tableName().'.status' => StatusList::STATUS_PUBLISHED])
             ->createCommand()
             ->queryAll();
 
@@ -141,7 +141,7 @@ class NewsController extends MyController
         $otherNews = News::find()->where(['<>', 'id', $newsItem->id])->limit(3)->all();
 
 
-        $newsMediaFiles = NewsMediaFiles::find()->where(['news_id' => $newsItem->id, 'status' => StatusList::STATUS_PUBLISHED])->all();
+        $newsMediaFiles = NewsMediaFiles::find()->where(['news_id' => $newsItem->id,  NewsMediaFiles::tableName().'.status' => StatusList::STATUS_PUBLISHED])->all();
 
         return $this->render('view',
             [
@@ -154,5 +154,4 @@ class NewsController extends MyController
             ]
         );
     }
-
 }

@@ -4,15 +4,11 @@ namespace frontend\controllers;
 
 use common\components\EntityTypes;
 use common\components\I18n;
-use common\components\StatusList;
 use common\components\UserRoles;
 use common\models\ActionLogs;
 use common\models\ApplicationsAndInquiries;
 use common\models\Chairs;
-use common\models\Conversations;
 use common\models\Faculties;
-use common\models\Messages;
-use common\models\Notifications;
 use common\models\User;
 use frontend\models\ApplicationsAndInquiriesForm;
 use frontend\models\ScientificPortfolioForm;
@@ -38,9 +34,7 @@ class StudentController extends MyController
             if ($this->userType != UserRoles::STUDENT) {
                 return $this->redirect('/' . Yii::$app->globalData->lang . '/site/login');
             }
-
         }
-
         return parent::beforeAction($action);
     }
 
@@ -88,7 +82,6 @@ class StudentController extends MyController
 
             Yii::$app->session->setFlash('message', I18n::translate('user_data_successfully_updated'));
 
-
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
                 'StudentDataForm',
@@ -107,7 +100,6 @@ class StudentController extends MyController
 
             $applicationsAndInquiries->save();
 
-
             Yii::$app->session->setFlash('applications_and_inquiries_message', I18n::translate('applications_and_inquiries_message_sent'));
             return $this->refresh('#requests');
         }
@@ -121,18 +113,14 @@ class StudentController extends MyController
             $scientificPortfolio->created_at = time();
             $scientificPortfolio->updated_at = time();
 
-
             $scientificPortfolio->save();
-
 
             Yii::$app->session->setFlash('portfolio_message', I18n::translate('the_scientific_work_has_been_added_portfolio'));
 
             return $this->refresh('#portfolio');
         }
 
-
         $applicationsAndInquiriesList = ApplicationsAndInquiries::find()->where(['user_id' => $userId])->all();
-
 
         Yii::$app->globalData->settings['headerMenuLinks'] = true;
 

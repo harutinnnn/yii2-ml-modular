@@ -32,7 +32,7 @@ class EducationController extends MyController
     public function actionAllPrograms()
     {
 
-        $educationLevels = EducationLevels::find()->where(['as_edu_level' => 1])->orderBy(['pos' => SORT_ASC])->all();
+        $educationLevels = EducationLevels::find()->where(['as_edu_level' => 1, 'status' => EducationLevels::STATUS_PUBLISHED])->orderBy(['pos' => SORT_ASC])->all();
         $mIds = ArrayHelper::getColumn($educationLevels, 'm_id');
         $levelAttachedMenus = [];
 
@@ -42,7 +42,7 @@ class EducationController extends MyController
             });
         }
 
-        $continuingEducationPrograms = EducationalPrograms::find()->where(['continuing_education' => 1])->limit(3)->all();
+        $continuingEducationPrograms = EducationalPrograms::find()->where(['continuing_education' => 1, 'status' => EducationalPrograms::STATUS_PUBLISHED])->limit(3)->all();
 
         return $this->render('all-programs',
             [
@@ -64,26 +64,28 @@ class EducationController extends MyController
         $is_remote = Yii::$app->request->get('is_remote');
 
 
-        $level = EducationLevels::find()->
-        select(EducationLevels::tableName() . '.*')
+        $level = EducationLevels::find()
+            ->select(EducationLevels::tableName() . '.*')
             ->innerJoin(Menu::tableName(), Menu::tableName() . '.id = ' . EducationLevels::tableName() . '.m_id')
-            ->where([Menu::tableName() . '.url' => urldecode($type)])
+            ->where(
+                [
+                    Menu::tableName() . '.url' => urldecode($type),
+                    EducationLevels::tableName() . '.status' => EducationLevels::STATUS_PUBLISHED
+                ]
+            )
             ->one();
 
         if (empty($level)) {
             throw new NotFoundHttpException();
         }
 
-
-        $programsQuery = EducationalPrograms::find()->where(['education_level' => $level->id]);
+        $programsQuery = EducationalPrograms::find()->where(['education_level' => $level->id, 'status' => EducationalPrograms::STATUS_PUBLISHED]);
         if (intval($is_remote) >= 0) {
             $programsQuery->andWhere(['is_remote' => intval($is_remote)]);
         }
         $programs = $programsQuery->all();
 
-
         $languages = ArrayHelper::map(Language::find()->all(), 'code', 'name');
-
 
         return $this->render('programs',
             [
@@ -115,7 +117,10 @@ class EducationController extends MyController
             [
                 'program' => $program,
                 'plans' => $plans,
-                'level' => EducationLevels::find()->where(['id' => $program->education_level])->one(),
+                'level' => EducationLevels::find()->where([
+                    'id' => $program->education_level,
+                    'status' => EducationLevels::STATUS_PUBLISHED
+                ])->one(),
                 'languages' => ArrayHelper::map(Language::find()->all(), 'code', 'name')
             ]
         );
@@ -127,7 +132,10 @@ class EducationController extends MyController
 
         $id = Yii::$app->request->get('id');
 
-        $programms = ArrayHelper::map(EducationalPrograms::find()->where(['education_level' => intval($id)])->all(), 'id', function ($model) {
+        $programms = ArrayHelper::map(EducationalPrograms::find()->where([
+            'education_level' => intval($id),
+            'status' => EducationalPrograms::STATUS_PUBLISHED
+        ])->all(), 'id', function ($model) {
             return $model->getTranslation(Yii::$app->globalData->lang)->title;
         });
 
@@ -166,7 +174,11 @@ class EducationController extends MyController
 
     public function actionSchedules()
     {
-        $educationLevels = EducationLevels::find()->where(['as_edu_level' => 1])->orderBy(['pos' => SORT_ASC])->all();
+
+        $educationLevels = EducationLevels::find()->where([
+            'as_edu_level' => 1,
+            'status' => EducationLevels::STATUS_PUBLISHED
+        ])->orderBy(['pos' => SORT_ASC])->all();
 
         $schedulesQuery = Schedule::find()->orderBy(['year' => SORT_DESC]);
 

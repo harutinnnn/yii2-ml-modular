@@ -3,6 +3,7 @@
 namespace frontend\controllers;
 
 use backend\modules\user\models\ApplicantForm;
+use common\components\StatusList;
 use common\components\UserRoles;
 use common\models\Chairs;
 use common\models\EducationLevels;
@@ -88,7 +89,7 @@ class SiteController extends MyController
     public function actionIndex()
     {
 
-        $educationLevels = EducationLevels::find()->where(['as_edu_level' => 1])->all();
+        $educationLevels = EducationLevels::find()->where(['as_edu_level' => 1,'status' => EducationLevels::STATUS_PUBLISHED])->all();
 
         $mIds = ArrayHelper::getColumn($educationLevels, 'm_id');
         $levelAttachedMenus = [];
@@ -104,13 +105,15 @@ class SiteController extends MyController
             ->innerJoin(
                 NewsMl::tableName(),
                 NewsMl::tableName() . '.news_id = ' . News::tableName() . '.id AND ' . NewsMl::tableName() . '.lang = "' . \Yii::$app->globalData->lang . '"'
+            )->where(
+                ['status' => StatusList::STATUS_PUBLISHED]
             )
             ->orderBy(['created_at' => SORT_DESC])->limit(3)->all();
 
 
         $events = Events::find()
             ->innerJoin(EventsMl::tableName(), EventsMl::tableName() . '.events_id = ' . Events::tableName() . '.id AND ' . EventsMl::tableName() . '.lang = "' . \Yii::$app->globalData->lang . '"')
-            ->where(['status' => 1])->limit(3)->all();
+            ->where(['status' => Events::STATUS_PUBLISHED])->limit(3)->all();
 
 
         return $this->render('index',

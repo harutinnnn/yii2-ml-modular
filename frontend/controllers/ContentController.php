@@ -20,14 +20,12 @@ class ContentController extends MyController
      */
     public function actionIndex($slug1, $slug2 = null)
     {
-
         $pageBlock = $this->pageData['menuObj']->pageBlock ?? null;
 
         $pageBlockItems = [];
         if (!empty($pageBlock)) {
             $pageBlockItems = PageBlockItem::find()->where(['page_block_id' => $pageBlock->id])->orderBy(['pos' => SORT_ASC])->all();
         }
-
 
         $view = 'index';
         if(
@@ -36,7 +34,6 @@ class ContentController extends MyController
         ){
             $view = 'no-content-with-current-language';
         }
-
 
         return $this->render($view,
             [

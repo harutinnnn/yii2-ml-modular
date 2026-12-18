@@ -37,7 +37,7 @@ class EventController extends MyController
 
         $query = Events::find()
             ->innerJoin(EventsMl::tableName(), EventsMl::tableName() . '.events_id = ' . Events::tableName() . '.id AND ' . EventsMl::tableName() . '.lang = "' . \Yii::$app->globalData->lang . '"')
-            ->where(['status' => 1])
+            ->where(['status' => Events::STATUS_PUBLISHED])
             ->orderBy(['id' => SORT_ASC]);
 
         if ($date) {
@@ -60,8 +60,8 @@ class EventController extends MyController
                 NewsMl::tableName(),
                 NewsMl::tableName() . '.news_id = ' . News::tableName() . '.id'
             )
+            ->where(['status' => News::STATUS_PUBLISHED])
             ->limit(3)->orderBy(['date' => SORT_DESC])->all();
-
 
 
         return $this->render('index',
@@ -81,7 +81,7 @@ class EventController extends MyController
             ->innerJoin(
                 EventsMl::tableName() . ' anMl', 'anMl.events_id = ' . Events::tableName() . '.id AND lang = "' . \Yii::$app->globalData->lang . '"'
             )
-            ->where([Events::tableName() . '.id' => intval($id)])
+            ->where([Events::tableName() . '.id' => intval($id), 'status' => Events::STATUS_PUBLISHED])
             ->one();
 
 
@@ -90,12 +90,12 @@ class EventController extends MyController
                 EventsMl::tableName(),
                 EventsMl::tableName() . '.events_id = ' . Events::tableName() . '.id'
             )
-            ->where([Events::tableName() . '.id' => intval($id)])
+            ->where([Events::tableName() . '.id' => intval($id),'status' => Events::STATUS_PUBLISHED])
             ->createCommand()
             ->queryAll();
 
-
         $navLangList = [];
+
         foreach ($eventsAllLangList as $eventsAllLang) {
             $navLangList[$eventsAllLang['lang']] = '/' . $eventsAllLang['lang'] . '/events/view/' . $eventsAllLang['id'];
         }
@@ -117,7 +117,7 @@ class EventController extends MyController
 
         $universityMotion = Events::find()
             ->innerJoin(EventsMl::tableName(), EventsMl::tableName() . '.events_id = ' . Events::tableName() . '.id AND ' . EventsMl::tableName() . '.lang = "' . \Yii::$app->globalData->lang . '"')
-            ->where(['status' => 1])->andWhere(['<>', Events::tableName() . '.id', $id])
+            ->where(['status' => Events::STATUS_PUBLISHED])->andWhere(['<>', Events::tableName() . '.id', $id])
             ->orderBy(['id' => SORT_DESC])->limit(3)->all();
 
 
@@ -165,7 +165,6 @@ class EventController extends MyController
                 'applicantsCount' => $applicantsCount
             ]
         );
-
     }
 
     public function actionGetCalendar($year, $month)

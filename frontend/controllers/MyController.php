@@ -51,7 +51,13 @@ class MyController extends Controller
         if (!empty($mainSection)) {
 
             $mainMenu = Menu::find()
-                ->where(['parent_id' => null, 'section_id' => $mainSection->id, 'show_in_menu' => StatusList::STATUS_PUBLISHED])
+                ->where([
+                    'parent_id' => null,
+                    'section_id' => $mainSection->id,
+                    'show_in_menu' => StatusList::STATUS_PUBLISHED,
+                    'status' => Menu::STATUS_PUBLISHED
+                    ]
+                )
                 ->orderBy(['position' => SORT_ASC])
                 ->all();
 
@@ -60,7 +66,10 @@ class MyController extends Controller
 
                 $tmpNodes = [];
                 $nodes = Menu::find()
-                    ->where(['parent_id' => $item->id])
+                    ->where([
+                        'parent_id' => $item->id,
+                        'status' => Menu::STATUS_PUBLISHED
+                    ])
                     ->orderBy(['position' => SORT_ASC])
                     ->all();
 
@@ -68,7 +77,12 @@ class MyController extends Controller
                 foreach ($nodes as $node) {
 
                     $subNodes = Menu::find()
-                        ->where(['parent_id' => $node->id])
+                        ->where(
+                            [
+                                'parent_id' => $node->id,
+                                'status' => Menu::STATUS_PUBLISHED
+                            ]
+                        )
                         ->orderBy(['position' => SORT_ASC])
                         ->all();
 
@@ -103,7 +117,12 @@ class MyController extends Controller
         if (!empty($footerSection)) {
 
             $footerMenu = Menu::find()
-                ->where(['parent_id' => null, 'section_id' => $footerSection->id, 'show_in_menu' => StatusList::STATUS_PUBLISHED])
+                ->where([
+                    'parent_id' => null,
+                    'section_id' => $footerSection->id,
+                    'show_in_menu' => StatusList::STATUS_PUBLISHED,
+                    'status' => Menu::STATUS_PUBLISHED,
+                ])
                 ->orderBy(['position' => SORT_ASC])
                 ->all();
 
@@ -112,7 +131,10 @@ class MyController extends Controller
 
                 $tmpNodes = [];
                 $nodes = Menu::find()
-                    ->where(['parent_id' => $item->id])
+                    ->where([
+                        'parent_id' => $item->id,
+                        'status' => Menu::STATUS_PUBLISHED
+                    ])
                     ->orderBy(['position' => SORT_ASC])
                     ->all();
 
@@ -120,7 +142,10 @@ class MyController extends Controller
                 foreach ($nodes as $node) {
 
                     $subNodes = Menu::find()
-                        ->where(['parent_id' => $node->id])
+                        ->where([
+                            'parent_id' => $node->id,
+                            'status' => Menu::STATUS_PUBLISHED
+                        ])
                         ->orderBy(['position' => SORT_ASC])
                         ->all();
 
@@ -165,7 +190,18 @@ class MyController extends Controller
         }
 
 
+//        $menuObj = Menu::find()->where(['url' => $currentUrl])->one();
         $menuObj = Menu::find()->where(['url' => $currentUrl])->one();
+
+        $menuObj = Menu::find()
+            ->where(['url' => $currentUrl])
+            ->with([
+                'pageBlock' => function ($query) {
+                    $query->andWhere(['status' => StatusList::STATUS_ACTIVE]);
+                }
+            ])
+            ->one();
+
 
         $content = null;
 

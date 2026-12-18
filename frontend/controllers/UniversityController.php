@@ -39,9 +39,7 @@ class UniversityController extends MyController
         Yii::$app->globalData->setPageData('afterTitle', TranslationModel::getTranslation($menuObj, Yii::$app->globalData->lang, 'description'));
         Yii::$app->globalData->setPageData('headerImage', $menuObj->header_image ?? '-');
 
-
         $this->layout = 'university';
-
 
         $educationLevelId = Yii::$app->request->get('education_level');
 

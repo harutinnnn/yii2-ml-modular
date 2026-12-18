@@ -29,7 +29,12 @@ class AdmissionController extends MyController
     public function actionIndex()
     {
 
-        $educationLevels = EducationLevels::find()->where(['as_edu_level' => StatusList::STATUS_PUBLISHED])->orderBy(['pos' => SORT_ASC])->all();
+        $educationLevels = EducationLevels::find()->where(
+            [
+                'as_edu_level' => StatusList::STATUS_PUBLISHED,
+                'status' => EducationLevels::STATUS_PUBLISHED
+            ]
+        )->orderBy(['pos' => SORT_ASC])->all();
 
 
         $pageBlock = $this->pageData['menuObj']->pageBlock ?? null;
@@ -134,21 +139,17 @@ class AdmissionController extends MyController
                     $transaction->rollBack();
                     throw new Exception("Some thong get wrong [User]");
                 }
-
             } catch (\Throwable $e) {
 
                 $transaction->rollBack();
                 throw $e; // or handle the error appropriately
             }
-
-
         }
-
 
         return $this->render('online-application',
             [
                 'model' => $admissionForm,
-                'education_levels' => ArrayHelper::map(EducationLevels::find()->all(),
+                'education_levels' => ArrayHelper::map(EducationLevels::find()->where(['status' => EducationLevels::STATUS_PUBLISHED])->all(),
                     'id',
                     function ($educationLevel) {
                         return $educationLevel->getTranslation(Yii::$app->globalData->lang)->title;
@@ -161,14 +162,16 @@ class AdmissionController extends MyController
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
 
         $id = Yii::$app->request->get('id');
-
-        $programms = ArrayHelper::map(EducationalPrograms::find()->where(['education_level' => intval($id)])->all(), 'id', function ($model) {
+        $programms = ArrayHelper::map(EducationalPrograms::find()->where(
+            [
+                'education_level' => intval($id),
+                'status' => EducationalPrograms::STATUS_PUBLISHED
+            ]
+        )->all(), 'id', function ($model) {
             return $model->getTranslation(Yii::$app->globalData->lang)->title;
         });
 
         return $programms;
-
-
     }
 
     public function actionAdmissionInfo()
@@ -180,7 +183,6 @@ class AdmissionController extends MyController
         if (!empty($pageBlock)) {
             $pageBlockItems = PageBlockItem::find()->where(['page_block_id' => $pageBlock->id])->orderBy(['pos' => SORT_ASC])->all();
         }
-
 
         return $this->render('admission-info',
             [
@@ -199,7 +201,6 @@ class AdmissionController extends MyController
             $transaction = Yii::$app->db->beginTransaction();
 
             try {
-
 
                 $uniqueEmail = EmailHelper::generateUniqueEmail($studentRegistrationForm->surname, $studentRegistrationForm->name);
 
@@ -220,7 +221,6 @@ class AdmissionController extends MyController
                 $user->setPassword($password);
 
                 if ($user->save()) {
-
 
                     $auth = Yii::$app->authManager;
 
@@ -274,20 +274,16 @@ class AdmissionController extends MyController
                 $transaction->rollBack();
                 throw $e; // or handle the error appropriately
             }
-
-
         }
-
 
         return $this->render('student-registration',
             [
                 'model' => $studentRegistrationForm,
-                'education_levels' => ArrayHelper::map(EducationLevels::find()->all(),
+                'education_levels' => ArrayHelper::map(EducationLevels::find()->where(['status' => EducationLevels::STATUS_PUBLISHED])->all(),
                     'id',
                     function ($educationLevel) {
                         return $educationLevel->getTranslation(Yii::$app->globalData->lang)->title;
                     }),
             ]);
     }
-
 }

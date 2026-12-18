@@ -2,6 +2,7 @@
 
 namespace frontend\controllers;
 
+use common\components\StatusList;
 use common\helpers\I18n;
 use common\models\ConferencesAndSeminars;
 use common\models\ConferencesAndSeminarsMl;
@@ -31,12 +32,9 @@ class LibraryController extends MyController
 
         $this->layout = 'library';
 
-
-        $libraryModules = LibraryModule::find()->all();
-
-        $onlineResources = OnlineResources::find()->orderBy(['pos' => SORT_DESC])->all();
-
-        $onlineServices = OnlineServices::find()->orderBy(['pos' => SORT_DESC])->all();
+        $libraryModules = LibraryModule::find()->where(['status' => StatusList::STATUS_ACTIVE])->all();
+        $onlineResources = OnlineResources::find()->where(['status' => StatusList::STATUS_ACTIVE])->orderBy(['pos' => SORT_DESC])->all();
+        $onlineServices = OnlineServices::find()->where(['status' => StatusList::STATUS_ACTIVE])->orderBy(['pos' => SORT_DESC])->all();
 
         return $this->render('index',
             [
@@ -48,7 +46,7 @@ class LibraryController extends MyController
 
     public function actionModule($moduleSlug = null)
     {
-        $libraryModule = LibraryModule::find()->where(['slug' => $moduleSlug])->one();
+        $libraryModule = LibraryModule::find()->where(['slug' => $moduleSlug, 'status' => StatusList::STATUS_ACTIVE])->one();
         if (empty($libraryModule)) {
             $this->redirect('/' . Yii::$app->globalData->lang . '/digital-library');
         }
@@ -57,15 +55,15 @@ class LibraryController extends MyController
 
         if ($yearFilter > 0) {
 
-            $libraryItems = LibraryItem::find()->where(['library_module_id' => $libraryModule->id, 'year' => $yearFilter])->orderBy(['year' => SORT_DESC])->all();
+            $libraryItems = LibraryItem::find()->where(['library_module_id' => $libraryModule->id, 'year' => $yearFilter, 'status' => StatusList::STATUS_ACTIVE])->orderBy(['year' => SORT_DESC])->all();
         } else {
 
-            $libraryItems = LibraryItem::find()->where(['library_module_id' => $libraryModule->id])->orderBy(['year' => SORT_DESC])->all();
+            $libraryItems = LibraryItem::find()->where(['library_module_id' => $libraryModule->id, 'status' => StatusList::STATUS_ACTIVE])->orderBy(['year' => SORT_DESC])->all();
         }
 
 
         $years = LibraryItem::find()
-            ->where(['library_module_id' => $libraryModule->id])
+            ->where(['library_module_id' => $libraryModule->id, 'status' => StatusList::STATUS_ACTIVE])
             ->groupBy('year')->select('year')->column();
 
         Yii::$app->globalData->setPageData('bread', TranslationModel::getTranslation($libraryModule, Yii::$app->globalData->lang));
@@ -86,7 +84,7 @@ class LibraryController extends MyController
 
         $query = ConferencesAndSeminars::find()
             ->innerJoin(ConferencesAndSeminarsMl::tableName(), ConferencesAndSeminarsMl::tableName() . '.parent_id = ' . ConferencesAndSeminars::tableName() . '.id AND ' . ConferencesAndSeminarsMl::tableName() . '.lang = "' . \Yii::$app->globalData->lang . '"')
-            ->where(['status' => 1])
+            ->where(['status' => StatusList::STATUS_PUBLISHED])
             ->orderBy(['date' => SORT_DESC]);
 
         $dataProvider = new ActiveDataProvider([
@@ -114,7 +112,7 @@ class LibraryController extends MyController
             ->innerJoin(
                 ConferencesAndSeminarsMl::tableName() . ' anMl', 'anMl.parent_id = ' . ConferencesAndSeminars::tableName() . '.id AND lang = "' . \Yii::$app->globalData->lang . '"'
             )
-            ->where([ConferencesAndSeminars::tableName() . '.id' => intval($id)])
+            ->where([ConferencesAndSeminars::tableName() . '.id' => intval($id), 'status' => StatusList::STATUS_PUBLISHED])
             ->one();
 
 
@@ -123,7 +121,7 @@ class LibraryController extends MyController
                 ConferencesAndSeminarsMl::tableName(),
                 ConferencesAndSeminarsMl::tableName() . '.parent_id = ' . ConferencesAndSeminars::tableName() . '.id'
             )
-            ->where([ConferencesAndSeminars::tableName() . '.id' => intval($id)])
+            ->where([ConferencesAndSeminars::tableName() . '.id' => intval($id), 'status' => StatusList::STATUS_PUBLISHED])
             ->createCommand()
             ->queryAll();
 
@@ -150,7 +148,7 @@ class LibraryController extends MyController
 
         $universityMotion = ConferencesAndSeminars::find()
             ->innerJoin(ConferencesAndSeminarsMl::tableName(), ConferencesAndSeminarsMl::tableName() . '.parent_id = ' . ConferencesAndSeminars::tableName() . '.id AND ' . ConferencesAndSeminarsMl::tableName() . '.lang = "' . \Yii::$app->globalData->lang . '"')
-            ->where(['status' => 1])->andWhere(['<>', ConferencesAndSeminars::tableName() . '.id', $id])
+            ->where(['status' => StatusList::STATUS_PUBLISHED])->andWhere(['<>', ConferencesAndSeminars::tableName() . '.id', $id])
             ->orderBy(['date' => SORT_DESC])->limit(3)->all();
 
         return $this->render('conferences-and-seminars-view',

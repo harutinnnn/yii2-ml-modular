@@ -9,9 +9,7 @@ use common\components\UserRoles;
 use common\models\ActionLogs;
 use common\models\ArticlesAndBooksRequests;
 use common\models\Chairs;
-use common\models\Conversations;
 use common\models\Faculties;
-use common\models\Messages;
 use common\models\User;
 use common\models\UserAdditionalData;
 use frontend\models\TeacherDataForm;
@@ -55,7 +53,6 @@ class LecturersController extends MyController
         if (!$user) {
             return $this->redirect(['/site/login']);
         }
-
 
         $teacherDataForm = new TeacherDataForm();
 
@@ -122,7 +119,6 @@ class LecturersController extends MyController
             if ($articlesAndBooksRequests && $articlesAndBooksRequests->status == StatusList::STATUS_ACTIVE) {
                 return $this->redirect('/' . Yii::$app->globalData->lang . '/lecturer/personal-dashboard');
             }
-
         }
 
         if ($articlesAndBooksRequests->load(Yii::$app->request->post()) && $articlesAndBooksRequests->validate()) {
@@ -131,7 +127,6 @@ class LecturersController extends MyController
             $articlesAndBooksRequests->lang = Yii::$app->globalData->lang;
             $articlesAndBooksRequests->created_at = time();
             $articlesAndBooksRequests->updated_at = time();
-
 
             $articlesAndBooksRequests->status = StatusList::STATUS_PENDING;
 

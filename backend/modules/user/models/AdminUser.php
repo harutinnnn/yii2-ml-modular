@@ -14,6 +14,7 @@ use Yii;
  * @property string $password_hash
  * @property string|null $password_reset_token
  * @property string $email
+ * @property string $contact_email
  * @property int $status
  * @property int $created_at
  * @property int $updated_at
@@ -66,7 +67,7 @@ class AdminUser extends \yii\db\ActiveRecord
             'password' => \Yii::t('app', 'Password'),
             'password_hash' => \Yii::t('app', 'Password Hash'),
             'password_reset_token' => \Yii::t('app', 'Password Reset Token'),
-            'email' => \Yii::t('app', 'Email'),
+            'email' => \Yii::t('app', 'email_login'),
             'status' => \Yii::t('app', 'Status'),
             'created_at' => \Yii::t('app', 'Created At'),
             'updated_at' => \Yii::t('app', 'Updated At'),
@@ -83,7 +84,6 @@ class AdminUser extends \yii\db\ActiveRecord
         ];
     }
 
-
     public function beforeSave($insert)
     {
         if (!parent::beforeSave($insert)) {
@@ -92,13 +92,17 @@ class AdminUser extends \yii\db\ActiveRecord
         $this->password = substr(md5(sha1(microtime() . rand())), 0, 8);
 
         if ($insert) {
+
+
             $this->password_hash = Yii::$app->security->generatePasswordHash($this->password);
             $this->auth_key = Yii::$app->security->generateRandomString();
             $this->verification_token = Yii::$app->security->generateRandomString() . '_' . time();
             $this->created_at = time();
             $this->updated_at = time();
+            $this->contact_email = $this->email;
         } else {
             $this->updated_at = time();
+            $this->contact_email = $this->email;
         }
 
         return true;
@@ -118,7 +122,7 @@ class AdminUser extends \yii\db\ActiveRecord
                 ['user' => $user]
             )
             ->setFrom([Yii::$app->params['supportEmail'] => Yii::$app->name . ' robot'])
-            ->setTo($this->email)
+            ->setTo($this->contact_email)
             ->setSubject('Account registration at ' . Yii::$app->name)
             ->send();
     }

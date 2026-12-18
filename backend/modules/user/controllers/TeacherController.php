@@ -2,8 +2,6 @@
 
 namespace backend\modules\user\controllers;
 
-
-use backend\modules\user\models\ApplicantForm;
 use backend\modules\user\models\TeacherForm;
 use backend\modules\user\models\TeacherSearch;
 use backend\modules\user\models\User;

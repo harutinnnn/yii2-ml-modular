@@ -6,12 +6,9 @@ use common\components\PasswordHelper;
 use common\components\StatusList;
 use common\components\UserRoles;
 use common\models\Chairs;
-use common\models\EducationalPrograms;
-use common\models\EducationLevels;
 use common\models\Faculties;
 use common\models\Teacher;
 use common\models\UserAdditionalData;
-use common\models\UserAdmissionData;
 use common\models\UserFacultyChairLcp;
 use Yii;
 
@@ -206,7 +203,7 @@ class TeacherForm extends \yii\base\Model
             'middle_name' => \Yii::t('app', 'Middle name'),
             'last_name' => \Yii::t('app', 'Last name'),
             'phone' => \Yii::t('app', 'Phone'),
-            'email' => \Yii::t('app', 'Email'),
+            'email' => \Yii::t('app', 'email_login'),
             'is_teacher' => \Yii::t('app', 'Is teacher'),
             'contact_email' => \Yii::t('app', 'Contact email'),
             'teacher_academic_degree' => \Yii::t('app', 'Academic degree'),
@@ -238,7 +235,6 @@ class TeacherForm extends \yii\base\Model
         if (!$this->validate()) {
             return null;
         }
-
 
         $transaction = Yii::$app->db->beginTransaction();
 
@@ -403,7 +399,7 @@ class TeacherForm extends \yii\base\Model
                 ['user' => $user, 'pass' => $pass]
             )
             ->setFrom([Yii::$app->params['supportEmail'] => Yii::$app->name . ' robot'])
-            ->setTo($this->email)
+            ->setTo($this->contact_email)
             ->setSubject('Account registration at ' . Yii::$app->name)
             ->send();
     }

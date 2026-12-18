@@ -390,15 +390,12 @@ class ApplicantForm extends \yii\base\Model
             return null;
         }
 
-
         $transaction = Yii::$app->db->beginTransaction();
 
         try {
 
-
             $pass = PasswordHelper::generate(8, 3);
             $passHash = Yii::$app->security->generatePasswordHash($pass);
-
 
             $user = $this->user ?? new Applicant();
             $user->password_hash = $passHash;
@@ -466,7 +463,6 @@ class ApplicantForm extends \yii\base\Model
                     $additional->year = $year;
                     $additional->save();
 
-
                     $auth = Yii::$app->authManager;
                     $auth->revokeAll($user->id);
 
@@ -482,12 +478,9 @@ class ApplicantForm extends \yii\base\Model
                         $this->addError($attribute, $error);
                     }
                 }
-
                 $transaction->rollBack();
-
                 return false;
             }
-
 
             $this->id = $user->id;
             $transaction->commit();

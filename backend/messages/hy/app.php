@@ -240,6 +240,7 @@ return [
     'Educational_program' => 'Կրթական ծրագիր',
     'Electronic Library' => 'Էլեկտրոնային գրադարան',
     'Email' => 'Էլ․ փոստ',
+    'email_login' => 'Էլ․ փոստ(Օգտանուն մուտքի համար)',
     'Email Content' => 'Էլ․ նամակի բովանդակություն',
     'Email Contents' => 'Էլ․ նամակների բովանդակություն',
     'End Time' => 'Ավարտի ժամ',

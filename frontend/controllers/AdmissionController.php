@@ -80,7 +80,8 @@ class AdmissionController extends MyController
             try {
 
 
-                $uniqueEmail = EmailHelper::getUniqueEmail();
+//                $uniqueEmail = EmailHelper::getUniqueEmail();
+                $uniqueEmail = EmailHelper::generateUniqueEmail($admissionForm->name, $admissionForm->surname);
 
 
                 $user = new User();

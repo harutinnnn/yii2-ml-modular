@@ -113,16 +113,13 @@ class Student extends \yii\db\ActiveRecord
             $this->verification_token = Yii::$app->security->generateRandomString() . '_' . time();
             $this->created_at = time();
             $this->updated_at = time();
-
         } else {
 
             $this->password_hash = Yii::$app->security->generatePasswordHash($this->password);
             $this->auth_key = Yii::$app->security->generateRandomString();
             $this->verification_token = Yii::$app->security->generateRandomString() . '_' . time();
             $this->updated_at = time();
-
         }
-
         return true;
     }
 

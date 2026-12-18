@@ -20,7 +20,7 @@ class StudentSearch extends Student
     {
         return [
             [['id', 'status', 'created_at', 'updated_at'], 'integer'],
-            [['email', 'first_name', 'last_name', 'phone', 'course', 'chair'], 'safe'],
+            [['email','contact_email', 'first_name', 'last_name', 'phone', 'course', 'chair'], 'safe'],
         ];
     }
 
@@ -89,6 +89,7 @@ class StudentSearch extends Student
 
         $query
             ->andFilterWhere(['like', 'email', $this->email])
+            ->andFilterWhere(['like', 'contact_email', $this->contact_email])
             ->andFilterWhere([
                 'like',
                 'add.first_name',

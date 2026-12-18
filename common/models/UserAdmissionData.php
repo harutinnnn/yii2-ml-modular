@@ -102,7 +102,7 @@ class UserAdmissionData extends \yii\db\ActiveRecord
         return Yii::$app
             ->mailer
             ->compose(
-                ['html' => 'applicantRegistered-html', 'text' => 'applicantRegistered-text'],
+                ['html' => 'admission/applicantRegistered-html', 'text' => 'admission/applicantRegistered-text'],
                 ['user' => $user, 'additional' => $additional]
             )
             ->setFrom([Yii::$app->params['supportEmail'] => Yii::$app->name . ' robot'])

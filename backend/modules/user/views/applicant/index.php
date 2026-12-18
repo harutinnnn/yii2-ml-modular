@@ -28,6 +28,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     'columns' => [
                             ['class' => 'yii\grid\SerialColumn'],
                             'email',
+                            'contact_email',
                             [
                                     'attribute' => 'first_name',
                                     'value' => 'additional.first_name',

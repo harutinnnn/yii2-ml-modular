@@ -247,23 +247,18 @@ class StudentForm extends \yii\base\Model
             return null;
         }
 
-
         $transaction = Yii::$app->db->beginTransaction();
 
         try {
 
-
             $pass = substr(md5(sha1(microtime())), 0, 8);
-
 
             $user = $this->user ?? new Student();
             $user->password = $pass;
             $user->status = $this->status;
             $user->updated_at = time();
 
-
             if ($user->save()) {
-
 
                 $additional = $this->additional ?? new UserAdditionalData();
                 $additional->first_name = $this->first_name;
@@ -277,7 +272,6 @@ class StudentForm extends \yii\base\Model
 
                 if ($additional->save()) {
 
-
                     $userAdmissionData = UserAdmissionData::find()->where(['user_id' => $user->id])->one();
 
                     if (!$userAdmissionData) {
@@ -287,7 +281,6 @@ class StudentForm extends \yii\base\Model
                     $userAdmissionData->education_level = $this->education_level ?? 0;
                     $userAdmissionData->educational_programs = $this->educational_programs ?? 0;
                     $userAdmissionData->user_id = $user->id;
-
 
                     if (!$userAdmissionData->save()) {
 
@@ -301,7 +294,6 @@ class StudentForm extends \yii\base\Model
 
                         return false;
                     }
-
 
                 } else {
 
@@ -319,10 +311,8 @@ class StudentForm extends \yii\base\Model
                 if ($this->status == Student::STATUS_ACTIVE) {
                     //TODO email
 
-
                 } else if ($this->status == Student::STATUS_REJECTED) {
                     //TODO email
-
 
                 }
 

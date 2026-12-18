@@ -45,6 +45,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                         'class' => 'yii\grid\CheckboxColumn',
                                 ],
                                 'email',
+                                'contact_email',
                                 [
                                         'attribute' => 'first_name',
                                         'value' => 'additional.first_name',

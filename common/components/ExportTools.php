@@ -50,7 +50,7 @@ class ExportTools
                     'label' => 'CSV',
                 ],
                 ExportMenu::FORMAT_TEXT => false,
-                ExportMenu::FORMAT_PDF => false,
+//                ExportMenu::FORMAT_PDF => false,
                 ExportMenu::FORMAT_EXCEL => [
                     'label' => 'Excel XLS',
                 ],
@@ -90,7 +90,7 @@ class ExportTools
                     'label' => 'CSV',
                 ],
                 ExportMenu::FORMAT_TEXT => false,
-                ExportMenu::FORMAT_PDF => false,
+//                ExportMenu::FORMAT_PDF => false,
                 ExportMenu::FORMAT_EXCEL => [
                     'label' => 'Excel XLS',
                 ],

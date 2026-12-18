@@ -9,8 +9,6 @@ const coversationMessages = $('#conversation-messages');
 
 function sendMessage(e, id) {
 
-    const conversationId = $('#conversationId').val();
-
     const message = $('#chat-message');
 
     const formData = new FormData();
@@ -110,13 +108,20 @@ function sendMessage(e, id) {
 socket.on('message', function (data) {
 
     if (data.messageObj.message.conversation_id == conversationId) {
-
         addMessage(data);
     } else {
-        //TODO set notification
+        showMessageNotification(data)
     }
 });
 
+
+function showMessageNotification(data) {
+    let convId = data.messageObj.message.conversation_id;
+    $(".converation-item[data-id=" + convId + "]").addClass('new-message')
+    playNotificationSound();
+
+
+}
 
 function addMessage(data) {
 
@@ -172,15 +177,11 @@ function addMessage(data) {
         `
     );
 
-    $el.animate({
-        scrollTop: $el[0].scrollHeight
+    $('#user-messages').animate({
+        scrollTop: $('#user-messages')[0].scrollHeight
     }, 500);
 }
 
-
-$el.animate({
-    scrollTop: $el[0].scrollHeight
-}, 500);
 
 function showMessageAlert(message) {
     $(coversationMessages).html(message);
@@ -222,6 +223,12 @@ function removeMessage(e, messageId) {
 }
 
 
+function removePrivateChat(e, converationId) {
+    $(e).preventDefault();
+    $(e).stopPropagation();
+}
+
+
 function openPrivateChat(e, userId) {
 
     if (confirm('Are you sure?')) {
@@ -238,13 +245,13 @@ function openPrivateChat(e, userId) {
 
             },
             success: function (data) {
-
+                getConversations()
             },
             error: function (error) {
 
             }
         })
-        
+
         clearSearhField($('.clear-user-search'))
     }
 }
@@ -277,9 +284,125 @@ function clearSearhField(e) {
     $('#user-search-field').val('')
 }
 
+
+function getConversationMessages(convId, e) {
+    $.ajax({
+        type: 'get',
+        url: '/' + lang + '/get-conversations/' + convId,
+        dataType: 'html',
+        beforeSend: function (data) {
+
+        },
+        success: function (data) {
+
+            $('#messages-panel').html(data)
+
+            $('.converation-item').removeClass('active')
+            $(e).addClass('active')
+
+            console.log(e)
+
+            conversationId = convId;
+
+            setTimeout(function () {
+                $('#user-messages').animate({
+                    scrollTop: $('#user-messages')[0].scrollHeight
+                }, 500);
+            }, 100)
+
+            const url = new URL(window.location.href);
+            url.searchParams.set('conversationId', convId);
+            window.history.pushState({}, '', url);
+        },
+        error: function (error) {
+
+        }
+
+    })
+}
+
+function removeConversation(convId) {
+
+    if (confirm('Are you sure?')) {
+
+        $.ajax({
+            type: 'get',
+            url: '/' + lang + '/remove-conversation/' + convId,
+            dataType: 'json',
+            beforeSend: function (data) {
+
+            },
+            success: function (data) {
+
+
+                $('#user-messages').html('')
+                $('.converation-item').removeClass('active')
+
+                conversationId = convId;
+
+                const url = new URL(window.location.href);
+                url.searchParams.set('conversationId', convId);
+                window.history.pushState({}, '', url);
+
+            },
+            error: function (error) {
+
+            }
+        })
+    }
+}
+
+function getConversations() {
+    $.ajax({
+        type: 'get',
+        url: '/' + lang + '/get-user-conversations',
+        dataType: 'html',
+        beforeSend: function (data) {
+
+        },
+        success: function (data) {
+
+
+            $('#user-private-and-group-chats').html(data)
+            $('.converation-item').removeClass('active')
+
+            // conversationId = 0;
+
+            const url = new URL(window.location.href);
+            url.searchParams.set('conversationId', 0);
+            window.history.pushState({}, '', url);
+
+        },
+        error: function (error) {
+
+        }
+    })
+}
+
 let searchTimeout = null;
 $(document).ready(function () {
 
+    getConversations()
+    setTimeout(function () {
+        if (conversationId) {
+            getConversationMessages(conversationId, $(".converation-item[data-id=" + conversationId + "]"))
+        }
+    }, 1500)
+
+    $(document).on('click', '.remove-conversation-item', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const convId = $(this).closest('.converation-item').attr('data-id');
+        removeConversation(convId)
+    })
+    $(document).on('click', '.converation-item', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        getConversationMessages($(this).attr('data-id'), this)
+
+
+    })
 
     $('#user-search-field').on('input', function () {
 
@@ -349,3 +472,10 @@ $(document).ready(function () {
 
 
 
+const notificationSound = new Audio('/sounds/notification-sound.mp3');
+notificationSound.volume = 0.5;
+
+function playNotificationSound() {
+    notificationSound.currentTime = 0;
+    notificationSound.play().catch(console.warn);
+}

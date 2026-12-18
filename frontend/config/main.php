@@ -77,6 +77,9 @@ return [
                 '<language:(en|ru|am)>/student/communications' => 'student/communications',
 //                '<language:(en|ru|am)>/student/notifications' => 'student/notifications',
 
+                '<language:(en|ru|am)>/get-conversations/<conversationId>' => 'conversation/get-conversations',
+                '<language:(en|ru|am)>/remove-conversation/<conversationId>' => 'conversation/remove-conversation',
+                '<language:(en|ru|am)>/get-user-conversations' => 'conversation/get-user-conversations',
                 '<language:(en|ru|am)>/communications' => 'conversation/communications',
                 '<language:(en|ru|am)>/send-message' => 'conversation/send-message',
                 '<language:(en|ru|am)>/remove-message' => 'conversation/remove-message',

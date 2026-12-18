@@ -73,7 +73,7 @@ class ConversationController extends MyController
         return $this->render('//conversation/communications',
             [
                 'conversations' => $conversations,
-                'conversationId' => $conversationId,
+                'conversationId' => $conversationId ?? 0,
                 'currentConversation' => $currentConversation,
                 'messages' => array_reverse($messages)
             ]
@@ -217,6 +217,7 @@ class ConversationController extends MyController
 
     public function actionFindUser()
     {
+
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
 
         $obj = new stdClass();
@@ -225,6 +226,11 @@ class ConversationController extends MyController
         $obj->messageObj = null;
         $obj->errors = [];
         $obj->users = [];
+
+        if (!UserRoles::isTeacher()) {
+            $obj->success = false;
+            return $obj;
+        }
 
         $key = Yii::$app->request->post('key');
 
@@ -286,6 +292,11 @@ class ConversationController extends MyController
         $obj->message = "";
         $obj->messageObj = null;
         $obj->errors = [];
+
+        if (!UserRoles::isTeacher()) {
+            $obj->success = false;
+            return $obj;
+        }
 
         $userId = Yii::$app->request->post('userId');
 
@@ -376,6 +387,91 @@ class ConversationController extends MyController
         }
 
         return $obj;
+    }
+
+    public function actionGetConversations($conversationId)
+    {
+        $messages = [];
+
+        $currentConversation = Conversations::find()
+            ->innerJoin('conversation_members cm', 'cm.conversation_id = conversations.id')
+            ->where(['conversations.id' => intval($conversationId), 'cm.user_id' => Yii::$app->user->id])
+            ->one();
+
+        if (isset($conversationId)) {
+            $messages = Messages::find()->where(['conversation_id' => $currentConversation->id])->limit(15)->orderBy(['created_at' => SORT_DESC])->all();
+        }
+
+        return $this->renderPartial('//conversation/partial/messages', [
+            'messages' => $messages,
+            'currentConversation' => $currentConversation,
+            'conversationId' => $conversationId
+        ]);
+    }
+
+    public function actionRemoveConversation($conversationId)
+    {
+
+        Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
+
+        $obj = new stdClass();
+        $obj->success = true;
+        $obj->message = "";
+        $obj->messageObj = null;
+        $obj->errors = [];
+
+
+        try {
+
+            $currentConversation = Conversations::find()
+                ->where(['id' => intval($conversationId), 'created_by' => Yii::$app->user->id])
+                ->one();
+
+            $messages = Messages::find()->where(
+                [
+                    'conversation_id' => intval($conversationId)
+                ]
+            )->all();
+
+            if ($messages) {
+
+                foreach ($messages as $message) {
+                    if ($message->files) {
+                        foreach ($message->files as $file) {
+                            if (is_file(Yii::getAlias('@frontend/web' . $file->file))) {
+                                unlink(Yii::getAlias('@frontend/web' . $file->file));
+                            }
+                        }
+                    }
+                }
+
+                $message->delete();
+            }
+
+            $currentConversation->delete();
+
+        } catch (\Exception $e) {
+
+        }
+        return $currentConversation;
+    }
+
+
+    public function actionGetUserConversations()
+    {
+
+        $conversations = Conversations::find()
+            ->innerJoin('conversation_members cm', 'cm.user_id = ' . Yii::$app->user->id . ' AND cm.conversation_id = conversations.id')
+            ->where(['status' => StatusList::STATUS_ACTIVE])
+            ->orderBy(['title' => SORT_ASC])
+            ->all();
+
+        return $this->renderPartial('partial/conversations',
+            [
+                'conversations' => $conversations ?? [],
+            ]
+        );
+
     }
 
 }

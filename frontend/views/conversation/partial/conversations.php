@@ -1,11 +1,14 @@
 <?php foreach ($conversations as $conversation): ?>
 
-    <?php if ($conversationId == $conversation->id): ?>
-        <?= \yii\helpers\Html::hiddenInput('conversationId', $conversation->id, ['id' => 'conversationId']) ?>
-    <?php endif; ?>
+    <a class="converation-item list-item <?= ($conversationId ?? 0) == $conversation->id ? 'active' : '' ?> "
+       href="/am/communications?conversationId=<?= $conversation->id ?>" data-id="<?= $conversation->id ?>">
 
-    <a class="list-item <?= $conversationId == $conversation->id ? 'active' : '' ?>"
-       href="/am/communications?conversationId=<?= $conversation->id ?>">
+        <?php if ($conversation->type == \common\models\Conversations::TYPE_PRIVATE): ?>
+            <i class="fas fa-times-circle remove-conversation-message remove-conversation-item"
+               onclick="removePrivateChat(this,<?= $conversation->id ?>)"></i>
+        <?php endif; ?>
+
+
         <?= $conversation->title ?>
     </a>
 

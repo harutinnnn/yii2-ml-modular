@@ -2,6 +2,7 @@
 
 namespace common\components;
 
+use common\models\User;
 use Yii;
 
 class UserRoles
@@ -39,8 +40,17 @@ class UserRoles
             $roleName = I18n::translate(UserRoles::ADMINISTRATIVE_STAFF);
         }
 
-
         return $roleName;
+    }
+
+    public static function isTeacher(): bool
+    {
+
+        $userId = Yii::$app->user->id;
+        $user = User::findOne($userId);
+
+        return $user->is_teacher ?? false;
+
     }
 
 }

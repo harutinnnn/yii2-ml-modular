@@ -7,6 +7,7 @@ use backend\modules\news\models\EventMemberRegistrationsSearch;
 use backend\modules\news\models\EventsForm;
 use backend\modules\news\models\EventsSearch;
 use common\components\EntityTypes;
+use common\components\I18n;
 use common\models\ActionLogs;
 use common\models\EventMediaFiles;
 use common\models\EventMemberRegistrations;
@@ -87,7 +88,29 @@ class EventsController extends Controller
 
         $changedValues = $form->attributes;
 
+
         if ($form->load(Yii::$app->request->post()) && $form->save()) {
+
+            $isChangeEventData = false;
+            $changedEventData = '';
+
+            if ($changedValues['date'] != $form->date) {
+                $isChangeEventData = true;
+            }
+
+            if ($changedValues['time'] != $form->time) {
+                $isChangeEventData = true;
+            }
+
+            if ($isChangeEventData) {
+
+                $eventApplicants = EventMemberRegistrations::find()->where(['event_id' => $id])->all();
+
+                foreach ($eventApplicants as $eventApplicant) {
+                    (new \frontend\models\EventUserRegistration)->EventDataChangedRequest($eventApplicant);
+                }
+            }
+
 
             ActionLogs::log(
                 ActionLogs::ACTION_UPDATE,
@@ -123,6 +146,8 @@ class EventsController extends Controller
         );
 
         $form->delete();
+
+        //TODO send each event applicant event cancellation
 
         Yii::$app->session->setFlash('success', 'Events deleted.');
 
@@ -228,6 +253,7 @@ class EventsController extends Controller
             'event_id' => $event_id, 'id' => $id]);
         $oldStatus = $model->status;
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
+
             Yii::$app->session->setFlash('success', 'Events updated.');
 
             if ($oldStatus != $model->status && $model->status == EventMemberRegistrations::STATUS_ACCEPTED) {

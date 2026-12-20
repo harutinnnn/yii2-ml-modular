@@ -15,6 +15,8 @@ use yii\db\ActiveRecord;
  * @property string $registration_close_date
  * @property int $created_at
  * @property int $updated_at
+ * @property int $past_24_hour
+ * @property int $past_1_hour
  *
  * @property EventsMl[] $translations
  */
@@ -39,9 +41,10 @@ class Events extends ActiveRecord
     public function rules(): array
     {
         return [
-            [['status','date','time'], 'required'],
-            [['status','event_places'], 'integer'],
-            [['image','date','time'], 'string', 'max' => 255],
+            [['status', 'date', 'time'], 'required'],
+            [['status', 'event_places', 'past_24_hour', 'past_1_hour'], 'integer'],
+            [['past_1_hour', 'past_1_hour'], 'default', 'value' => 0],
+            [['image', 'date', 'time'], 'string', 'max' => 255],
             [['status'], 'in', 'range' => array_keys(self::statusOptions())],
         ];
     }
@@ -58,6 +61,8 @@ class Events extends ActiveRecord
             'registration_close_date' => \Yii::t('app', 'Registration close date'),
             'created_at' => \Yii::t('app', 'Created At'),
             'updated_at' => \Yii::t('app', 'Updated At'),
+            'past_24_hour' => \Yii::t('app', 'past_24_hour'),
+            'past_1_hour' => \Yii::t('app', 'past_1_hour'),
         ];
     }
 

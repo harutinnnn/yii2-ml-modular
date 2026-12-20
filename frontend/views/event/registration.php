@@ -12,7 +12,7 @@ $this->registerCssFile("/css/spec-modules.css");
 
 $userType = Yii::$app->session->get('userType');
 
-if($userType == UserRoles::ADMINISTRATIVE_STAFF){
+if ($userType == UserRoles::ADMINISTRATIVE_STAFF) {
     $userType = 'teacher';
 }
 
@@ -77,7 +77,14 @@ if($userType == UserRoles::ADMINISTRATIVE_STAFF){
 
 
             <?php if ($event->event_places > 0): ?>
-                <strong><?= ($event->event_places - $applicantsCount) . '/' . $event->event_places ?> տեղ</strong>
+                <?php
+//                $freePlaces = $event->event_places - $applicantsCount;
+                $freePlaces = $applicantsCount;
+                if ($freePlaces > $event->event_places) {
+                    $freePlaces = $event->event_places;
+                }
+                ?>
+                <strong><?= $freePlaces . '/' . $event->event_places ?> տեղ</strong>
 
             <?php else: ?>
 
@@ -90,78 +97,90 @@ if($userType == UserRoles::ADMINISTRATIVE_STAFF){
     </section>
 
     <section class="module-section">
+
         <?php if (
-                $event->event_places == 0 ||
-                ($event->event_places > 0 && $event->event_places - $applicantsCount > 0)
+                ($event->event_places > 0 && $event->event_places - $applicantsCount == 0)
         ): ?>
-
-
-            <?php $form = ActiveForm::begin([
-                    'options' => [
-                            'class' => '',
-                    ],
-                    'fieldConfig' => [
-                            'template' => "{input}\n{hint}\n{error}",
-                            'options' => [
-                                    'class' => 'field-wrapper',
-                            ],
-                    ]
-            ]); ?>
-
-            <div class="form-grid">
-
-                <div class="d-none">
-                    <?= $form->field($model, 'event_id')->hiddenInput()->label(false) ?>
-                </div>
-                <label class="field">
-                    <?= I18n::translate('name') ?>
-                    <?= $form->field($model, 'first_name')->textInput()->label(false) ?>
-                </label>
-
-                <label class="field">
-                    <?= I18n::translate('surname') ?>
-                    <?= $form->field($model, 'last_name')->textInput()->label(false) ?>
-                </label>
-
-                <label class="field">
-                    <?= I18n::translate('email') ?>
-                    <?= $form->field($model, 'email')->textInput()->label(false) ?>
-                </label>
-
-                <label class="field">
-                    <?= I18n::translate('phone') ?>
-                    <?= $form->field($model, 'phone')->textInput()->label(false) ?>
-                </label>
-
-            </div>
-            <label>
-                <?=
-                $form->field(
-                        $model, 'consent_to_the_processing_of_my_personal_data')
-                        ->checkbox(
-                                [
-                                        'label' => I18n::translate('consent_to_the_processing_of_my_personal_data')
-                                ]
-                        )
-                ?>
-            </label>
-            <p>
-                <button class="btn" type="submit"><?= I18n::translate('register') ?></button>
-            </p>
-            <?php if (Yii::$app->session->hasFlash('success_registered')): ?>
-                <div class="notice">
-                    <?= I18n::translate('event_registration_success_message') ?>
-                </div>
-            <?php endif; ?>
-
-            <?php ActiveForm::end(); ?>
-        <?php else: ?>
 
             <div class="notice">
                 <?= I18n::translate('all_places_for_thie_event_already_taken') ?>
             </div>
 
         <?php endif; ?>
+
+
+        <?php $form = ActiveForm::begin([
+                'options' => [
+                        'class' => '',
+                ],
+                'fieldConfig' => [
+                        'template' => "{input}\n{hint}\n{error}",
+                        'options' => [
+                                'class' => 'field-wrapper',
+                        ],
+                ]
+        ]); ?>
+
+        <div class="form-grid">
+
+            <div class="d-none">
+                <?= $form->field($model, 'event_id')->hiddenInput()->label(false) ?>
+            </div>
+            <label class="field">
+                <?= I18n::translate('name') ?>
+                <?= $form->field($model, 'first_name')->textInput()->label(false) ?>
+            </label>
+
+            <label class="field">
+                <?= I18n::translate('surname') ?>
+                <?= $form->field($model, 'last_name')->textInput()->label(false) ?>
+            </label>
+
+            <label class="field">
+                <?= I18n::translate('email') ?>
+                <?= $form->field($model, 'email')->textInput()->label(false) ?>
+            </label>
+
+            <label class="field">
+                <?= I18n::translate('phone') ?>
+                <?= $form->field($model, 'phone')->textInput()->label(false) ?>
+            </label>
+
+        </div>
+        <label>
+            <?=
+            $form->field(
+                    $model, 'consent_to_the_processing_of_my_personal_data')
+                    ->checkbox(
+                            [
+                                    'label' => I18n::translate('consent_to_the_processing_of_my_personal_data')
+                            ]
+                    )
+            ?>
+        </label>
+        <p>
+            <button class="btn" type="submit"><?= I18n::translate('register') ?></button>
+        </p>
+        <?php if (Yii::$app->session->hasFlash('success_registered')): ?>
+            <div class="notice">
+                <?= I18n::translate('event_registration_success_message') ?>
+            </div>
+        <?php endif; ?>
+
+        <?php ActiveForm::end(); ?>
+
+        <!--        --><?php //if (
+        //                $event->event_places == 0 ||
+        //                ($event->event_places > 0 && $event->event_places - $applicantsCount > 0)
+        //        ): ?>
+        <!---->
+        <!--        --><?php //else: ?>
+        <!---->
+        <!--            <div class="notice">-->
+        <!--                --><?php //= I18n::translate('all_places_for_thie_event_already_taken') ?>
+        <!--            </div>-->
+        <!---->
+        <!--        --><?php //endif; ?>
 
     </section>
 </main>

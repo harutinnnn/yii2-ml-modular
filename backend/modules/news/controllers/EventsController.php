@@ -201,6 +201,7 @@ class EventsController extends Controller
         return $this->render('applicants', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
+            'event' => Events::findOne($id),
             'id' => $id
         ]);
     }

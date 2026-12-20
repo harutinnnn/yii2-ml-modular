@@ -26,6 +26,7 @@ class EventMemberRegistrations extends \yii\db\ActiveRecord
     const STATUS_SEND = 0;
     const STATUS_ACCEPTED = 1;
     const STATUS_DELETED = 2;
+    const STATUS_WAITING = 3;
 
     public function behaviors()
     {
@@ -110,6 +111,7 @@ class EventMemberRegistrations extends \yii\db\ActiveRecord
             self::STATUS_SEND => I18n::translate('sent'),
             self::STATUS_ACCEPTED => I18n::translate('accepted'),
             self::STATUS_DELETED => I18n::translate('deleted'),
+            self::STATUS_WAITING => I18n::translate('waiting'),
         ];
     }
 

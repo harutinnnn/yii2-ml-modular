@@ -37,11 +37,17 @@ class EventController extends MyController
 
         $query = Events::find()
             ->innerJoin(EventsMl::tableName(), EventsMl::tableName() . '.events_id = ' . Events::tableName() . '.id AND ' . EventsMl::tableName() . '.lang = "' . \Yii::$app->globalData->lang . '"')
-            ->where(['status' => Events::STATUS_PUBLISHED])
+            ->where([
+                'status' => Events::STATUS_PUBLISHED,
+            ])
             ->orderBy(['id' => SORT_ASC]);
 
         if ($date) {
             $query->andWhere(['date' => $date]);
+        } else {
+            $query->andWhere([
+                '>=', 'date', date('Y-m-d')
+            ]);
         }
 
         $dataProvider = new ActiveDataProvider([
@@ -90,7 +96,7 @@ class EventController extends MyController
                 EventsMl::tableName(),
                 EventsMl::tableName() . '.events_id = ' . Events::tableName() . '.id'
             )
-            ->where([Events::tableName() . '.id' => intval($id),'status' => Events::STATUS_PUBLISHED])
+            ->where([Events::tableName() . '.id' => intval($id), 'status' => Events::STATUS_PUBLISHED])
             ->createCommand()
             ->queryAll();
 

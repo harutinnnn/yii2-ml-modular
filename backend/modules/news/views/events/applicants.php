@@ -6,14 +6,16 @@
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
 use common\components\ExportTools;
-use common\components\StatusList;
 use common\models\EventMemberRegistrations;
-use common\models\Events;
+use common\models\TranslationModel;
 use yii\grid\ActionColumn;
 use yii\grid\GridView;
 use yii\helpers\Html;
 
 $this->title = \Yii::t('app', 'Event applicants');
+if (isset($event) && $event != null) {
+    $this->title .= "\r\n" . TranslationModel::getTranslation($event, 'en');
+}
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 
@@ -38,10 +40,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             'last_name',
                             'email',
                             'phone',
-                            [
-                                    'attribute' => 'event',
-                                    'value' => static fn($model) => $model->event->getDisplayTitle(),
-                            ],
+
                             [
                                     'attribute' => 'status',
                                     'filter' => EventMemberRegistrations::getStatsList(),

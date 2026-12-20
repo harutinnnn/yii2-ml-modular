@@ -9,6 +9,10 @@ use common\models\TranslationModel;
 
 $body = TranslationModel::getTranslation($emailContent, Yii::$app->globalData->lang, 'text');
 
+if (isset($waiting) && $waiting) {
+    $body = '<p><strong>' . I18n::translate('event_waiting_status_text') . '</strong></p>' . ' ' . $body;
+}
+
 $body = I18n::findReplace($body, [
         '{{first_name}}' => $model->first_name . ' ' . $model->last_name,
         '{{event_name}}' => TranslationModel::getTranslation($event, Yii::$app->globalData->lang),
@@ -16,6 +20,7 @@ $body = I18n::findReplace($body, [
         '{{event_time}}' => $event->time,
         '{{event_location}}' => TranslationModel::getTranslation($event, Yii::$app->globalData->lang, 'place'),
 ]);
+
 
 ?>
 

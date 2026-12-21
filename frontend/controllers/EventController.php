@@ -145,8 +145,14 @@ class EventController extends MyController
 
         $event = Events::findOne(intval($eventId));
 
+
+        if ($event->registration_closed) {
+            return $this->redirect('/' . Yii::$app->globalData->lang . '/events/view/' . $eventId);
+        }
         if (empty($event)) {
             return $this->redirect('/' . Yii::$app->globalData->lang . '/events');
+        } else if ($event->registration_close_date < date('Y-m-d H:i:s')) {
+            return $this->redirect('/' . Yii::$app->globalData->lang . '/events/view/' . $eventId);
         }
 
         $model = new EventUserRegistration();

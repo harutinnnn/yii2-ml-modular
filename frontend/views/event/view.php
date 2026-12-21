@@ -18,7 +18,7 @@ $this->registerJsFile('https://cdn.jsdelivr.net/npm/lightbox3@1.4.0/dist/lightbo
 ?>
 <section class="inner-section">
     <div class="wrap event-detail-grid">
-        <?php if ($eventItem): ?>
+        <?php if (isset($eventItem) && $eventItem): ?>
 
             <article>
                 <div class="eyebrow red"><?= TranslationModel::getTranslation($eventItem, Yii::$app->globalData->lang, 'topic') ?></div>
@@ -52,13 +52,13 @@ $this->registerJsFile('https://cdn.jsdelivr.net/npm/lightbox3@1.4.0/dist/lightbo
             <aside>
                 <div class="event-info">
                     <div>
-                        <strong>Ամսաթիվ</strong>
+                        <strong><?= I18n::translate('date') ?></strong>
                         <?= date('d', strtotime($eventItem->date)) ?>
                         <?= DateHelper::getMonth($eventItem->date, Yii::$app->globalData->lang) ?>,
                         <?= date('Y', strtotime($eventItem->date)) ?>
                     </div>
                     <div>
-                        <strong>Ժամ</strong>
+                        <strong><?= I18n::translate('time') ?></strong>
                         <?= $eventItem->time ?>
                     </div>
                     <div>
@@ -73,11 +73,17 @@ $this->registerJsFile('https://cdn.jsdelivr.net/npm/lightbox3@1.4.0/dist/lightbo
                         <strong><?= I18n::translate('contact') ?></strong>
                         <?= TranslationModel::getTranslation($eventItem, Yii::$app->globalData->lang, 'contact') ?>
                     </div>
-                    <a href="/<?= Yii::$app->globalData->lang ?>/events/registration/<?= $eventItem->id ?>">
-                        <button class="btn-red" style="width:100%;margin-top:20px">
-                            <?= I18n::translate('register_to_participate') ?>
-                        </button>
-                    </a>
+
+                    <?php if (!$eventItem->registration_closed): ?>
+                        <?php if ($eventItem->registration_close_date > date('Y-m-d H:i:s')): ?>
+
+                            <a href="/<?= Yii::$app->globalData->lang ?>/events/registration/<?= $eventItem->id ?>">
+                                <button class="btn-red" style="width:100%;margin-top:20px">
+                                    <?= I18n::translate('register_to_participate') ?>
+                                </button>
+                            </a>
+                        <?php endif; ?>
+                    <?php endif; ?>
                 </div>
             </aside>
         <?php else: ?>

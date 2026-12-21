@@ -13,7 +13,7 @@ class EventsSearch extends Events
     public function rules(): array
     {
         return [
-            [['id', 'status'], 'integer'],
+            [['id', 'status','registration_closed'], 'integer'],
             [['title'], 'safe'],
         ];
     }
@@ -46,7 +46,8 @@ class EventsSearch extends Events
 
         $query->andFilterWhere([
             'p.id' => $this->id,
-            'p.status' => $this->status
+            'p.status' => $this->status,
+            'p.registration_closed' => $this->registration_closed
         ]);
 
         $query->andFilterWhere(['like', 't.title', $this->title]);

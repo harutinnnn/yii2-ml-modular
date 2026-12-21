@@ -15,6 +15,7 @@ class EventsForm extends Model
     public $id;
     public ?Events $events = null;
     public int $status = Events::STATUS_PUBLISHED;
+    public int $registration_closed = Events::STATUS_PENDING;
     public string|null $date = null;
     public string|null $registration_close_date = null;
     public string|null $time = null;
@@ -34,6 +35,7 @@ class EventsForm extends Model
 
             $this->id = (int)$this->events->id;
             $this->status = (int)$this->events->status;
+            $this->registration_closed = (int)$this->events->registration_closed;
             $this->date = (string)$this->events->date;
             $this->registration_close_date = (string)$this->events->registration_close_date;
             $this->time = (string)$this->events->time;
@@ -63,7 +65,7 @@ class EventsForm extends Model
     {
         return [
             [['status', 'date', 'time'], 'required'],
-            [['status','event_places'], 'integer'],
+            [['status','event_places','registration_closed'], 'integer'],
             [['date', 'time','registration_close_date'], 'string'],
             [['status'], 'in', 'range' => array_keys(Events::statusOptions())],
             [['translations'], 'safe'],
@@ -76,6 +78,7 @@ class EventsForm extends Model
     {
         return [
             'status' => \Yii::t('app', 'Status'),
+            'registration_closed' => \Yii::t('app', 'registration_closed'),
             'date' => \Yii::t('app', 'Date'),
             'registration_close_date' => \Yii::t('app', 'Registration close date'),
             'event_places' => \Yii::t('app', 'Event places'),
@@ -132,6 +135,7 @@ class EventsForm extends Model
 
         $events = $this->events ?? new Events();
         $events->status = $this->status;
+        $events->registration_closed = $this->registration_closed;
         $events->date = $this->date;
         $events->registration_close_date = $this->registration_close_date;
         $events->time = $this->time;

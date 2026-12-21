@@ -24,9 +24,14 @@ class StatusList
             self::STATUS_PUBLISHED => \Yii::t('app', 'Published'),
         ];
 
-//        if ($status === null) {
-//            return $statuses;
-//        }
+        return $statuses[$status] ?? \Yii::t('app', 'Unknown');
+    }
+    public static function getOpenClosedLabel($status = null): string
+    {
+        $statuses = [
+            self::STATUS_DELETED => \Yii::t('app', 'open'),
+            self::STATUS_PUBLISHED => \Yii::t('app', 'closed'),
+        ];
 
         return $statuses[$status] ?? \Yii::t('app', 'Unknown');
     }
@@ -36,6 +41,13 @@ class StatusList
         return [
             self::STATUS_PENDING => \Yii::t('app', 'Pending'),
             self::STATUS_PUBLISHED => \Yii::t('app', 'Published'),
+        ];
+    }
+    public static function statusOpenClosed(): array
+    {
+        return [
+            self::STATUS_DELETED => \Yii::t('app', 'open'),
+            self::STATUS_PUBLISHED => \Yii::t('app', 'closed'),
         ];
     }
 

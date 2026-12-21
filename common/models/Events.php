@@ -17,6 +17,7 @@ use yii\db\ActiveRecord;
  * @property int $updated_at
  * @property int $past_24_hour
  * @property int $past_1_hour
+ * @property int $registration_closed
  *
  * @property EventsMl[] $translations
  */
@@ -42,7 +43,7 @@ class Events extends ActiveRecord
     {
         return [
             [['status', 'date', 'time'], 'required'],
-            [['status', 'event_places', 'past_24_hour', 'past_1_hour'], 'integer'],
+            [['status','registration_closed', 'event_places', 'past_24_hour', 'past_1_hour'], 'integer'],
             [['past_1_hour', 'past_1_hour'], 'default', 'value' => 0],
             [['image', 'date', 'time'], 'string', 'max' => 255],
             [['status'], 'in', 'range' => array_keys(self::statusOptions())],
@@ -54,6 +55,7 @@ class Events extends ActiveRecord
         return [
             'id' => \Yii::t('app', 'ID'),
             'status' => \Yii::t('app', 'Status'),
+            'registration_closed' => \Yii::t('app', 'registration_closed'),
             'image' => \Yii::t('app', 'Image'),
             'date' => \Yii::t('app', 'Date'),
             'time' => \Yii::t('app', 'Time'),

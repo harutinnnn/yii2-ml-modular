@@ -6,6 +6,7 @@
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
 use common\components\ExportTools;
+use common\components\StatusList;
 use yii\grid\ActionColumn;
 use yii\grid\GridView;
 use yii\helpers\Html;
@@ -40,8 +41,13 @@ $this->params['breadcrumbs'][] = $this->title;
                             'time',
                             [
                                     'attribute' => 'status',
-                                    'filter' => \common\models\Events::statusOptions(),
+                                    'filter' => StatusList::statusOptionsShort(),
                                     'value' => static fn($model) => $model->getStatusLabel(),
+                            ],
+                            [
+                                    'attribute' => 'registration_closed',
+                                    'filter' => StatusList::statusOpenClosed(),
+                                    'value' => static fn($model) => StatusList::getOpenClosedLabel($model->registration_closed),
                             ],
                             [
                                     'class' => ActionColumn::class,

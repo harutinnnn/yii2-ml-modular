@@ -26,7 +26,15 @@ $csrfToken = Yii::$app->request->csrfToken;
 
     <div class="card card-primary">
         <div class="card-body">
-            <?= $form->field($model, 'status')->dropDownList(StatusList::statusOptionsShort()) ?>
+            <div class="row">
+
+                <div class="col-md-6">
+                    <?= $form->field($model, 'status')->dropDownList(StatusList::statusOptionsShort()) ?>
+                </div>
+                <div class="col-md-6">
+                    <?= $form->field($model, 'registration_closed')->dropDownList(StatusList::statusOpenClosed()) ?>
+                </div>
+            </div>
 
 
             <div class="row">
@@ -43,7 +51,7 @@ $csrfToken = Yii::$app->request->csrfToken;
                                     'autoclose' => true,
                                     'todayHighlight' => true,
                                     'minView' => 2, // Date only, hide time selection
-                                    'startDate' => '1950-01-01',
+                                    'startDate' => date('Y-m-d'),
                                     'endDate' => '2050-12-31',
                             ],
                     ]) ?>
@@ -71,8 +79,9 @@ $csrfToken = Yii::$app->request->csrfToken;
                                     'autoclose' => true,
                                     'todayHighlight' => true,
                                     'showMeridian' => false,
-                                    'minuteStep' => 5,
-                                    'startDate' => '1950-01-01',
+                                    'minuteStep' => 10,
+                                    'minView' => 1,
+                                    'startDate' =>  date('Y-m-d'),
                                     'endDate' => '2050-12-31',
                             ],
                     ]) ?>

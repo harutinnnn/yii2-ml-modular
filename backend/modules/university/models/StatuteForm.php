@@ -32,7 +32,7 @@ class StatuteForm extends Model
         if ($this->statute !== null) {
             $this->id = (int)$statute->id;
             $this->status = (int)$this->statute->status;
-            $this->type = (int)$this->statute->type;
+            $this->type = (string)$this->statute->type;
             $this->file = (string)$this->statute->file;
             foreach ($this->statute->translations as $translation) {
                 $this->translations[$translation->lang] = [

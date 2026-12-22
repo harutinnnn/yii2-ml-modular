@@ -143,19 +143,19 @@ class Statute extends \yii\db\ActiveRecord
                 return self::TYPE_QUALITY_ASSURANCE_SYSTEM;
                 break;
             case 'reports':
-                return self::TYPE_INTERNATIONAL_ACCREDITATION;
+                return self::TYPE_REPORTS;
                 break;
             case 'international-accreditation':
-                return self::TYPE_BUDGET_AND_REPORTS;
+                return self::TYPE_INTERNATIONAL_ACCREDITATION;
                 break;
             case 'budget-and-reports':
-                return self::TYPE_PROCUREMENT;
+                return self::TYPE_BUDGET_AND_REPORTS;
                 break;
             case 'contact-procurement':
-                return self::TYPE_JOB_VACANCIES;
+                return self::TYPE_PROCUREMENT;
                 break;
             case 'jobs':
-                return self::TYPE_STATUTE;
+                return self::TYPE_JOB_VACANCIES;
                 break;
             default:
                 return false;

@@ -14,9 +14,8 @@ $this->params['breadcrumbs'][] = $this->title;
 
 /** @var backend\modules\news\models\EventsForm $model */
 
-use common\components\StatusList;
+
 use common\models\EventMemberRegistrations;
-use common\models\Events;
 use yii\bootstrap4\ActiveForm;
 use yii\bootstrap4\Html;
 

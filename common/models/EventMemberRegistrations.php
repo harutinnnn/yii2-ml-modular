@@ -110,7 +110,7 @@ class EventMemberRegistrations extends \yii\db\ActiveRecord
         return [
             self::STATUS_SEND => I18n::translate('sent'),
             self::STATUS_ACCEPTED => I18n::translate('accepted'),
-            self::STATUS_DELETED => I18n::translate('deleted'),
+            self::STATUS_DELETED => I18n::translate('Deleted'),
             self::STATUS_WAITING => I18n::translate('waiting'),
         ];
     }

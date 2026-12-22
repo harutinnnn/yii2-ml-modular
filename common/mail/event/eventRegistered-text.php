@@ -1,5 +1,6 @@
 <?php
 
+use common\components\DynamicFormDataHelper;
 use common\components\I18n;
 use common\models\TranslationModel;
 
@@ -13,18 +14,8 @@ if (isset($waiting) && $waiting) {
     $body = I18n::translate('event_waiting_status_text') . ' ' . $body;
 }
 
-$name = false;
+$name = DynamicFormDataHelper::getApplicantName($model->eventRegitrationFormDatas);
 
-if (isset($formData->first_name)) {
-    $name = $formData->first_name;
-}
-if (isset($formData->last_name)) {
-    $name .= (' ' . $formData->last_name);
-}
-
-if (!$name && isset($formData->name)) {
-    $name = $formData->name;
-}
 
 
 $body = I18n::findReplace($body, [

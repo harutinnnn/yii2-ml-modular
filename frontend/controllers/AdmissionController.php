@@ -19,6 +19,8 @@ use frontend\models\StudentRegistrationForm;
 use Yii;
 use yii\db\Exception;
 use yii\helpers\ArrayHelper;
+use yii\helpers\FileHelper;
+use yii\web\UploadedFile;
 
 /**
  * Site controller
@@ -195,11 +197,20 @@ class AdmissionController extends MyController
     public function actionStudentRegistration()
     {
 
+        //user_additional_data
         $studentRegistrationForm = new StudentRegistrationForm();
 
-        if ($studentRegistrationForm->load(Yii::$app->request->post()) && $studentRegistrationForm->validate()) {
+        $submitted = $studentRegistrationForm->load(Yii::$app->request->post());
+
+        if ($submitted) {
+            $studentRegistrationForm->uploadFile = UploadedFile::getInstance($studentRegistrationForm, 'uploadFile');
+        }
+
+        if ($submitted && $studentRegistrationForm->validate()) {
 
             $transaction = Yii::$app->db->beginTransaction();
+            $identityDocumentPath = null;
+            $registrationCommitted = false;
 
             try {
 
@@ -235,10 +246,23 @@ class AdmissionController extends MyController
                     $additional->last_name = $studentRegistrationForm->surname;
                     $additional->phone = $studentRegistrationForm->phone;
                     $additional->user_id = $user->id;
-                    $additional->faculty = '0';
-                    $additional->chair = '0';
+                    $additional->faculty = null;
+                    $additional->chair = null;
+
+                    $directory = Yii::getAlias('@frontend/web/uploads/identity-documents');
+                    if (!FileHelper::createDirectory($directory, 0700)) {
+                        throw new \RuntimeException('Unable to create the identity document directory.');
+                    }
+
+                    $filename = Yii::$app->security->generateRandomString(32) . '.' . strtolower($studentRegistrationForm->uploadFile->extension);
+                    $identityDocumentPath = $directory . '/' . $filename;
+                    if (!$studentRegistrationForm->uploadFile->saveAs($identityDocumentPath)) {
+                        throw new \RuntimeException('Unable to save the identity document.');
+                    }
+                    $additional->identity_document = '/uploads/identity-documents/' . $filename;
 
                     if (!$additional->save()) {
+
                         $transaction->rollBack();
                         throw new Exception("Some thing get wrong [UserAdditionalData]");
                     } else {
@@ -256,6 +280,7 @@ class AdmissionController extends MyController
 
                         $transaction->commit();
 
+                        $registrationCommitted = true;
                         $userAdmissionData->sendAdminForRegisterStudent($user, $additional, $pass);
 
                         //TODO send emai to admin?
@@ -272,7 +297,12 @@ class AdmissionController extends MyController
 
             } catch (\Throwable $e) {
 
-                $transaction->rollBack();
+                if ($transaction->isActive) {
+                    $transaction->rollBack();
+                }
+                if (!$registrationCommitted && $identityDocumentPath !== null && is_file($identityDocumentPath)) {
+                    unlink($identityDocumentPath);
+                }
                 throw $e; // or handle the error appropriately
             }
         }

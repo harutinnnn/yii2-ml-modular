@@ -32,6 +32,7 @@ use Yii;
  * @property string|null $teacher_work_experience
  * @property string|null $teacher_certificates
  * @property string|null $teacher_subjects_taught
+ * @property string|null $identity_document
  *
  * @property Statuses $studentStatus
  * @property User $user
@@ -63,7 +64,7 @@ class UserAdditionalData extends \yii\db\ActiveRecord
             [['dob'], 'safe'],
             [[
                 'first_name', 'last_name', 'middle_name', 'passport_details', 'faculty',
-                'teacher_language_proficiency', 'teacher_work_experience', 'teacher_certificates', 'teacher_subjects_taught',
+                'teacher_language_proficiency', 'teacher_work_experience', 'teacher_certificates', 'teacher_subjects_taught','identity_document'
             ], 'string', 'max' => 100],
             [['phone'], 'string', 'max' => 25],
             [['chair', 'profession'], 'string', 'max' => 150],

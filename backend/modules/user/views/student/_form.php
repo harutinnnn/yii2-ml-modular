@@ -130,6 +130,19 @@ use yii\widgets\ActiveForm;
                 </div>
             </div>
 
+            <div class="row">
+                <div class="col-md-12">
+
+                    <?php if (isset($model->additional->identity_document) && is_file(Yii::getAlias('@frontend/web' . $model->additional->identity_document))): ?>
+                        <a href="<?= $model->additional->identity_document ?>" target="_blank">
+                            <i class="fas fa-address-card"
+                               style="font-size:24px"></i> <?= Yii::t('app', 'identity_document') ?>
+                        </a>
+                    <?php endif; ?>
+
+                </div>
+            </div>
+
         </div>
     </div>
 

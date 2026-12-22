@@ -50,9 +50,16 @@ use yii\widgets\ActiveForm;
     </div>
 
     <?= Html::submitButton(I18n::translate('Մուտք գործել') . '→', ['class' => 'btn-red']) ?>
-    <a href="/<?= Yii::$app->globalData->lang ?>/forgot-password" style="font-size:12px;color:#8e1728">
-        <?= I18n::translate('forgot_your_password') ?>
-    </a>
+    <div class="flex">
+
+        <a href="/<?= Yii::$app->globalData->lang ?>/forgot-password" style="font-size:12px;color:#8e1728">
+            <?= I18n::translate('forgot_your_password') ?>
+        </a>
+
+        <a href="/<?= Yii::$app->globalData->lang ?>/student-registration" style="font-size:12px;color:#8e1728;margin-left: auto" >
+            <?= I18n::translate('student_registration') ?>
+        </a>
+    </div>
 
     <?php ActiveForm::end(); ?>
 </section>

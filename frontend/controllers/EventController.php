@@ -121,6 +121,7 @@ class EventController extends MyController
         } else {
 //            Yii::$app->globalData->setPageData('headerImage', '/images/editorial/campus-entrance.jpg');
         }
+        Yii::$app->globalData->setPageData('headerImage', '/images/editorial/campus-entrance.jpg');
 
 
         $universityMotion = Events::find()
@@ -176,7 +177,7 @@ class EventController extends MyController
             if ($model->registerMember($formData, $event)) {
 
                 Yii::$app->session->setFlash('success_registered');
-                return $this->redirect('/' . Yii::$app->globalData->lang . '/events/registration/' . $eventId.'#regitration-message');
+                return $this->redirect('/' . Yii::$app->globalData->lang . '/events/registration/' . $eventId . '#regitration-message');
 
             }
         }

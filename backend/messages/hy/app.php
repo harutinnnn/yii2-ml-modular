@@ -700,4 +700,5 @@ return [
     // Remaining backend interface text and form labels.
     'No Parent' => 'Առանց ծնող տարրի',
     'articles_and_books' => 'Հոդվածներ և գրքեր',
+    'identity_document'  => 'Անձը հաստատող փաստաթուղթ',
 ];

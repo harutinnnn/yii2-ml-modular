@@ -6,6 +6,7 @@
 use common\components\I18n;
 use yii\helpers\Html;
 use yii\widgets\ActiveForm;
+$this->registerCssFile("/css/spec-modules.css");
 
 $content = $this->context->pageData['content'];
 
@@ -13,8 +14,11 @@ $content = $this->context->pageData['content'];
     <section class="inner-section">
         <div class="wrap inner-grid-2">
             <div>
+
                 <?php if (Yii::$app->session->hasFlash('admission_successfully_sent')): ?>
-                    <div class="eyebrow red"><?= Yii::$app->session->getFlash('admission_successfully_sent') ?></div>
+                    <div class="notice">
+                        <?= Yii::$app->session->getFlash('admission_successfully_sent') ?>
+                    </div>
                 <?php endif; ?>
 
                 <div class="eyebrow red"><?= I18n::translate('applicant_form') ?></div>

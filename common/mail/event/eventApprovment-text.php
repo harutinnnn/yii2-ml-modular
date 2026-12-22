@@ -1,5 +1,6 @@
 <?php
 
+use common\components\DynamicFormDataHelper;
 use common\components\I18n;
 use common\models\TranslationModel;
 
@@ -9,12 +10,15 @@ use common\models\TranslationModel;
 
 $body = TranslationModel::getTranslation($emailContent, Yii::$app->globalData->lang, 'text');
 
+$name = DynamicFormDataHelper::getApplicantName($model->eventRegitrationFormDatas);
+
 $body = I18n::findReplace($body, [
-        '{{first_name}}' => $model->first_name . ' ' . $model->last_name,
+        '{{first_name}}' => $name,
         '{{event_name}}' => TranslationModel::getTranslation($event, Yii::$app->globalData->lang),
         '{{event_date}}' => $event->date,
         '{{event_time}}' => $event->time,
         '{{event_location}}' => TranslationModel::getTranslation($event, Yii::$app->globalData->lang, 'place'),
+    '{{contact_email}}' => '-',
 ]);
 
 

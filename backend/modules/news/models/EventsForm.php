@@ -2,6 +2,7 @@
 
 namespace backend\modules\news\models;
 
+use common\models\EventFormSchema;
 use common\models\Events;
 use common\models\EventsMl;
 use common\models\Language;
@@ -21,6 +22,7 @@ class EventsForm extends Model
     public string|null $time = null;
     public int|null $event_places = null;
     public ?string $image = null;
+    public ?string $registration_fields = null;
     public array $translations = [];
     public $imageFile = null;
 
@@ -55,7 +57,7 @@ class EventsForm extends Model
 
         foreach ($this->getLanguages() as $language) {
             $this->translations[$language->code] = array_merge(
-                ['title' => '', 'text' => '', 'place' => '', 'organiser' => '', 'contact' => '','topic' => ''],
+                ['title' => '', 'text' => '', 'place' => '', 'organiser' => '', 'contact' => '', 'topic' => ''],
                 $this->translations[$language->code] ?? []
             );
         }
@@ -65,8 +67,8 @@ class EventsForm extends Model
     {
         return [
             [['status', 'date', 'time'], 'required'],
-            [['status','event_places','registration_closed'], 'integer'],
-            [['date', 'time','registration_close_date'], 'string'],
+            [['status', 'event_places', 'registration_closed'], 'integer'],
+            [['date', 'time', 'registration_close_date'], 'string'],
             [['status'], 'in', 'range' => array_keys(Events::statusOptions())],
             [['translations'], 'safe'],
             [['translations'], 'validateTranslations', 'skipOnEmpty' => false],
@@ -125,7 +127,7 @@ class EventsForm extends Model
         return $translations;
     }
 
-    public function save(): bool
+    public function save($isCreate = true): bool
     {
         $this->imageFile = UploadedFile::getInstance($this, 'imageFile');
 
@@ -134,6 +136,9 @@ class EventsForm extends Model
         }
 
         $events = $this->events ?? new Events();
+        if ($isCreate) {
+            $events->registration_fields = json_encode(EventFormSchema::$defaultForm);
+        }
         $events->status = $this->status;
         $events->registration_closed = $this->registration_closed;
         $events->date = $this->date;

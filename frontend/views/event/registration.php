@@ -4,6 +4,7 @@ use common\components\I18n;
 use common\components\UrlHelper;
 use common\components\UserRoles;
 use common\models\TranslationModel;
+use yii\helpers\Html;
 use yii\widgets\ActiveForm;
 
 $this->params['hideMainHeader'] = true;
@@ -110,6 +111,7 @@ if ($userType == UserRoles::ADMINISTRATIVE_STAFF) {
 
 
         <?php $form = ActiveForm::begin([
+//                'id' => 'event-registration-form',
                 'options' => [
                         'class' => '',
                 ],
@@ -122,35 +124,80 @@ if ($userType == UserRoles::ADMINISTRATIVE_STAFF) {
         ]); ?>
 
         <div class="form-grid">
+            <?php foreach ($fields as $field): ?>
+                <label class="field">
+                    <?= I18n::translate($field['label']) ?>
+                    <?php
 
-            <div class="d-none">
-                <?= $form->field($model, 'event_id')->hiddenInput()->label(false) ?>
-            </div>
-            <label class="field">
-                <?= I18n::translate('name') ?>
-                <?= $form->field($model, 'first_name')->textInput()->label(false) ?>
-            </label>
+                    $name = $field['name'];
+                    $type = $field['type'];
+                    $label = $field['label'];
 
-            <label class="field">
-                <?= I18n::translate('surname') ?>
-                <?= $form->field($model, 'last_name')->textInput()->label(false) ?>
-            </label>
+                    $input = $form->field($modelReg, $name)
+                            ->label(I18n::translate($label));
 
-            <label class="field">
-                <?= I18n::translate('email') ?>
-                <?= $form->field($model, 'email')->textInput()->label(false) ?>
-            </label>
 
-            <label class="field">
-                <?= I18n::translate('phone') ?>
-                <?= $form->field($model, 'phone')->textInput()->label(false) ?>
-            </label>
+                    $options = [
+                            'placeholder' => I18n::translate($field['placeholder']) ?? '',
+                    ];
+
+
+                    if (isset($field['max_length'])) {
+                        $options['maxlength'] = $field['max_length'];
+                    }
+
+                    switch ($type) {
+
+                        case 'text':
+                            echo $input->textInput($options)->label(false);
+                            break;
+
+                        case 'textarea':
+                            echo $input->textarea(array_merge(
+                                    $options,
+                                    ['rows' => 5]
+                            ))->label(false);
+                            break;
+
+                        case 'email':
+                            echo $input->input('email', $options)->label(false);
+                            break;
+
+                        case 'phone':
+                            echo $input->input('tel', $options)->label(false);
+                            break;
+
+                        case 'number':
+
+                            $options['step'] = 'any';
+
+                            if (isset($field['min'])) {
+                                $options['min'] = $field['min'];
+                            }
+
+                            if (isset($field['max'])) {
+                                $options['max'] = $field['max'];
+                            }
+
+                            echo $input->input('number', $options)->label(false);
+                            break;
+
+                        case 'date':
+                            echo $input->input('date')->label(false);
+                            break;
+                    }
+
+                    ?>
+                </label>
+            <?php endforeach; ?>
+
 
         </div>
+
         <label>
             <?=
             $form->field(
-                    $model, 'consent_to_the_processing_of_my_personal_data')
+                    $modelReg, 'consent_to_the_processing_of_my_personal_data')
                     ->checkbox(
                             [
                                     'label' => I18n::translate('consent_to_the_processing_of_my_personal_data')
@@ -162,25 +209,15 @@ if ($userType == UserRoles::ADMINISTRATIVE_STAFF) {
             <button class="btn" type="submit"><?= I18n::translate('register') ?></button>
         </p>
         <?php if (Yii::$app->session->hasFlash('success_registered')): ?>
-            <div class="notice">
+            <div class="notice" id="regitration-message">
                 <?= I18n::translate('event_registration_success_message') ?>
             </div>
         <?php endif; ?>
 
+
+
         <?php ActiveForm::end(); ?>
 
-        <!--        --><?php //if (
-        //                $event->event_places == 0 ||
-        //                ($event->event_places > 0 && $event->event_places - $applicantsCount > 0)
-        //        ): ?>
-        <!---->
-        <!--        --><?php //else: ?>
-        <!---->
-        <!--            <div class="notice">-->
-        <!--                --><?php //= I18n::translate('all_places_for_thie_event_already_taken') ?>
-        <!--            </div>-->
-        <!---->
-        <!--        --><?php //endif; ?>
 
     </section>
 </main>

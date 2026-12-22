@@ -34,22 +34,21 @@ use yii\bootstrap4\Html;
                     <?= $form->field($model, 'status')->dropDownList(EventMemberRegistrations::getStatsList()) ?>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-6">
-                    <?= $form->field($model, "first_name")->textInput() ?>
-                </div>
-                <div class="col-md-6">
-                    <?= $form->field($model, "last_name")->textInput() ?>
-                </div>
-                <div class="col-md-6">
-                    <?= $form->field($model, "email")->textInput() ?>
-                </div>
-                <div class="col-md-6">
-                    <?= $form->field($model, "phone")->textInput() ?>
-                </div>
 
-
-            </div>
+            <?php if (isset($applicantFormData) && !empty($applicantFormData)): ?>
+                <?php foreach ($applicantFormData as $applicantFormDatum): ?>
+                    <div class="col-md-6">
+                        <div style="display: grid;grid-template-columns: 1fr 3fr">
+                            <div style="text-align: right;padding-right: 10px">
+                                <strong>
+                                    <?= \common\components\I18n::translate($applicantFormDatum->name) ?> :
+                                </strong>
+                            </div>
+                            <div><?= $applicantFormDatum->value ?></div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
 
         </div>
     </div>

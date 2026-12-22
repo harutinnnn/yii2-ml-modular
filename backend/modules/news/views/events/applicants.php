@@ -5,6 +5,7 @@
 
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
+use common\components\DynamicFormDataHelper;
 use common\components\ExportTools;
 use common\models\EventMemberRegistrations;
 use common\models\TranslationModel;
@@ -33,14 +34,23 @@ $this->params['breadcrumbs'][] = $this->title;
                     'tableOptions' => ['class' => 'table table-hover mb-0'],
                     'layout' => "{items}\n<div class=\"card-footer clearfix\">{summary}{pager}</div>",
                     'columns' => [
+
                             ['class' => 'yii\grid\SerialColumn'],
 
-                            'first_name',
+                            [
+                                    'attribute' => 'name',
+                                    'value' => static fn($model) => DynamicFormDataHelper::getApplicantName($model->eventRegitrationFormDatas),
+                            ],
 
-                            'last_name',
-                            'email',
-                            'phone',
+                            [
+                                    'attribute' => 'email',
+                                    'value' => static fn($model) => DynamicFormDataHelper::getApplicantData($model->eventRegitrationFormDatas,'email'),
+                            ],
 
+                            [
+                                    'attribute' => 'phone',
+                                    'value' => static fn($model) => DynamicFormDataHelper::getApplicantData($model->eventRegitrationFormDatas,'phone'),
+                            ],
                             [
                                     'attribute' => 'status',
                                     'filter' => EventMemberRegistrations::getStatsList(),
@@ -49,6 +59,10 @@ $this->params['breadcrumbs'][] = $this->title;
                             [
                                     'attribute' => 'created_at',
                                     'value' => static fn($model) => date('d.m.Y H:i', $model->created_at),
+                            ],
+                            [
+                                    'attribute' => 'updated_at',
+                                    'value' => static fn($model) => date('d.m.Y H:i', $model->updated_at),
                             ],
                             [
                                     'class' => ActionColumn::class,

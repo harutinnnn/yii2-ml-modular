@@ -233,6 +233,7 @@ class UniversityController extends MyController
     {
 
 
+
         $type = Statute::checkSlugType($documentType);
         if (!$type) {
             return $this->redirect('/' . Yii::$app->globalData->lang);

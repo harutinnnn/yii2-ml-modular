@@ -13,12 +13,26 @@ if (isset($waiting) && $waiting) {
     $body = '<p><strong>' . I18n::translate('event_waiting_status_text') . '</strong></p>' . ' ' . $body;
 }
 
+$name = false;
+if (isset($formData->first_name)) {
+    $name = $formData->first_name;
+}
+if (isset($formData->last_name)) {
+    $name .= (' ' . $formData->last_name);
+}
+
+if (!$name && isset($formData->name)) {
+    $name = $formData->name;
+}
+
+
 $body = I18n::findReplace($body, [
-        '{{first_name}}' => $model->first_name . ' ' . $model->last_name,
+        '{{first_name}}' => $name,
         '{{event_name}}' => TranslationModel::getTranslation($event, Yii::$app->globalData->lang),
         '{{event_date}}' => $event->date,
         '{{event_time}}' => $event->time,
         '{{event_location}}' => TranslationModel::getTranslation($event, Yii::$app->globalData->lang, 'place'),
+        '{{contact_email}}' => '-',
 ]);
 
 

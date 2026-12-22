@@ -52,7 +52,7 @@ $this->params['breadcrumbs'][] = $this->title;
                             [
                                     'class' => ActionColumn::class,
                                     'header' => \Yii::t('app', 'Actions'),
-                                    'template' => '{update} {delete} {media} {registered_users}',
+                                    'template' => '{update} {delete} {media} {registered_users} {FormBuilder}',
                                     'contentOptions' => ['class' => 'text-nowrap'],
                                     'buttons' => [
                                             'update' => static fn($url, $model) => Html::a(\Yii::t('app', 'Edit'), ['update', 'id' => $model->id], ['class' => 'btn btn-success btn-sm mr-1']),
@@ -63,6 +63,7 @@ $this->params['breadcrumbs'][] = $this->title;
                                             ]),
                                             'media' => static fn($url, $model) => Html::a('<i class="fas fa-icons"></i>&nbsp;&nbsp; ' . \Yii::t('app', 'Media'), ['media', 'eventId' => $model->id], ['class' => 'btn btn-success btn-sm mr-1']),
                                             'registered_users' => static fn($url, $model) => Html::a(\Yii::t('app', 'Applicants'), ['applicants', 'id' => $model->id], ['class' => 'btn btn-warning btn-sm mr-1']),
+                                            'FormBuilder' => static fn($url, $model) => Html::a(\Yii::t('app', 'Build form'), ['form-builder', 'id' => $model->id], ['class' => 'btn btn-info btn-sm mr-1']),
                                     ],
                             ],
                     ],

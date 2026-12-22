@@ -4,6 +4,7 @@ namespace console\controllers;
 
 use common\components\StatusList;
 use common\models\EventMemberRegistrations;
+use common\models\EventRegistrations;
 use common\models\Events;
 use frontend\models\EventUserRegistration;
 use Yii;
@@ -38,10 +39,13 @@ class EventController extends Controller
             if (!empty($events)) {
                 foreach ($events as $event) {
 
-                    $eventApplicants = EventMemberRegistrations::find()
+                    $eventApplicants = EventRegistrations::find()
                         ->where(['event_id' => $event->id, 'status' => StatusList::STATUS_PUBLISHED])->all();
 
                     foreach ($eventApplicants as $eventApplicant) {
+
+
+                        $applicantFormData = $eventApplicant->eventRegitrationFormDatas ?? null;
 
                         //TODO send email message left 24 hout
 
@@ -73,20 +77,19 @@ class EventController extends Controller
             ])
             ->all();
 
-
-
-
         try {
 
             if (!empty($events)) {
                 foreach ($events as $event) {
 
-                    $eventApplicants = EventMemberRegistrations::find()
+                    $eventApplicants = EventRegistrations::find()
                         ->where(['event_id' => $event->id, 'status' => StatusList::STATUS_PUBLISHED])->all();
 
                     foreach ($eventApplicants as $eventApplicant) {
 
-                        //TODO send email message left 1 hout
+                        $applicantFormData = $eventApplicant->eventRegitrationFormDatas ?? null;
+
+                        //TODO send email message left 1 hour
 
                         dump($eventApplicant);
 

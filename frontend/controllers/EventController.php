@@ -5,7 +5,8 @@ namespace frontend\controllers;
 use common\components\StatusList;
 use common\helpers\I18n;
 use common\models\EventMediaFiles;
-use common\models\EventMemberRegistrations;
+use common\models\EventRegistrationDynamicModel;
+use common\models\EventRegistrations;
 use common\models\Events;
 use common\models\EventsMl;
 use common\models\News;
@@ -14,6 +15,7 @@ use common\models\TranslationModel;
 use frontend\models\EventUserRegistration;
 use Yii;
 use yii\data\ActiveDataProvider;
+use yii\helpers\Json;
 use yii\web\Response;
 
 /**
@@ -114,10 +116,10 @@ class EventController extends MyController
 
         if (isset($eventItem->image)) {
 
-            Yii::$app->globalData->setPageData('headerImage', $eventItem->image);
+//            Yii::$app->globalData->setPageData('headerImage', $eventItem->image);
 
         } else {
-            Yii::$app->globalData->setPageData('headerImage', '/images/editorial/campus-entrance.jpg');
+//            Yii::$app->globalData->setPageData('headerImage', '/images/editorial/campus-entrance.jpg');
         }
 
 
@@ -145,6 +147,12 @@ class EventController extends MyController
 
         $event = Events::findOne(intval($eventId));
 
+        $fields = Json::decode(
+            $event->registration_fields ?: '[]'
+        );
+
+        $modelReg = new EventRegistrationDynamicModel($fields);
+        $modelReg->scenario = EventRegistrationDynamicModel::SCENARIO_REGISTER;
 
         if ($event->registration_closed) {
             return $this->redirect('/' . Yii::$app->globalData->lang . '/events/view/' . $eventId);
@@ -159,22 +167,29 @@ class EventController extends MyController
         $model->event_id = intval($eventId);
 
 
-        if ($model->load(Yii::$app->request->post()) && $model->validate()) {
-            if ($model->save()) {
+        if (
+            $modelReg->load(Yii::$app->request->post())
+            && $modelReg->validate()
+        ) {
+            $formData = $modelReg->getAttributes();
+
+            if ($model->registerMember($formData, $event)) {
 
                 Yii::$app->session->setFlash('success_registered');
-                return $this->redirect('/' . Yii::$app->globalData->lang . '/events/registration/' . $eventId);
+                return $this->redirect('/' . Yii::$app->globalData->lang . '/events/registration/' . $eventId.'#regitration-message');
 
             }
         }
 
-        $applicantsCount = EventMemberRegistrations::find()->where(['event_id' => $eventId])->count();
+        $applicantsCount = EventRegistrations::find()->where(['event_id' => $eventId])->count();
 
         return $this->render('registration',
             [
                 'event' => $event,
                 'model' => $model,
-                'applicantsCount' => $applicantsCount
+                'applicantsCount' => $applicantsCount,
+                'modelReg' => $modelReg,
+                'fields' => $fields,
             ]
         );
     }

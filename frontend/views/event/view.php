@@ -18,11 +18,18 @@ $this->registerJsFile('https://cdn.jsdelivr.net/npm/lightbox3@1.4.0/dist/lightbo
 ?>
 <section class="inner-section">
     <div class="wrap event-detail-grid">
+
         <?php if (isset($eventItem) && $eventItem): ?>
 
             <article>
                 <div class="eyebrow red"><?= TranslationModel::getTranslation($eventItem, Yii::$app->globalData->lang, 'topic') ?></div>
-                <h2 class="display-inner"><?= TranslationModel::getTranslation($eventItem, Yii::$app->globalData->lang) ?></h2>
+                <br>
+<!--                <h1 class="display-inner">--><?php //= TranslationModel::getTranslation($eventItem, Yii::$app->globalData->lang) ?><!--</h1>-->
+
+                <?php if (isset($eventItem->image)): ?>
+                    <img src="<?= $eventItem->image ?>" alt="<?= TranslationModel::getTranslation($eventItem, Yii::$app->globalData->lang) ?>">
+                <?php endif; ?>
+
                 <div class="body-copy">
                     <?= EditorJsHelper::render(TranslationModel::getTranslation($eventItem, Yii::$app->globalData->lang, 'text')) ?>
                 </div>

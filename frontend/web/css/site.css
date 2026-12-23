@@ -486,3 +486,9 @@ ul.pagination li.next {
 .relative {
     position: relative;
 }
+
+.teacher-photo{
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+}

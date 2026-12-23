@@ -285,7 +285,7 @@ class AdmissionController extends MyController
 
                         //TODO send emai to admin?
 
-                        Yii::$app->session->setFlash('registration_successfully_sent', 'Yor admission successfully sent!');
+                        Yii::$app->session->setFlash('registration_successfully_sent', 'registration_successfully_sent');
 
                         return $this->refresh();
                     }

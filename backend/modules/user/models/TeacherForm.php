@@ -11,6 +11,8 @@ use common\models\Teacher;
 use common\models\UserAdditionalData;
 use common\models\UserFacultyChairLcp;
 use Yii;
+use yii\helpers\FileHelper;
+use yii\web\UploadedFile;
 
 /**
  * This is the model class for table "user".
@@ -30,6 +32,7 @@ use Yii;
  * @property int $status
  * @property int $created_at
  * @property int $updated_at
+ * @property string $image
  */
 class TeacherForm extends \yii\base\Model
 {
@@ -57,6 +60,9 @@ class TeacherForm extends \yii\base\Model
     public $created_at;
     public $updated_at;
     public $verification_token;
+    public $image;
+    /** @var UploadedFile|null */
+    public $imageFile;
 
     public $faculty_title;
     public $chair_title;
@@ -90,6 +96,7 @@ class TeacherForm extends \yii\base\Model
             $this->status = (int)$this->user->status;
             $this->created_at = $user->created_at;
             $this->updated_at = $user->updated_at;
+            $this->image = $user->image;
 
             if ($user->additional) {
                 $this->faculty = (int)$user->additional->faculty ?? 0;
@@ -128,6 +135,7 @@ class TeacherForm extends \yii\base\Model
             'faculty',
             'chair',
             'status',
+            '!imageFile',
         ];
 
         $scenarios[self::SCENARIO_UPDATE] = [
@@ -144,6 +152,7 @@ class TeacherForm extends \yii\base\Model
             'faculty',
             'chair',
             'status',
+            '!imageFile',
         ];
 
         return $scenarios;
@@ -161,6 +170,7 @@ class TeacherForm extends \yii\base\Model
     {
         return [
             [['status'], 'default', 'value' => 10],
+            [['imageFile'], 'image', 'skipOnEmpty' => true, 'extensions' => ['png', 'jpg', 'jpeg', 'gif', 'webp']],
             [['first_name', 'middle_name', 'last_name', 'teacher_academic_degree', 'teacher_position', 'profession', 'faculty', 'chair', 'phone', 'contact_email',], 'required'],
             [['first_name', 'middle_name', 'last_name', 'teacher_academic_degree', 'teacher_position', 'profession', 'phone', 'contact_email',], 'string'],
             [['status', 'created_at', 'faculty', 'chair', 'updated_at', 'is_teacher'], 'integer'],
@@ -218,6 +228,7 @@ class TeacherForm extends \yii\base\Model
             'verification_token' => \Yii::t('app', 'Verification Token'),
             'faculty_title' => \Yii::t('app', 'Faculty'),
             'chair_title' => \Yii::t('app', 'Chair'),
+            'imageFile' => \Yii::t('app', 'Image'),
         ];
     }
 
@@ -253,6 +264,11 @@ class TeacherForm extends \yii\base\Model
             $user->created_at = time();
             $user->updated_at = time();
             $user->verification_token = Yii::$app->security->generateRandomString() . '_' . time();
+
+            if (!$this->uploadImage($user)) {
+                $transaction->rollBack();
+                return false;
+            }
 
             if ($user->save()) {
 
@@ -326,6 +342,10 @@ class TeacherForm extends \yii\base\Model
             $user->is_teacher = $this->is_teacher ? 1 : 0;
             $user->updated_at = time();
 
+            if (!$this->uploadImage($user)) {
+                $transaction->rollBack();
+                return false;
+            }
 
             if ($user->save()) {
 
@@ -388,6 +408,25 @@ class TeacherForm extends \yii\base\Model
             $transaction->rollBack();
             throw $e; // or handle the error appropriately
         }
+    }
+
+    protected function uploadImage(Teacher $user): bool
+    {
+        if ($this->imageFile === null) {
+            return true;
+        }
+
+        $basePath = Yii::getAlias('@uploads/teachers');
+        FileHelper::createDirectory($basePath);
+        $name = Yii::$app->security->generateRandomString(16) . '.' . $this->imageFile->extension;
+
+        if (!$this->imageFile->saveAs($basePath . '/' . $name)) {
+            $this->addError('imageFile', Yii::t('app', 'Unable to upload image.'));
+            return false;
+        }
+
+        $user->image = Yii::getAlias('@uploadUrl/teachers') . '/' . $name;
+        return true;
     }
 
     public function sendEmail($user, $pass): bool

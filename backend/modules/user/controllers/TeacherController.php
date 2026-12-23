@@ -15,6 +15,7 @@ use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
 use yii\web\Response;
+use yii\web\UploadedFile;
 
 class TeacherController extends Controller
 {
@@ -74,6 +75,9 @@ class TeacherController extends Controller
         $model->faculty = 0;
         $model->chair = 0;
 
+        if ($this->request->isPost) {
+            $model->imageFile = UploadedFile::getInstance($model, 'imageFile');
+        }
 
         if ($this->request->isPost) {
 
@@ -111,6 +115,10 @@ class TeacherController extends Controller
     {
         $model = new TeacherForm($this->findModel($id));
         $model->scenario = TeacherForm::SCENARIO_UPDATE;
+
+        if ($this->request->isPost) {
+            $model->imageFile = UploadedFile::getInstance($model, 'imageFile');
+        }
 
         if ($this->request->isPost && $model->load($this->request->post()) && $model->updateTeacher()) {
 

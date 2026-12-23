@@ -4,13 +4,13 @@ use yii\helpers\Html;
 use yii\widgets\ActiveForm;
 
 /** @var yii\web\View $this */
-/** @var common\models\Student $model */
+/** @var backend\modules\user\models\TeacherForm $model */
 /** @var yii\widgets\ActiveForm $form */
 ?>
 
 <div class="user-form">
 
-    <?php $form = ActiveForm::begin(); ?>
+    <?php $form = ActiveForm::begin(['options' => ['enctype' => 'multipart/form-data']]); ?>
 
     <div class="card card-primary">
         <div class="card-body">
@@ -19,9 +19,20 @@ use yii\widgets\ActiveForm;
                 <?= $form->errorSummary($model) ?>
             </div>
 
+
+
             <div class="row">
                 <div class="col-md-6">
                     <?= $form->field($model, 'is_teacher')->checkbox() ?>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <?= $form->field($model, 'imageFile')->fileInput(['accept' => 'image/png,image/jpeg,image/gif,image/webp']) ?>
+                    <?php if ($model->image): ?>
+                        <?= Html::img($model->image, ['alt' => '', 'style' => 'max-height: 100px;', 'class' => 'img-thumbnail']) ?>
+                    <?php endif; ?>
                 </div>
             </div>
 

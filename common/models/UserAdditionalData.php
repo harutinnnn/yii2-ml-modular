@@ -64,8 +64,8 @@ class UserAdditionalData extends \yii\db\ActiveRecord
             [['dob'], 'safe'],
             [[
                 'first_name', 'last_name', 'middle_name', 'passport_details', 'faculty',
-                'teacher_language_proficiency', 'teacher_work_experience', 'teacher_certificates', 'teacher_subjects_taught','identity_document'
-            ], 'string', 'max' => 100],
+                'teacher_work_experience', 'teacher_certificates', 'teacher_subjects_taught','identity_document'
+            ], 'string'],
             [['phone'], 'string', 'max' => 25],
             [['chair', 'profession'], 'string', 'max' => 150],
             [['group'], 'string', 'max' => 255],

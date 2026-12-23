@@ -29,7 +29,7 @@ $teacher_academic_degree = $additional->teacher_academic_degree ?? '';
     <div id="bio-panel" role="tabpanel" aria-labelledby="tab-bio">
         <section class="inner-section">
             <div class="wrap profile-hero">
-                <div aria-label="Դասախոսի լուսանկարի placeholder" class="profile-placeholder">
+                <div aria-label="Դասախոսի լուսանկարի placeholder" class="profile-placeholder teacher-photo" style="background-image: url(<?= $user->image ?>)">
                     <div class="initials"><?= $nameInitials ?></div>
                     <div class="credential"><?= $teacher_academic_degree ?> · Տ.գ.դ.</div>
                     <div class="placeholder-name"><?= $name ?></div>

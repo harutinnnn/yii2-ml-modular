@@ -1,0 +1,75 @@
+.menu-panel .mobile-submenu-header { display: none; }
+@media (max-width: 1180px) {
+    body .menu-panel {
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        overflow: hidden;
+        padding-bottom: max(24px, env(safe-area-inset-bottom));
+    }
+    .menu-panel .menu-logo, .menu-panel .menu-bottom { flex-shrink: 0; }
+    .menu-panel .menu-logo { align-self: flex-start; max-width: calc(100% - 70px); }
+    .menu-panel .menu-logo img { height: auto; max-height: 58px; }
+    .menu-panel .two-step-menu {
+        flex: 1;
+        min-height: 0;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr);
+        gap: 0;
+        margin-top: 32px;
+        overflow: hidden;
+    }
+    .menu-panel .two-step-main, .menu-panel .two-step-sub {
+        grid-area: 1 / 1;
+        min-width: 0;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 0 2px 16px 0;
+        border: 0;
+        transition: transform .38s cubic-bezier(.22, 1, .36, 1), opacity .3s ease, visibility 0s;
+    }
+    .menu-panel .two-step-sub {
+        transform: translateX(105%);
+        opacity: 0;
+        visibility: hidden;
+        transition-delay: 0s, 0s, .38s;
+    }
+    .menu-panel .two-step-menu.submenu-open .two-step-main {
+        transform: translateX(-105%);
+        opacity: 0;
+        visibility: hidden;
+        transition-delay: 0s, 0s, .38s;
+    }
+    .menu-panel .two-step-menu.submenu-open .two-step-sub {
+        transform: translateX(0);
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0s;
+    }
+    .menu-panel .menu-main-item { min-height: 48px; }
+    .menu-panel .menu-main-item b { opacity: 1; transform: none; }
+    .menu-panel .mobile-submenu-header { display: block; margin-bottom: 28px; }
+    .menu-panel .mobile-menu-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 0 12px;
+        border: 1px solid rgba(255, 255, 255, .22);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, .05);
+        color: #e6b8bd;
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+    }
+    .menu-panel .mobile-menu-back:hover { background: rgba(255, 255, 255, .1); }
+    .menu-panel .mobile-menu-back:focus-visible { outline: 2px solid #e6b8bd; outline-offset: 4px; }
+    .menu-panel .mobile-submenu-title { margin: 20px 0 0; font-size: 24px; line-height: 1.35; }
+    .menu-panel .two-step-sub .submenu-col a { padding-top: 12px; padding-bottom: 12px; }
+    .menu-panel .menu-bottom { margin-top: 20px; padding-top: 16px; gap: 10px 20px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .menu-panel .two-step-main, .menu-panel .two-step-sub { transition: none; }
+}

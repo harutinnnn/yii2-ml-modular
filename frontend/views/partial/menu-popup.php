@@ -67,6 +67,11 @@ $mainMenuItems = $this->context->pageData['mainMenuItems'];
 
 
         <div class="two-step-sub">
+            <div class="mobile-submenu-header">
+                <button type="button" class="mobile-menu-back"><span aria-hidden="true">←</span> Բաժիններ</button>
+                <h2 class="mobile-submenu-title"></h2>
+            </div>
+
             <?php if (isset($this->context->pageData['mainMenuItems']) && !empty($this->context->pageData['mainMenuItems'])): ?>
                 <?php foreach ($this->context->pageData['mainMenuItems'] as $mainMenuItem): ?>
                     <?php if (isset($mainMenuItem['nodes'])): ?>

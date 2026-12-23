@@ -13,7 +13,7 @@ class AppAsset extends AssetBundle
     public $baseUrl = '@web';
     public $css = [
         'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css',
-//        'css/site.css',
+        'css/mobile-menu-style.css',
     ];
     public $js = [
         'js/site.js',

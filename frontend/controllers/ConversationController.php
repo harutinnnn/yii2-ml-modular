@@ -7,6 +7,7 @@ use common\components\StatusList;
 use common\components\UserRoles;
 use common\models\ConversationMembers;
 use common\models\Conversations;
+use common\models\MessageReads;
 use common\models\Messages;
 use common\models\TranslationModel;
 use common\models\User;
@@ -392,6 +393,7 @@ class ConversationController extends MyController
     public function actionGetConversations($conversationId)
     {
         $messages = [];
+        $messagesReads = [];
 
         $currentConversation = Conversations::find()
             ->innerJoin('conversation_members cm', 'cm.conversation_id = conversations.id')
@@ -399,13 +401,35 @@ class ConversationController extends MyController
             ->one();
 
         if (isset($conversationId)) {
-            $messages = Messages::find()->where(['conversation_id' => $currentConversation->id])->limit(15)->orderBy(['created_at' => SORT_DESC])->all();
+
+            $messages = Messages::find()
+                ->where(['conversation_id' => $currentConversation->id])
+                ->limit(15)
+                ->orderBy(['created_at' => SORT_DESC])
+                ->all();
+
+            foreach ($messages as $message) {
+
+                if ($message->sender_id != Yii::$app->user->id) {
+
+                    $messagesReads[$message->id] = $message->messageReads ?? false;
+
+                    if (!$messagesReads[$message->id]) {
+
+                        $message_reads = new MessageReads();
+                        $message_reads->message_id = $message->id;
+                        $message_reads->user_id = $conversationId;
+                        $message_reads->save(false);
+                    }
+                }
+            }
         }
 
         return $this->renderPartial('//conversation/partial/messages', [
-            'messages' => $messages,
+            'messages' => array_reverse($messages),
             'currentConversation' => $currentConversation,
-            'conversationId' => $conversationId
+            'conversationId' => $conversationId,
+            'messagesReads' => $messagesReads
         ]);
     }
 

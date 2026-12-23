@@ -38,6 +38,21 @@ $menuItems = [
         ],
 
         [
+                'label' => Yii::t('app', 'documents'),
+                'icon' => 'file-alt',
+                'visible' => RbacUtilities::allowRoles(['admin']),
+                'items' => [
+
+                        ['label' => Yii::t('app', 'procurement'), 'icon' => 'file-alt', 'url' => ['/documents/procurement/index'],
+                                'visible' => RbacUtilities::allowRoles(['admin']),
+                                'active' => Yii::$app->controller->id == 'procurement'
+                        ],
+
+
+                ]
+        ],
+
+        [
                 'label' => Yii::t('app', 'users'),
                 'icon' => 'users',
                 'visible' => RbacUtilities::allowRoles(['admin']),
@@ -281,7 +296,7 @@ $menuItems = [
                                 'active' => Yii::$app->controller->id == 'role'
                         ],
                         [
-                                'label' => Yii::t('app','route'),
+                                'label' => Yii::t('app', 'route'),
                                 'icon' => 'route',
                                 'url' => ['/admin/route/index'],
                                 'visible' => RbacUtilities::allowRoles([UserRoles::SUPER_ADMIN])
@@ -300,7 +315,9 @@ $menuItems = [
 ?>
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <a href="<?= Url::to(['/site/index']) ?>" class="brand-link">
-        <img src="<?= $assetDir ?>/img/AdminLTELogo.png" alt="<?= \yii\helpers\Html::encode(\Yii::t('app', 'AdminLTE Logo')) ?>" class="brand-image img-circle elevation-3"
+        <img src="<?= $assetDir ?>/img/AdminLTELogo.png"
+             alt="<?= \yii\helpers\Html::encode(\Yii::t('app', 'AdminLTE Logo')) ?>"
+             class="brand-image img-circle elevation-3"
              style="opacity: .8">
         <span class="brand-text font-weight-light"><?= Html::encode(Yii::$app->name) ?></span>
     </a>
@@ -308,7 +325,8 @@ $menuItems = [
     <div class="sidebar">
         <div class="user-panel mt-3 pb-3 mb-3 d-flex">
             <div class="image">
-                <img src="<?= $assetDir ?>/img/user2-160x160.jpg" class="img-circle elevation-2" alt="<?= \yii\helpers\Html::encode(\Yii::t('app', 'User Image')) ?>">
+                <img src="<?= $assetDir ?>/img/user2-160x160.jpg" class="img-circle elevation-2"
+                     alt="<?= \yii\helpers\Html::encode(\Yii::t('app', 'User Image')) ?>">
             </div>
             <div class="info">
                 <a href="<?= Url::to(['/site/index']) ?>" class="d-block"><?= Html::encode($email) ?></a>

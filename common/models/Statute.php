@@ -13,6 +13,7 @@ use Yii;
  * @property int $created_at
  * @property int|null $updated_at
  * @property string|null $type
+ * @property int|null $year
  *
  * @property StatuteMl[] $statuteMls
  */
@@ -49,6 +50,8 @@ class Statute extends \yii\db\ActiveRecord
             [['type'], 'default', 'value' => 'statute'],
             [['status'], 'default', 'value' => 0],
             [['type'], 'string'],
+            [['year'], 'integer'],
+            [['year'], 'default', 'value' => null],
             [['status', 'created_at', 'updated_at'], 'integer'],
             [['file'], 'string', 'max' => 255],
             ['type', 'in', 'range' => array_keys(self::optsType())],
@@ -66,6 +69,7 @@ class Statute extends \yii\db\ActiveRecord
             'file' => \Yii::t('app', 'File'),
             'created_at' => \Yii::t('app', 'Created At'),
             'updated_at' => \Yii::t('app', 'Updated At'),
+            'year' => \Yii::t('app', 'year'),
         ];
     }
 

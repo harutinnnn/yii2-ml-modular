@@ -107,10 +107,11 @@ function sendMessage(e, id) {
 
 socket.on('message', function (data) {
 
+    showMessageNotification(data);
     if (data.messageObj.message.conversation_id == conversationId) {
         addMessage(data);
     } else {
-        showMessageNotification(data)
+
     }
 });
 
@@ -163,7 +164,7 @@ function addMessage(data) {
 
     $('#user-messages').append(
         `
-        <div class="user-message-item ${currentUser ? 'current-user' : ''}">
+        <div class="user-message-item not-read ${currentUser ? 'current-user' : ''}">
             ${avatarImg}
             ${deleteIcon}
              <div class="message-info flex flex-column">
@@ -389,7 +390,7 @@ function getConversations() {
         error: function (error) {
 
         }
-    })
+    });
 }
 
 let searchTimeout = null;
@@ -400,34 +401,35 @@ $(document).ready(function () {
         if (conversationId) {
             getConversationMessages(conversationId, $(".converation-item[data-id=" + conversationId + "]"))
         }
-    }, 1500)
+    }, 1500);
 
     $(document).on('click', '.remove-conversation-item', function (e) {
         e.preventDefault();
         e.stopPropagation();
         const convId = $(this).closest('.converation-item').attr('data-id');
-        removeConversation(convId)
-    })
+        removeConversation(convId);
+    });
+
     $(document).on('click', '.converation-item', function (e) {
         e.preventDefault();
         e.stopPropagation();
-        $(this).removeClass('new-message')
+        $(this).removeClass('new-message');
 
-        getConversationMessages($(this).attr('data-id'), this)
+        getConversationMessages($(this).attr('data-id'), this);
 
 
-    })
+    });
 
-    $('#user-search-field').on('input', function () {
+    $(document).on('input','#user-search-field', function () {
 
         if (searchTimeout) {
-            clearTimeout(searchTimeout)
+            clearTimeout(searchTimeout);
         }
 
-        const searchKey = $(this).val()
+        const searchKey = $(this).val();
         if (searchKey.length > 0) {
 
-            $('.clear-user-search').removeClass('d-none')
+            $('.clear-user-search').removeClass('d-none');
 
             searchTimeout = setTimeout(function () {
 
@@ -455,24 +457,24 @@ $(document).ready(function () {
                 })
 
 
-            }, 1000)
+            }, 1000);
         }
     });
 
 
-    $('#chat-message').on('input', function () {
-        const messageLengthCurrent = $(this).val().length
+    $(document).on('input','#chat-message', function () {
+        const messageLengthCurrent = $(this).val().length;
         if (messageLengthCurrent <= messageLength) {
 
-            $('.message-text-length span').html(messageLengthCurrent)
+            $('.message-text-length span').html(messageLengthCurrent);
         } else {
-            $(this).val($(this).val().substr(0, messageLength))
-            $('.message-text-length span').html(messageLength)
+            $(this).val($(this).val().substr(0, messageLength));
+            $('.message-text-length span').html(messageLength);
         }
     })
 
 
-    $("#chat-message").on("keydown", function (e) {
+    $(document).on("keydown","#chat-message", function (e) {
 
         if (e.key === "Enter" && e.shiftKey) {
             e.preventDefault();

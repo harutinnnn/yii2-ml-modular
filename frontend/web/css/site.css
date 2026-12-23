@@ -88,6 +88,7 @@
         background-color: transparent;
     }
 }
+
 .converation-item.new-message {
     animation: highlight-effect 2s infinite;
 }
@@ -114,6 +115,9 @@
     position: relative;
 }
 
+.user-message-item.not-read {
+    background-color: #fff8c9 !important;
+}
 
 .remove-conversation-message {
     font-size: 18px;
@@ -452,6 +456,7 @@ ul.pagination li.next {
     top: 60px;
     z-index: 999;
     background-color: #fff;
+    width: 100%;
 }
 
 .find-users-for-chat {
@@ -487,7 +492,7 @@ ul.pagination li.next {
     position: relative;
 }
 
-.teacher-photo{
+.teacher-photo {
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center;

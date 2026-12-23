@@ -13,6 +13,7 @@ use Yii;
  * @property string $message
  * @property string|null $created_at
  * @property string|null $updated_at
+ * @property string|null $type
  *
  * @property Conversations $conversation
  * @property MessageReads[] $messageReads
@@ -35,10 +36,10 @@ class Messages extends \yii\db\ActiveRecord
     public function rules()
     {
         return [
-            [['updated_at'], 'default', 'value' => null],
+            [['updated_at','type'], 'default', 'value' => null],
             [['conversation_id', 'sender_id', 'message'], 'required'],
             [['conversation_id', 'sender_id'], 'integer'],
-            [['message'], 'string'],
+            [['message','type'], 'string'],
             [['created_at', 'updated_at'], 'safe'],
             [['conversation_id'], 'exist', 'skipOnError' => true, 'targetClass' => Conversations::class, 'targetAttribute' => ['conversation_id' => 'id']],
         ];
@@ -56,6 +57,7 @@ class Messages extends \yii\db\ActiveRecord
             'message' => \Yii::t('app', 'Message'),
             'created_at' => \Yii::t('app', 'Created At'),
             'updated_at' => \Yii::t('app', 'Updated At'),
+            'type' => \Yii::t('app', 'type'),
         ];
     }
 
@@ -76,7 +78,7 @@ class Messages extends \yii\db\ActiveRecord
      */
     public function getMessageReads()
     {
-        return $this->hasMany(MessageReads::class, ['message_id' => 'id']);
+        return $this->hasOne(MessageReads::class, ['message_id' => 'id']);
     }
 
     /**

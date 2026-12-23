@@ -112,6 +112,9 @@ return [
         'statuses' => [
             'class' => \backend\modules\statuses\Module::class,
         ],
+        'documents' => [
+            'class' => \backend\modules\documents\Module::class,
+        ],
         'rooms' => [
             'class' => \backend\modules\rooms\Module::class,
         ],

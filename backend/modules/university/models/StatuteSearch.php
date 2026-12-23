@@ -13,8 +13,8 @@ class StatuteSearch extends Statute
     public function rules(): array
     {
         return [
-            [['id', 'status','type'], 'integer'],
-            [['title','type'], 'safe'],
+            [['id', 'status', 'type'], 'integer'],
+            [['title', 'type'], 'safe'],
         ];
     }
 
@@ -26,6 +26,7 @@ class StatuteSearch extends Statute
     public function search(array $params): ActiveDataProvider
     {
         $query = Statute::find()
+            ->where(['<>', 'type', Statute::TYPE_PROCUREMENT])
             ->alias('p')
             ->joinWith('translations t')
             ->groupBy('p.id');

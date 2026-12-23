@@ -2,6 +2,8 @@
 
 use common\components\FileHelper;
 
+$userId = Yii::$app->user->id;
+
 ?>
 
 <span class="badge">Կարդացված</span>
@@ -22,8 +24,10 @@ use common\components\FileHelper;
             <?php foreach ($messages as $message): ?>
                 <?php
                 $currentUser = $message->sender_id == Yii::$app->getUser()->getId();
+//                $isMessageRead = true;
+                $isMessageRead = $messagesReads[$message->id] ?? false;
                 ?>
-                <div class="user-message-item <?= $currentUser ? 'current-user' : '' ?>" data-message-id="<?= $message->id ?>">
+                <div class="user-message-item <?= !$isMessageRead ? 'not-read' :'' ?> <?= $currentUser ? 'current-user' : '' ?>" data-message-id="<?= $message->id ?>">
                     <?php if ($currentUser): ?>
                         <i class="fas fa-times-circle remove-conversation-message"
                            onclick="removeMessage(this,<?= $message->id ?>)"></i>

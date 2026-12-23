@@ -10,33 +10,47 @@ use common\models\TranslationModel;
     <div><b><?= $facultiesCount ?? '-' ?></b><span><?= I18n::translate('faculty') ?></span></div>
     <div><b><?= $chairCount ?? '-' ?></b><span><?= I18n::translate('chair_and_professional_direction') ?></span></div>
     <div>
-        <b><?= Yii::$app->globalData->settings['educational_program'] ?></b><span><?= I18n::translate('educational_program') ?></span>
+        <b><?= Yii::$app->globalData->settings['educational_program'] ?></b>
+        <span><?= I18n::translate('educational_program') ?></span>
     </div>
     <div>
-        <b><?= Yii::$app->globalData->settings['student_and_researcher'] ?></b><span><?= I18n::translate('student_and_researcher') ?></span>
+        <b><?= Yii::$app->globalData->settings['student_and_researcher'] ?></b>
+        <span><?= I18n::translate('student_and_researcher') ?></span>
     </div>
 </section>
 
 <section class="section o1-intro" id="about">
     <div class="wrap o1-intro-layout reveal">
         <div>
-            <div class="kicker" style="color:var(--red)"><?= I18n::translate('asue_today') ?></div>
-            <h2 class="big-quote">Տնտեսագիտական կրթության կենտրոն՝ բաց գաղափարների, նոր գիտելիքի և պատասխանատու
-                առաջնորդության համար։</h2></div>
-        <div class="o1-intro-copy"><p>ՀՊՏՀ-ն միավորում է կրթությունը, գիտությունը և բիզնես միջավայրի հետ գործնական
-                կապը՝ ձևավորելով մասնագետներ, որոնք կարողանում են հասկանալ փոփոխվող տնտեսությունը և ստեղծել արժեք։</p>
-            <p>Մեր համալսարանական փորձը կառուցված է ընտրության շուրջ՝ մասնագիտական ծրագրեր, հետազոտական
-                նախաձեռնություններ, միջազգային շարժունություն, կարիերայի զարգացում և ակտիվ ուսանողական կյանք։</p><a
-                    class="link-arrow" href="/<?= Yii::$app->globalData->lang ?>/about-the-university/mission-and-vision">Բացահայտել ՀՊՏՀ-ն</a></div>
+            <div class="kicker" style="color:var(--red)">
+                <?= I18n::translate('asue_today') ?>
+            </div>
+            <h2 class="big-quote">
+                <?= I18n::translate('asue_today_title') ?>
+            </h2>
+        </div>
+        <div class="o1-intro-copy">
+            <?= I18n::translatePlural('asue_today_text', Yii::$app->globalData->lang) ?>
+
+            <a class="link-arrow" href="/<?= Yii::$app->globalData->lang ?>/about-the-university/mission-and-vision">
+                <?= I18n::translate('discover_asue') ?>
+            </a>
+        </div>
     </div>
 </section>
 
 <section class="section" id="education">
     <div class="wrap">
-        <div class="kicker" style="color:var(--red)"><?= I18n::translate('education') ?></div>
-        <h2 class="display">Կառուցեք ձեր մասնագիտական ճանապարհը</h2>
-        <p class="lead">Ընտրեք կրթական մակարդակը և ուղղությունը՝ տնտեսագիտությունից ու ֆինանսներից մինչև կառավարում,
-            մարքեթինգ, հաշվապահություն և թվային տնտեսություն։</p>
+        <div class="kicker" style="color:var(--red)">
+            <?= I18n::translate('education') ?>
+        </div>
+        <h2 class="display">
+            <?= I18n::translate('home_page_education_titile') ?>
+        </h2>
+
+        <p class="lead">
+            <?= I18n::translate('home_page_education_text') ?>
+        </p>
         <div class="grid-4" style="margin-top:46px">
             <?php if (isset($educationLevels) && !empty($educationLevels)): ?>
                 <?php foreach ($educationLevels as $i => $educationLevel): ?>
@@ -60,13 +74,19 @@ use common\models\TranslationModel;
          style="background: url('/images/home/student-discussion.jpg') center/cover no-repeat" class="o1-feature-image"
          role="img"></div>
     <div class="o1-feature-copy reveal">
-        <div class="kicker">Գիտություն և հետազոտություն</div>
-        <h2 class="display">Գաղափարներից՝ կիրառելի լուծումների</h2>
-        <p>ՀՊՏՀ-ում հետազոտությունը կենտրոնանում է Հայաստանի տնտեսության, ֆինանսական համակարգերի, կառավարման,
-            հանրային քաղաքականության և տարածաշրջանային զարգացման արդիական խնդիրների վրա։ Ուսանողները ներգրավվում են
-            գիտական նախագծերում և աշխատում դասախոսների ու ոլորտային գործընկերների հետ։</p>
+        <div class="kicker">
+            <?= I18n::translate('home_sience_title') ?>
+        </div>
+        <h2 class="display">
+            <?= I18n::translate('home_sience_title_main') ?>
+        </h2>
+        <p>
+            <?= I18n::translate('home_sience_text') ?>
+        </p>
         <div style="margin-top:28px">
-            <a class="btn ghost-light" href="/<?= Yii::$app->globalData->lang ?>/news">Հետազոտական նորություններ</a>
+            <a class="btn ghost-light" href="/<?= Yii::$app->globalData->lang ?>/news">
+                <?= I18n::translate('research_news') ?>
+            </a>
         </div>
     </div>
 </section>
@@ -74,9 +94,16 @@ use common\models\TranslationModel;
     <div class="wrap">
         <div style="display:flex;justify-content:space-between;align-items:end;gap:30px">
             <div>
-                <div class="kicker" style="color:var(--red)">Նորություններ</div>
-                <h2 class="display">ՀՊՏՀ համայնքի վերջին պատմությունները</h2></div>
-            <a class="link-arrow" href="/<?= Yii::$app->globalData->lang ?>/news">Բոլոր նորությունները</a></div>
+                <div class="kicker" style="color:var(--red)">
+                    Նորություններ</div>
+                <h2 class="display">
+                    ՀՊՏՀ համայնքի վերջին պատմությունները
+                </h2>
+            </div>
+            <a class="link-arrow" href="/<?= Yii::$app->globalData->lang ?>/news">
+                Բոլոր նորությունները
+            </a>
+        </div>
         <div class="grid-3" style="margin-top:38px">
 
             <?php if (isset($latestNews) && !empty($latestNews)): ?>
@@ -104,8 +131,12 @@ use common\models\TranslationModel;
 </section>
 <section class="section events-strip" id="events">
     <div class="wrap">
-        <div class="kicker" style="color:#d4a1a6">Օրացույց</div>
-        <h2 class="display" style="color:#fff">Առաջիկա միջոցառումներ</h2>
+        <div class="kicker" style="color:#d4a1a6">
+            Օրացույց
+        </div>
+        <h2 class="display" style="color:#fff">
+            Առաջիկա միջոցառումներ
+        </h2>
         <div style="margin-top:35px">
 
             <?php if (isset($events) && !empty($events)): ?>

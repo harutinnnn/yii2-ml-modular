@@ -95,13 +95,14 @@ use common\models\TranslationModel;
         <div style="display:flex;justify-content:space-between;align-items:end;gap:30px">
             <div>
                 <div class="kicker" style="color:var(--red)">
-                    Նորություններ</div>
+                    <?= I18n::translate('news') ?>
+                </div>
                 <h2 class="display">
-                    ՀՊՏՀ համայնքի վերջին պատմությունները
+                    <?= I18n::translate('home_news_title') ?>
                 </h2>
             </div>
             <a class="link-arrow" href="/<?= Yii::$app->globalData->lang ?>/news">
-                Բոլոր նորությունները
+                <?= I18n::translate('all_news') ?>
             </a>
         </div>
         <div class="grid-3" style="margin-top:38px">
@@ -132,10 +133,10 @@ use common\models\TranslationModel;
 <section class="section events-strip" id="events">
     <div class="wrap">
         <div class="kicker" style="color:#d4a1a6">
-            Օրացույց
+            <?= I18n::translate('calendar') ?>
         </div>
         <h2 class="display" style="color:#fff">
-            Առաջիկա միջոցառումներ
+            <?= I18n::translate('upcoming_events') ?>
         </h2>
         <div style="margin-top:35px">
 
@@ -168,21 +169,30 @@ use common\models\TranslationModel;
     <div class="wrap">
         <div class="o1-intro-layout">
             <div>
-                <div class="kicker" style="color:var(--red)">Միջազգային ՀՊՏՀ</div>
-                <h2 class="display">Սովորել Երևանում, մտածել գլոբալ</h2></div>
-            <div class="o1-intro-copy"><p>Միջազգային գործընկեր համալսարանների հետ ուսանողական և դասախոսական
-                    շարժունությունը, համատեղ ծրագրերն ու գիտական կապերը հնարավորություն են տալիս ՀՊՏՀ համայնքին աշխատել
-                    միջազգային միջավայրում։</p>
+                <div class="kicker" style="color:var(--red)">
+                    <?= I18n::translate('international_ASUE') ?>
+                </div>
+                <h2 class="display">
+                    <?= I18n::translate('study_in_Yerevan_Think_Globally') ?>
+                </h2>
+            </div>
+            <div class="o1-intro-copy"><p>
+                    <?= I18n::translate('home_international_text') ?>
+                </p>
                 <div class="grid-3" style="margin-top:28px">
                     <div class="edu-card">
                         <div class="num">01</div>
-                        <h3 style="font-size:22px">Փոխանակման ծրագրեր</h3></div>
+                        <h3 style="font-size:22px"><?= I18n::translate('home_international_01') ?></h3>
+                    </div>
                     <div class="edu-card">
                         <div class="num">02</div>
-                        <h3 style="font-size:22px">Միջազգային նախագծեր</h3></div>
+                        <h3 style="font-size:22px"><?= I18n::translate('home_international_02') ?></h3></div>
                     <div class="edu-card">
                         <div class="num">03</div>
-                        <h3 style="font-size:22px">Հյուր դասախոսներ</h3></div>
+                        <h3 style="font-size:22px">
+                            <?= I18n::translate('home_international_03') ?>
+                        </h3>
+                    </div>
                 </div>
             </div>
         </div>
@@ -211,9 +221,9 @@ use common\models\TranslationModel;
 </section>
 <section class="cta-wide" id="admission">
     <div class="wrap cta-layout">
-        <h2>Պատրա՞ստ եք սկսել ձեր հաջորդ քայլը ՀՊՏՀ-ում։</h2>
+        <h2><?= I18n::translate('home_admission_text') ?></h2>
         <a class="btn light" href="/<?= Yii::$app->globalData->lang ?>/online-application">
-            Ընդունելություն 2026 ↗
+            <?= I18n::translate('admission') ?> <?= date('Y') ?> ↗
         </a>
     </div>
 </section>

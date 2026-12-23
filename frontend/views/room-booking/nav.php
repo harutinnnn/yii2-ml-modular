@@ -5,7 +5,7 @@ use common\components\I18n;
 ?>
 <header class="module-header">
     <a href="/<?= Yii::$app->globalData->lang ?>">
-        <img src="/images/logo_am.svg" alt="ՀՊՏՀ">
+        <img src="/images/logo_<?= Yii::$app->globalData->lang ?>.svg" alt="ՀՊՏՀ">
     </a>
     <nav>
         <a href="/<?= Yii::$app->globalData->lang ?>/events"><?= I18n::translate('events') ?></a>

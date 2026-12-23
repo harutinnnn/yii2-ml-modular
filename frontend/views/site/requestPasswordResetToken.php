@@ -11,7 +11,7 @@ use yii\widgets\ActiveForm;
 <div class="login-visual"></div>
 
 <section class="login-panel"><a class="brand-login" href="/<?= Yii::$app->globalData->lang ?>">
-        <img src="/images/logo_am.svg" alt="ՀՊՏՀ"></a>
+        <img src="/images/logo_<?= Yii::$app->globalData->lang ?>.svg" alt="ՀՊՏՀ"></a>
     <div class="eyebrow red"><?= I18n::translate('personal_system') ?></div>
     <h1><?= I18n::translate('reset_password') ?></h1>
     <?php $form = ActiveForm::begin([

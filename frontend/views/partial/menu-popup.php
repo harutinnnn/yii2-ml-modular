@@ -21,7 +21,7 @@ $mainMenuItems = $this->context->pageData['mainMenuItems'];
 ?>
 <div aria-hidden="true" class="menu-panel">
     <button aria-label="Փակել մենյուն" class="menu-close" data-menu-close="">×</button>
-    <a class="menu-logo" href="/<?= Yii::$app->globalData->lang ?>"><img alt="ՀՊՏՀ" src="/images/logo_am.svg"></a>
+    <a class="menu-logo" href="/<?= Yii::$app->globalData->lang ?>"><img alt="ՀՊՏՀ" src="/images/logo_<?= Yii::$app->globalData->lang ?>.svg"></a>
     <div class="two-step-menu">
         <div class="two-step-main">
             <div class="two-step-kicker">Բաժիններ</div>

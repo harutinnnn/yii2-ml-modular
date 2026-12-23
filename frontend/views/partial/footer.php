@@ -8,7 +8,7 @@ use common\components\UrlHelper;
     <div class="wrap">
         <div class="footer-top">
             <div class="footer-brand">
-                <img alt="ՀՊՏՀ" src="/images/logo_am.svg">
+                <img alt="ՀՊՏՀ" src="/images/logo_<?= Yii::$app->globalData->lang ?>.svg">
                 <p>
                     <?= I18n::translate('footer_left_side_text') ?>
                 </p>

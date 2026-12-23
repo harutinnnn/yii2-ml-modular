@@ -8,7 +8,7 @@ $userAdditional = $user?->additional ?? null;
 ?>
 <header class="module-header">
     <a href="/<?= Yii::$app->globalData->lang ?>">
-        <img src="/images/logo_am.svg" alt="ՀՊՏՀ">
+        <img src="/images/logo_<?= Yii::$app->globalData->lang ?>.svg" alt="ՀՊՏՀ">
     </a>
     <nav>
         <?php if (isset(Yii::$app->globalData->settings['headerMenuLinks']) && Yii::$app->globalData->settings['headerMenuLinks']): ?>

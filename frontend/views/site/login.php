@@ -13,7 +13,7 @@ use yii\widgets\ActiveForm;
 
 <section class="login-panel">
     <a class="brand-login" href="/<?= Yii::$app->globalData->lang ?>">
-        <img src="/images/logo_am.svg" alt="ՀՊՏՀ">
+        <img src="/images/logo_<?= Yii::$app->globalData->lang ?>.svg" alt="ՀՊՏՀ">
     </a>
     <div class="eyebrow red"><?= I18n::translate('personal_system') ?></div>
 

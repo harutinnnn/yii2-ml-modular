@@ -12,7 +12,7 @@ $userAdditional = $user?->additional ?? null;
 ?>
 <header class="site-header">
     <a class="brand" href="/<?= Yii::$app->globalData->lang ?>">
-        <img alt="ՀՊՏՀ" src="/images/logo_am.svg">
+        <img alt="ՀՊՏՀ" src="/images/logo_<?= Yii::$app->globalData->lang ?>.svg">
     </a>
 
     <div class="header-actions">

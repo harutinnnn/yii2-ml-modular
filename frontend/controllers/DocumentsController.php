@@ -118,6 +118,38 @@ class DocumentsController extends MyController
                 ]
             );
         }
+    }
+    public function actionStatute()
+    {
+
+        $years = Statute::find()
+            ->select('year')
+            ->where(['type' => Statute::TYPE_STATUTE,'status' => StatusList::STATUS_PUBLISHED])
+            ->orderBy(['year' => SORT_DESC])
+            ->groupBy(['year'])->all();
+
+
+
+            $query = Statute::find()
+                ->where(['type' => Statute::TYPE_STATUTE,'status' => StatusList::STATUS_PUBLISHED])
+                ->orderBy(['created_at' => SORT_DESC]);
+
+            $dataProvider = new ActiveDataProvider([
+                'query' => $query,
+                'pagination' => [
+                    'pageSize' => Statute::PER_PAGE,
+                    'pageSizeParam' => false,
+                    'forcePageParam' => false,
+                ],
+            ]);
+
+            return $this->render('statute',
+                [
+                    'items' => $dataProvider->getModels(),
+                    'pagination' => $dataProvider->pagination,
+                    'years' => Arrayhelper::getColumn($years, 'year'),
+                ]
+            );
 
 
     }

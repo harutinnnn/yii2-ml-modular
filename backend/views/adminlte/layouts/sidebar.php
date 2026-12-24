@@ -42,6 +42,11 @@ $menuItems = [
                 'icon' => 'file-alt',
                 'visible' => RbacUtilities::allowRoles(['admin']),
                 'items' => [
+                        ['label' => Yii::t('app', 'document_categories'), 'icon' => 'gem', 'url' => ['/documents/document-categories/index'],
+                                'visible' => RbacUtilities::allowRoles(['admin']),
+                                'active' => Yii::$app->controller->id == 'document-categories'
+                        ],
+
 
                         ['label' => Yii::t('app', 'procurement'), 'icon' => 'file-alt', 'url' => ['/documents/procurement/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
@@ -51,6 +56,16 @@ $menuItems = [
                         ['label' => Yii::t('app', 'jobs'), 'icon' => 'file-alt', 'url' => ['/documents/jobs/index'],
                                 'visible' => RbacUtilities::allowRoles(['admin']),
                                 'active' => Yii::$app->controller->id == 'jobs'
+                        ],
+
+                        ['label' => Yii::t('app', 'Statute'), 'icon' => 'file-alt', 'url' => ['/documents/statute/index'],
+                                'visible' => RbacUtilities::allowRoles(['admin']),
+                                'active' => Yii::$app->controller->id == 'statute'
+                        ],
+
+                        ['label' => Yii::t('app', 'Reports'), 'icon' => 'file-alt', 'url' => ['/documents/reports/index'],
+                                'visible' => RbacUtilities::allowRoles(['admin']),
+                                'active' => Yii::$app->controller->id == 'reports'
                         ],
 
 

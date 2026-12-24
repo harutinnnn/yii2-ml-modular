@@ -16,7 +16,7 @@ class JobsForm extends Model
     public int $id = 0;
     public ?Statute $jobs = null;
     public int $status = StatusList::STATUS_ACTIVE;
-    public string $type = Statute::TYPE_STATUTE;
+    public string $type = Statute::TYPE_JOB_VACANCIES;
     public int $year;
     public string $file = '';
     public array $translations = [];

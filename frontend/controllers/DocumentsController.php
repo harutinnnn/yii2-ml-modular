@@ -9,6 +9,8 @@ use common\components\UserRoles;
 use common\models\CentersAndLaboratories;
 use common\models\ChairEducationProgrammLcp;
 use common\models\Chairs;
+use common\models\DocumentCategories;
+use common\models\DocumentCategoriesMl;
 use common\models\EducationLevels;
 use common\models\Faculties;
 use common\models\Menu;
@@ -33,14 +35,14 @@ class DocumentsController extends MyController
 
         $years = Statute::find()
             ->select('year')
-            ->where(['type' => Statute::TYPE_PROCUREMENT,'status' => StatusList::STATUS_PUBLISHED])
+            ->where(['type' => Statute::TYPE_PROCUREMENT, 'status' => StatusList::STATUS_PUBLISHED])
             ->orderBy(['year' => SORT_DESC])
             ->groupBy(['year'])->all();
 
         if ($year) {
 
             $query = Statute::find()
-                ->where(['type' => Statute::TYPE_PROCUREMENT,'year' => $year,'status' => StatusList::STATUS_PUBLISHED])
+                ->where(['type' => Statute::TYPE_PROCUREMENT, 'year' => $year, 'status' => StatusList::STATUS_PUBLISHED])
                 ->orderBy(['created_at' => SORT_DESC]);
 
             $dataProvider = new ActiveDataProvider([
@@ -63,8 +65,6 @@ class DocumentsController extends MyController
         } else {
 
 
-
-
             return $this->render('contact-procurement-years',
                 [
                     'years' => Arrayhelper::getColumn($years, 'year'),
@@ -80,14 +80,14 @@ class DocumentsController extends MyController
 
         $years = Statute::find()
             ->select('year')
-            ->where(['type' => Statute::TYPE_JOB_VACANCIES,'status' => StatusList::STATUS_PUBLISHED])
+            ->where(['type' => Statute::TYPE_JOB_VACANCIES, 'status' => StatusList::STATUS_PUBLISHED])
             ->orderBy(['year' => SORT_DESC])
             ->groupBy(['year'])->all();
 
         if ($year) {
 
             $query = Statute::find()
-                ->where(['type' => Statute::TYPE_JOB_VACANCIES,'year' => $year,'status' => StatusList::STATUS_PUBLISHED])
+                ->where(['type' => Statute::TYPE_JOB_VACANCIES, 'year' => $year, 'status' => StatusList::STATUS_PUBLISHED])
                 ->orderBy(['created_at' => SORT_DESC]);
 
             $dataProvider = new ActiveDataProvider([
@@ -110,8 +110,6 @@ class DocumentsController extends MyController
         } else {
 
 
-
-
             return $this->render('jobs-years',
                 [
                     'years' => Arrayhelper::getColumn($years, 'year'),
@@ -119,20 +117,75 @@ class DocumentsController extends MyController
             );
         }
     }
+
     public function actionStatute()
     {
 
         $years = Statute::find()
             ->select('year')
-            ->where(['type' => Statute::TYPE_STATUTE,'status' => StatusList::STATUS_PUBLISHED])
+            ->where(['type' => Statute::TYPE_STATUTE, 'status' => StatusList::STATUS_PUBLISHED])
             ->orderBy(['year' => SORT_DESC])
             ->groupBy(['year'])->all();
 
 
+        $query = Statute::find()
+            ->where(['type' => Statute::TYPE_STATUTE, 'status' => StatusList::STATUS_PUBLISHED])
+            ->orderBy(['created_at' => SORT_DESC]);
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => Statute::PER_PAGE,
+                'pageSizeParam' => false,
+                'forcePageParam' => false,
+            ],
+        ]);
+
+        return $this->render('statute',
+            [
+                'items' => $dataProvider->getModels(),
+                'pagination' => $dataProvider->pagination,
+                'years' => Arrayhelper::getColumn($years, 'year'),
+            ]
+        );
+    }
+
+    public function actionReports($category = null)
+    {
+
+
+        $categoryIds = Statute::find()
+            ->select('category_id')
+            ->where(['type' => Statute::TYPE_REPORTS, 'status' => StatusList::STATUS_PUBLISHED])
+            ->groupBy(['category_id'])->all();
+        $categoryIds = Arrayhelper::getColumn($categoryIds, 'category_id');
+
+        $categories = [];
+        if ($categoryIds) {
+            $categories = DocumentCategories::find()->where([
+                'in', 'id', $categoryIds
+            ])->all();
+        }
+
+
+        if ($category) {
 
             $query = Statute::find()
-                ->where(['type' => Statute::TYPE_STATUTE,'status' => StatusList::STATUS_PUBLISHED])
-                ->orderBy(['created_at' => SORT_DESC]);
+                ->innerJoin(
+                    DocumentCategories::tableName(),
+                    Statute::tableName() . '.category_id = ' . DocumentCategories::tableName() . '.id'
+                )
+                ->innerJoin(
+                    DocumentCategoriesMl::tableName(),
+                    DocumentCategories::tableName() . '.id = ' . DocumentCategoriesMl::tableName() . '.parent_id'
+                )
+                ->where(
+                    [
+                        'type' => Statute::TYPE_REPORTS,
+                        DocumentCategoriesMl::tableName() . '.slug' => $category, Statute::tableName() . '.status' => StatusList::STATUS_PUBLISHED
+                    ]
+                )
+                ->orderBy([Statute::tableName() . '.created_at' => SORT_DESC]);
 
             $dataProvider = new ActiveDataProvider([
                 'query' => $query,
@@ -143,14 +196,22 @@ class DocumentsController extends MyController
                 ],
             ]);
 
-            return $this->render('statute',
+            return $this->render('reports',
                 [
                     'items' => $dataProvider->getModels(),
                     'pagination' => $dataProvider->pagination,
-                    'years' => Arrayhelper::getColumn($years, 'year'),
+                    'categories' => $categories,
                 ]
             );
 
+        } else {
 
+
+            return $this->render('reports-categories',
+                [
+                    'categories' => $categories,
+                ]
+            );
+        }
     }
 }

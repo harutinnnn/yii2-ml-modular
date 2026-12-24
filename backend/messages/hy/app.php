@@ -192,6 +192,7 @@ return [
     'Create Status' => 'Ստեղծել՝ Կարգավիճակ',
     'Create Statute' => 'Ստեղծել՝ Կանոնադրություն',
     'procurement' => 'Գնումներ',
+    'jobs' => 'Աշխատատեղեր',
     'year' => 'Տարի',
     'Create Statute item' => 'Ստեղծել՝ Կանոնադրության տարր',
     'Create Subdivision' => 'Ստեղծել՝ Ստորաբաժանում',

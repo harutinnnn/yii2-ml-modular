@@ -48,6 +48,11 @@ $menuItems = [
                                 'active' => Yii::$app->controller->id == 'procurement'
                         ],
 
+                        ['label' => Yii::t('app', 'jobs'), 'icon' => 'file-alt', 'url' => ['/documents/jobs/index'],
+                                'visible' => RbacUtilities::allowRoles(['admin']),
+                                'active' => Yii::$app->controller->id == 'jobs'
+                        ],
+
 
                 ]
         ],

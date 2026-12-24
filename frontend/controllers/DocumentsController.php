@@ -33,14 +33,14 @@ class DocumentsController extends MyController
 
         $years = Statute::find()
             ->select('year')
-            ->where(['type' => Statute::TYPE_PROCUREMENT])
+            ->where(['type' => Statute::TYPE_PROCUREMENT,'status' => StatusList::STATUS_PUBLISHED])
             ->orderBy(['year' => SORT_DESC])
             ->groupBy(['year'])->all();
 
         if ($year) {
 
             $query = Statute::find()
-                ->where(['type' => Statute::TYPE_PROCUREMENT,'year' => $year])
+                ->where(['type' => Statute::TYPE_PROCUREMENT,'year' => $year,'status' => StatusList::STATUS_PUBLISHED])
                 ->orderBy(['created_at' => SORT_DESC]);
 
             $dataProvider = new ActiveDataProvider([
@@ -66,6 +66,53 @@ class DocumentsController extends MyController
 
 
             return $this->render('contact-procurement-years',
+                [
+                    'years' => Arrayhelper::getColumn($years, 'year'),
+                ]
+            );
+        }
+
+
+    }
+
+    public function actionJobs($year = null)
+    {
+
+        $years = Statute::find()
+            ->select('year')
+            ->where(['type' => Statute::TYPE_JOB_VACANCIES,'status' => StatusList::STATUS_PUBLISHED])
+            ->orderBy(['year' => SORT_DESC])
+            ->groupBy(['year'])->all();
+
+        if ($year) {
+
+            $query = Statute::find()
+                ->where(['type' => Statute::TYPE_JOB_VACANCIES,'year' => $year,'status' => StatusList::STATUS_PUBLISHED])
+                ->orderBy(['created_at' => SORT_DESC]);
+
+            $dataProvider = new ActiveDataProvider([
+                'query' => $query,
+                'pagination' => [
+                    'pageSize' => Statute::PER_PAGE,
+                    'pageSizeParam' => false,
+                    'forcePageParam' => false,
+                ],
+            ]);
+
+            return $this->render('jobs',
+                [
+                    'items' => $dataProvider->getModels(),
+                    'pagination' => $dataProvider->pagination,
+                    'years' => Arrayhelper::getColumn($years, 'year'),
+                ]
+            );
+
+        } else {
+
+
+
+
+            return $this->render('jobs-years',
                 [
                     'years' => Arrayhelper::getColumn($years, 'year'),
                 ]

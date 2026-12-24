@@ -57,8 +57,6 @@ use yii\widgets\ActiveForm;
                                     <a href="<?= $url ?>" target="<?= $target ?>">
 
                                         <?= TranslationModel::getTranslation($item, Yii::$app->globalData->lang) ?>
-
-
                                     </a>
                                 </h3>
                                 <p>

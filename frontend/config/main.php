@@ -101,7 +101,7 @@ return [
                 '<language:(en|ru|am)>/about-the-university/chair/<id>' => 'university/chair',
                 '<language:(en|ru|am)>/about-the-university/faculties' => 'university/faculties',
                 '<language:(en|ru|am)>/about-the-university/chairs' => 'university/chairs',
-                '<language:(en|ru|am)>/about-the-university/<documentType:(internal-settings|strategic-plans|quality-system|international-accreditation|budget-and-reports)>' => 'university/documents',
+                '<language:(en|ru|am)>/about-the-university/<documentType:(strategic-plans|quality-system|international-accreditation|budget-and-reports)>' => 'university/documents',
 
                 '<language:(en|ru|am)>/about-the-university/contact-procurement/<year>' => 'documents/contact-procurement',
                 '<language:(en|ru|am)>/about-the-university/contact-procurement' => 'documents/contact-procurement',
@@ -113,6 +113,7 @@ return [
                 '<language:(en|ru|am)>/about-the-university/reports' => 'documents/reports',
 
                 '<language:(en|ru|am)>/about-the-university/statute' => 'documents/statute',
+                '<language:(en|ru|am)>/about-the-university/internal-settings' => 'documents/internal-settings',
 
                 '<language:(en|ru|am)>/education/<type:bachelors-programs|masters-programs|phd-programs>' => 'education/educational-program',
 

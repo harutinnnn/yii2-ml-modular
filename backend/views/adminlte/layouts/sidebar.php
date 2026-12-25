@@ -68,6 +68,11 @@ $menuItems = [
                                 'active' => Yii::$app->controller->id == 'reports'
                         ],
 
+                        ['label' => Yii::t('app', 'Internal regulations'), 'icon' => 'file-alt', 'url' => ['/documents/international-accreditation/index'],
+                                'visible' => RbacUtilities::allowRoles(['admin']),
+                                'active' => Yii::$app->controller->id == 'international_accreditation'
+                        ],
+
 
                 ]
         ],

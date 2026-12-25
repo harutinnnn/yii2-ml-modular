@@ -568,6 +568,7 @@ return [
     'Budget and reports' => 'Բյուջե և հաշվետվություններ',
     'ID:' => 'ID:',
     'Internal regulations' => 'Ներքին կանոնակարգեր',
+    'internal_regulations' => 'Ներքին կանոնակարգեր',
     'International accreditation' => 'Միջազգային հավատարմագրում',
     'Job vacancies' => 'Աշխատատեղեր',
     'PDF will be removed when you save.' => 'PDF-ը կհեռացվի պահպանելիս։',

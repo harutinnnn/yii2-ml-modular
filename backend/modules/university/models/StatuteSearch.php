@@ -26,7 +26,7 @@ class StatuteSearch extends Statute
     public function search(array $params): ActiveDataProvider
     {
         $query = Statute::find()
-            ->where(['<>', 'type', Statute::TYPE_PROCUREMENT])
+            ->where(['NOT IN', 'type', [Statute::TYPE_PROCUREMENT, Statute::TYPE_REPORTS, Statute::TYPE_STATUTE, Statute::TYPE_JOB_VACANCIES]])
             ->alias('p')
             ->joinWith('translations t')
             ->groupBy('p.id');

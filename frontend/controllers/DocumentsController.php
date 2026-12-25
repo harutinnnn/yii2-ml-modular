@@ -150,6 +150,30 @@ class DocumentsController extends MyController
         );
     }
 
+    public function actionInternalSettings()
+    {
+
+        $query = Statute::find()
+            ->where(['type' => Statute::TYPE_INTERNATIONAL_ACCREDITATION, 'status' => StatusList::STATUS_PUBLISHED])
+            ->orderBy(['created_at' => SORT_DESC]);
+
+        $dataProvider = new ActiveDataProvider([
+            'query' => $query,
+            'pagination' => [
+                'pageSize' => Statute::PER_PAGE,
+                'pageSizeParam' => false,
+                'forcePageParam' => false,
+            ],
+        ]);
+
+        return $this->render('internal-settings',
+            [
+                'items' => $dataProvider->getModels(),
+                'pagination' => $dataProvider->pagination
+            ]
+        );
+    }
+
     public function actionReports($category = null)
     {
 

@@ -34,10 +34,15 @@ $this->params['breadcrumbs'][] = $this->title;
                                     'value' => static fn($model) => TranslationModel::getDisplayTitle($model),
                             ],
                             [
-                                    'attribute' => 'category_id',
-                                    'filter' => $categories ?? [],
-                                    'value' => static fn($model) => $categories[$model->category_id],
+                                    'attribute' => 'p_id',
+                                    'filter' => $parent_list ?? [],
+                                    'value' => static fn($model) => $parent_list[$model->p_id] ?? '-',
                             ],
+//                            [
+//                                    'attribute' => 'category_id',
+//                                    'filter' => $categories ?? [],
+//                                    'value' => static fn($model) => $categories[$model->category_id],
+//                            ],
                             [
                                     'attribute' => 'status',
                                     'filter' => StatusList::statusOptionsShort(),

@@ -39,4 +39,12 @@ class FileHelper
 
     }
 
+    public static function getFileSizeMb($size): float
+    {
+        if ($size > 0) {
+            return number_format($size / 1024 / 1024, 2);
+        }
+        return 0;
+    }
+
 }

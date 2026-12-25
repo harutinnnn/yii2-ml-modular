@@ -15,6 +15,7 @@ use Yii;
  * @property string|null $type
  * @property int|null $year
  * @property int|null $category_id
+ * @property int|null $p_id
  *
  * @property StatuteMl[] $statuteMls
  */
@@ -50,10 +51,11 @@ class Statute extends \yii\db\ActiveRecord
             [['file', 'updated_at','category_id'], 'default', 'value' => null],
             [['type'], 'default', 'value' => 'statute'],
             [['status'], 'default', 'value' => 0],
+            [['p_id'], 'default', 'value' => null],
             [['type'], 'string'],
             [['year'], 'integer'],
             [['year'], 'default', 'value' => null],
-            [['status', 'created_at', 'updated_at','category_id'], 'integer'],
+            [['status', 'created_at', 'updated_at','category_id','p_id'], 'integer'],
             [['file'], 'string', 'max' => 255],
             ['type', 'in', 'range' => array_keys(self::optsType())],
         ];
@@ -72,6 +74,7 @@ class Statute extends \yii\db\ActiveRecord
             'updated_at' => \Yii::t('app', 'Updated At'),
             'year' => \Yii::t('app', 'year'),
             "category_id" => \Yii::t('app', 'Category'),
+            "p_id" => \Yii::t('app', 'parent_category'),
         ];
     }
 
@@ -83,6 +86,12 @@ class Statute extends \yii\db\ActiveRecord
     public function getTranslations()
     {
         return $this->hasMany(StatuteMl::class, ['parent_id' => 'id'])->indexBy('lang');
+    }
+
+
+    public function getNodes()
+    {
+        return $this->hasMany(Statute::class, ['p_id' => 'id']);
     }
 
     /**

@@ -32,8 +32,16 @@ $csrfToken = Yii::$app->request->csrfToken;
                     <?= $form->field($model, 'status')->dropDownList(StatusList::statusOptionsShort()) ?>
                 </div>
 
+                <!--                <div class="col-md-6">-->
+                <!--                    --><?php //= $form->field($model, 'category_id')->dropDownList($categories ?? []) ?>
+                <!--                </div>-->
+
                 <div class="col-md-6">
-                    <?= $form->field($model, 'category_id')->dropDownList($categories ?? []) ?>
+                    <?= $form->field($model, 'p_id')->dropDownList($parent_list ?? [],
+                            [
+                                    'prompt' => Yii::t('app', 'parent_category'),
+                            ]
+                    ) ?>
                 </div>
 
 

@@ -17,7 +17,8 @@ class ReportsForm extends Model
     public ?Statute $reports = null;
     public int $status = StatusList::STATUS_ACTIVE;
     public string $type = Statute::TYPE_REPORTS;
-    public int $category_id;
+//    public int $category_id;
+    public $p_id = null;
     public string $file = '';
     public array $translations = [];
 
@@ -30,13 +31,12 @@ class ReportsForm extends Model
         $this->reports = $reports;
         parent::__construct($config);
 
-        $this->category_id = date('Y');
         $this->type = Statute::TYPE_REPORTS;
         if ($this->reports !== null) {
             $this->id = (int)$reports->id;
             $this->status = (int)$this->reports->status;
             $this->type = (string)$this->reports->type;
-            $this->category_id = (int)$this->reports->category_id;
+            $this->p_id = $this->reports->p_id;
             $this->file = (string)$this->reports->file;
             foreach ($this->reports->translations as $translation) {
                 $this->translations[$translation->lang] = [
@@ -56,8 +56,19 @@ class ReportsForm extends Model
     public function rules(): array
     {
         return [
+            [
+                ['p_id'],
+                'filter',
+                'filter' => static function ($value) {
+                    return empty($value) ? null : (int) $value;
+                },
+                'skipOnEmpty' => false,
+            ],
+
+            [['p_id'], 'integer'],
+            [['p_id'], 'default', 'value' => null],
             [['status'], 'required'],
-            [['status', 'category_id'], 'integer'],
+            [['status'], 'integer'],
             [['type'], 'string'],
             [['status'], 'in', 'range' => array_keys(StatusList::statusOptionsShort())],
             [['type'], 'in', 'range' => array_keys(Statute::optsType())],
@@ -72,7 +83,8 @@ class ReportsForm extends Model
         return [
             'status' => \Yii::t('app', 'Status'),
             'type' => \Yii::t('app', 'Type'),
-            'category_id' => \Yii::t('app', 'Category'),
+//            'category_id' => \Yii::t('app', 'Category'),
+            'p_id' => \Yii::t('app', 'parent_category'),
             'file' => \Yii::t('app', 'File'),
             'reportsFile' => \Yii::t('app', 'File'),
             'id' => \Yii::t('app', 'ID'),
@@ -101,11 +113,12 @@ class ReportsForm extends Model
             return false;
         }
 
-
         $reports = $this->reports ?? new Statute();
         $reports->status = $this->status;
         $reports->type = $this->type;
-        $reports->category_id = $this->category_id;
+        $reports->p_id = $this->p_id > 0
+            ? (int) $this->p_id
+            : null;
 
 
         if ($this->reportsFile) {

@@ -8,4 +8,4 @@ $this->params['breadcrumbs'][] = ['label' => \Yii::t('app', 'Reports item'), 'ur
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 
-<?= $this->render('_form', ['model' => $model,'categories' => $categories ?? []]) ?>
+<?= $this->render('_form', ['model' => $model, 'categories' => $categories ?? [], 'parent_list' => $parent_list ?? []]) ?>

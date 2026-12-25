@@ -178,6 +178,57 @@ class DocumentsController extends MyController
     {
 
 
+        $parent = null;
+
+        $items = [];
+        $query = Statute::find()
+            ->where(
+                [
+                    'type' => Statute::TYPE_REPORTS,
+                    'status' => StatusList::STATUS_PUBLISHED,
+
+                ]
+            );
+
+        if ($category) {
+            $query->andWhere([
+                'p_id' => intval($category),
+            ]);
+
+
+            $parent = Statute::find()->where(['id' => intval($category)])->one();
+        } else {
+            $query->andWhere([
+                'p_id' => null,
+            ]);
+        }
+
+        $tmpItems = $query->all();
+
+        foreach ($tmpItems as $item) {
+
+            $items[] = [
+                'item' => $item,
+                'hasNodes' => !empty($item->nodes),
+            ];
+
+        }
+
+
+        return $this->render('reports',
+            [
+                'items' => $items,
+                'parent' => $parent
+            ]
+        );
+
+
+    }
+
+    public function actionReportsTmp($category = null)
+    {
+
+
         $categoryIds = Statute::find()
             ->select('category_id')
             ->where(['type' => Statute::TYPE_REPORTS, 'status' => StatusList::STATUS_PUBLISHED])

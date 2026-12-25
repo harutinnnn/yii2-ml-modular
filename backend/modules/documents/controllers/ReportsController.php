@@ -1,4 +1,5 @@
 <?php
+
 namespace backend\modules\documents\controllers;
 
 use backend\modules\documents\models\ReportsForm;
@@ -26,7 +27,7 @@ class ReportsController extends Controller
                 'rules' => [
                     [
                         'allow' => true,
-                        'roles' => ['teacher','admin'],
+                        'roles' => ['teacher', 'admin'],
                     ],
                 ],
             ],
@@ -45,11 +46,20 @@ class ReportsController extends Controller
         $searchModel = new ReportsSearch();
         $dataProvider = $searchModel->search(Yii::$app->request->queryParams);
 
+
+        $parents = Statute::find()->where([
+            'type' => Statute::TYPE_REPORTS,
+            'p_id' => null
+        ])->all();
+
         return $this->render('index', [
             'searchModel' => $searchModel,
             'dataProvider' => $dataProvider,
             'categories' => ArrayHelper::map(DocumentCategories::find()->all(), 'id', function ($model) {
-                return TranslationModel::getTranslation($model,'en');
+                return TranslationModel::getTranslation($model, 'en');
+            }),
+            'parent_list' =>  ArrayHelper::map($parents, 'id', function ($model) {
+                return TranslationModel::getTranslation($model, 'en');
             }),
         ]);
     }
@@ -74,10 +84,19 @@ class ReportsController extends Controller
             return $this->redirect(['index']);
         }
 
+
+        $parents = Statute::find()->where([
+            'type' => Statute::TYPE_REPORTS,
+            'p_id' => null
+        ])->all();
+
         return $this->render('create', [
             'model' => $form,
             'categories' => ArrayHelper::map(DocumentCategories::find()->all(), 'id', function ($model) {
-                return TranslationModel::getTranslation($model,'en');
+                return TranslationModel::getTranslation($model, 'en');
+            }),
+            'parent_list' =>  ArrayHelper::map($parents, 'id', function ($model) {
+                return TranslationModel::getTranslation($model, 'en');
             }),
         ]);
     }
@@ -105,10 +124,19 @@ class ReportsController extends Controller
         }
 
 
+
+        $parents = Statute::find()->where([
+            'type' => Statute::TYPE_REPORTS,
+            'p_id' => null
+        ])->all();
+
         return $this->render('update', [
             'model' => $form,
             'categories' => ArrayHelper::map(DocumentCategories::find()->all(), 'id', function ($model) {
-                return TranslationModel::getTranslation($model,'en');
+                return TranslationModel::getTranslation($model, 'en');
+            }),
+            'parent_list' =>  ArrayHelper::map($parents, 'id', function ($model) {
+                return TranslationModel::getTranslation($model, 'en');
             }),
         ]);
     }

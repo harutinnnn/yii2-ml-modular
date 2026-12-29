@@ -81,6 +81,7 @@ return [
                 '<language:(en|ru|am)>/remove-conversation/<conversationId>' => 'conversation/remove-conversation',
                 '<language:(en|ru|am)>/get-user-conversations' => 'conversation/get-user-conversations',
                 '<language:(en|ru|am)>/communications' => 'conversation/communications',
+                '<language:(en|ru|am)>/messenger/<action:(list|history|search|private|create-group|add-members|remove-private)>' => 'messenger/<action>',
                 '<language:(en|ru|am)>/send-message' => 'conversation/send-message',
                 '<language:(en|ru|am)>/remove-message' => 'conversation/remove-message',
                 '<language:(en|ru|am)>/find-user' => 'conversation/find-user',

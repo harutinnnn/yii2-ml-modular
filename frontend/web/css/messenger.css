@@ -81,6 +81,7 @@
 .asue-messenger .message{display:flex;align-items:flex-end;gap:10px;margin-bottom:22px;max-width:88%;animation:messenger-arrive .22s ease}
 .asue-messenger .message>.avatar{width:30px;height:30px;border-radius:10px;font-size:9px;margin-bottom:20px}
 .asue-messenger .message-content{min-width:0}
+.asue-messenger .message-content > .bubble + .bubble{margin-top:8px}
 .asue-messenger .sender{font-size:10px;color:#a096a0;margin:0 0 6px 2px}
 .asue-messenger .bubble{background:#fff;padding:13px 16px;border:1px solid #f0ebeb;box-shadow:0 2px 3px #35252a02;border-radius:15px 15px 15px 4px;font-size:12px;line-height:1.8;overflow-wrap:anywhere;white-space:pre-wrap}
 .asue-messenger .message-meta{display:flex;align-items:center;gap:5px;font-size:9px;color:#afa5ac;margin-top:6px;padding:0 3px}

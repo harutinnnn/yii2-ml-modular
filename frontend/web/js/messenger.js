@@ -353,7 +353,9 @@
         socket.on('connect',() => { connectionState(); syncSelected().then(refreshList).catch(showError); }); socket.on('disconnect',connectionState);
         socket.on('message',async data => {
             const message = normalizeSocket(data); if (!message) return;
-            notificationSound.play().catch(() => {});
+            if (message.senderId !== config.self.id && selected?.id !== message.conversationId) {
+                notificationSound.play().catch(() => {});
+            }
             if (selected?.id === message.conversationId && !loadingHistory) {
                 appendMessage(message);
                 // Mark incoming messages read through the authenticated history endpoint.

@@ -16,7 +16,7 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="faculty-content-index">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <?= Html::a(\Yii::t('app', 'Create Faculty'), ['create'], ['class' => 'btn btn-primary']) ?>
-        <?= ExportTools::export($dataProvider) ?>
+        <?= ExportTools::export($dataProvider, ['title','text','about_faculty']) ?>
     </div>
 
     <div class="card">

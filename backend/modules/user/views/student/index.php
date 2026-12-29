@@ -1,5 +1,6 @@
 <?php
 
+use common\components\ExportTools;
 use common\models\Chairs;
 use common\models\TranslationModel;
 use yii\helpers\ArrayHelper;
@@ -26,6 +27,14 @@ $this->params['breadcrumbs'][] = $this->title;
             <?= Html::button(\Yii::t('app', 'Փոխադրել հաջորդ կուրս'), [
                     'class' => 'btn btn-success',
                     'id' => 'move-course'
+            ]) ?>
+
+            <?= ExportTools::exportUsers($dataProvider, [], [
+                    'id', 'status', 'email', 'contact_email',
+                    'additional' =>
+                            [
+                                    'first_name', 'last_name', 'phone', 'dob'
+                            ]
             ]) ?>
         </div>
 

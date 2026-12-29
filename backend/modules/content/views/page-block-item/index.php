@@ -5,6 +5,7 @@
 
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
+use common\components\ExportTools;
 use yii\grid\ActionColumn;
 use yii\grid\GridView;
 use yii\helpers\Html;
@@ -17,6 +18,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <div class="d-flex justify-content-between align-items-center mb-3">
         <?= Html::a(\Yii::t('app', 'Create Page blocks'), ['create', 'page_block_id' => $page_block_id ?? 0], ['class' => 'btn btn-primary']) ?>
         <?= Html::a(\Yii::t('app', 'Back'), ['//content/page-block/index'], ['class' => 'btn btn-info']) ?>
+        <?= ExportTools::export($dataProvider, ['title','text','url'],['id']) ?>
     </div>
 
     <div class="card">

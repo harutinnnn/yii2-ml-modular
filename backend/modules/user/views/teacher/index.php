@@ -1,5 +1,6 @@
 <?php
 
+use common\components\ExportTools;
 use yii\helpers\Html;
 use yii\grid\ActionColumn;
 use yii\grid\GridView;
@@ -15,6 +16,14 @@ $this->params['breadcrumbs'][] = $this->title;
 
     <div class="d-flex justify-content-between align-items-center mb-3">
         <?= Html::a(\Yii::t('app', 'Create Staff'), ['create'], ['class' => 'btn btn-primary']) ?>
+
+        <?= ExportTools::exportUsers($dataProvider, [], [
+                'id', 'status', 'email', 'contact_email',
+                'additional' =>
+                        [
+                                'first_name', 'last_name', 'phone', 'dob'
+                        ]
+        ]) ?>
     </div>
 
 

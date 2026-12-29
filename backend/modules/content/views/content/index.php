@@ -4,6 +4,7 @@
 /** @var backend\modules\content\models\ContentSearch $searchModel */
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
+use common\components\ExportTools;
 use yii\grid\ActionColumn;
 use yii\grid\GridView;
 use yii\helpers\Html;
@@ -16,6 +17,8 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="content-index">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <?= Html::a(\Yii::t('app', 'Create Content'), ['create'], ['class' => 'btn btn-primary']) ?>
+
+        <?= ExportTools::export($dataProvider, ['title','pre_title','quote','text']) ?>
     </div>
 
     <div class="card">

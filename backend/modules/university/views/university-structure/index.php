@@ -5,6 +5,7 @@
 
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
+use common\components\ExportTools;
 use common\components\StatusList;
 use common\models\LibraryItem;
 use common\models\TranslationModel;
@@ -19,6 +20,8 @@ $this->params['breadcrumbs'][] = $this->title;
 <div class="post-index">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <?= Html::a(\Yii::t('app', 'Ստեղծել համալսարանի կառուցվածք'), ['create'], ['class' => 'btn btn-primary']) ?>
+
+        <?= ExportTools::export($dataProvider) ?>
     </div>
 
     <div class="card">

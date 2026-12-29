@@ -228,7 +228,7 @@ class ConversationController extends MyController
         $obj->errors = [];
         $obj->users = [];
 
-        if (!UserRoles::isTeacher()) {
+        if (!UserRoles::isAdministrativeStaff()) {
             $obj->success = false;
             return $obj;
         }
@@ -294,7 +294,7 @@ class ConversationController extends MyController
         $obj->messageObj = null;
         $obj->errors = [];
 
-        if (!UserRoles::isTeacher()) {
+        if (!UserRoles::isAdministrativeStaff()) {
             $obj->success = false;
             return $obj;
         }
@@ -435,6 +435,9 @@ class ConversationController extends MyController
 
     public function actionRemoveConversation($conversationId)
     {
+        if (!UserRoles::isAdministrativeStaff()) {
+            throw new \yii\web\ForbiddenHttpException('Դուք չեք կարող ջնջել այս զրույցը։');
+        }
 
         Yii::$app->response->format = \yii\web\Response::FORMAT_JSON;
 

@@ -161,6 +161,7 @@ class MessengerController extends MyController
 
     public function actionRemovePrivate(): array
     {
+        $this->requireChatCreator();
         $conversation = $this->memberConversation((int)Yii::$app->request->post('conversationId'));
         if ($conversation->type !== Conversations::TYPE_PRIVATE || (int)$conversation->created_by !== (int)Yii::$app->user->id) {
             throw new ForbiddenHttpException('Դուք չեք կարող ջնջել այս զրույցը։');
@@ -202,8 +203,7 @@ class MessengerController extends MyController
 
     private function requireChatCreator(): void
     {
-        // Preserve the existing website's permission to start chats/search users.
-        if (!UserRoles::isTeacher()) {
+        if (!UserRoles::isAdministrativeStaff()) {
             throw new ForbiddenHttpException('Դուք չեք կարող ստեղծել նոր զրույց։');
         }
     }
@@ -295,8 +295,8 @@ class MessengerController extends MyController
         $result = ['id' => (int)$conversation->id, 'type' => $conversation->type, 'name' => $name, 'image' => $image,
             'members' => $people, 'unread' => (int)$unread,
             'lastMessage' => $last ? ['text' => $last->message, 'senderId' => (int)$last->sender_id, 'createdAt' => $last->created_at] : null,
-            'canRemovePrivate' => $conversation->type === Conversations::TYPE_PRIVATE && (int)$conversation->created_by === (int)Yii::$app->user->id,
-            'canAddMembers' => UserRoles::isTeacher() && $conversation->type === Conversations::TYPE_GROUP &&
+            'canRemovePrivate' => UserRoles::isAdministrativeStaff() && $conversation->type === Conversations::TYPE_PRIVATE && (int)$conversation->created_by === (int)Yii::$app->user->id,
+            'canAddMembers' => UserRoles::isAdministrativeStaff() && $conversation->type === Conversations::TYPE_GROUP &&
                 in_array((int)Yii::$app->user->id, [(int)$conversation->created_by, (int)$conversation->moderator], true)];
         if ($detail) {
             $result['createdAt'] = $conversation->created_at;

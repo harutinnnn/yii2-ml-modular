@@ -15,7 +15,7 @@ $config = [
     'sendUrl' => $baseUrl . '/send-message',
     'removeUrl' => $baseUrl . '/remove-message',
     'conversationId' => (int)($conversationId ?? 0),
-    'canCreate' => UserRoles::isTeacher(),
+    'canCreate' => UserRoles::isAdministrativeStaff(),
     'self' => ['id' => (int)$identity->id, 'name' => trim(($additional->first_name ?? '') . ' ' . ($additional->last_name ?? '')), 'image' => $identity->image ?: null],
 ];
 $this->registerCssFile('@web/css/messenger.css', ['depends' => [AppAsset::class]]);

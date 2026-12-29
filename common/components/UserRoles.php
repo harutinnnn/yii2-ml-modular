@@ -43,6 +43,12 @@ class UserRoles
         return $roleName;
     }
 
+    public static function isAdministrativeStaff(): bool
+    {
+        return !Yii::$app->user->isGuest
+            && Yii::$app->authManager->getAssignment(self::ADMINISTRATIVE_STAFF, Yii::$app->user->id) !== null;
+    }
+
     public static function isTeacher(): bool
     {
 
